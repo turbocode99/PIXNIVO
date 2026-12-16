@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix Cut-Off Columns &amp; Page Breaks in PDFs | PIXNIVO</title>
+  <meta name="description" content="Solve clipped Excel columns, orphaned Word headings, and awkward page splits when converting Word, Excel, or PowerPoint files to PDF." />
+  <link rel="canonical" href="https://pixnivo.app/guides/fixing-page-breaks-in-office-to-pdf/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/fixing-page-breaks-in-office-to-pdf/" />
+  <meta property="og:title" content="Fix Cut-Off Columns &amp; Page Breaks in PDFs | PIXNIVO" />
+  <meta property="og:description" content="Solve clipped Excel columns, orphaned Word headings, and awkward page splits when converting Word, Excel, or PowerPoint files to PDF." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Fix Cut-Off Columns and Awkward Page Breaks in Office-to-PDF",
+  "description": "Solve clipped Excel columns, orphaned Word headings, and awkward page splits when converting Word, Excel, or PowerPoint files to PDF.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/fixing-page-breaks-in-office-to-pdf/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF Converters",
+      "item": "https://pixnivo.app/guides/?category=PDF%20Converters"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Fix Cut-Off Columns and Awkward Page Breaks in Office-to-PDF",
+      "item": "https://pixnivo.app/guides/fixing-page-breaks-in-office-to-pdf/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=PDF%20Converters">PDF Converters</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Word, Excel &amp; PowerPoint to PDF</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">PDF Converters</div>
+      <h1>How to Fix Cut-Off Columns and Awkward Page Breaks in Office-to-PDF</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/pdf-tools#word2pdf">Tool: Word, Excel &amp; PowerPoint to PDF</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Nothing undermines a sharp report faster than a table split awkwardly across two pages, a lone heading stranded at the bottom of page one, or wide spreadsheet columns dropping off the right edge. Almost every page-break and column-clipping issue in Office-to-PDF conversion can be fixed permanently in the source file in under two minutes.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Word, Excel &amp; PowerPoint to PDF</h3>
+          <p>Turn Word documents, Excel spreadsheets, and PowerPoint decks into clean, portable PDFs.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#word2pdf">Open Word to PDF &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#fixing-wide-excel-spreadsheets-before-converting">Fixing Wide Excel Spreadsheets Before Converting</a></li>
+          <li><a href="#preventing-orphaned-headings-and-awkward-splits-in-word">Preventing Orphaned Headings and Awkward Splits in Word</a></li>
+          <li><a href="#fixing-page-order-or-trailing-blank-pages-after-conversion">Fixing Page Order or Trailing Blank Pages After Conversion</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Fixing cut-off tables and awkward page breaks before converting Office files to PDF." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Spot Layout Break</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Adjust Source File</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Re-Convert to PDF</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Verify Every Page</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Fixing cut-off tables and awkward page breaks before converting Office files to PDF.</figcaption>
+      </figure>
+
+      <h2 id="fixing-wide-excel-spreadsheets-before-converting">Fixing Wide Excel Spreadsheets Before Converting</h2>
+      <p>Wide spreadsheets are the number one source of cut-off columns. Because PIXNIVO Excel to PDF (/pdf-tools#xlsx2pdf) renders each worksheet on a clean landscape US Letter page and fits up to 10 columns per row so cell text stays legible, spreadsheets with 12 or 15 columns need a small structural adjustment before upload.</p>
+      <ul>
+        <li>Hide or delete helper columns (like raw IDs or intermediate calculation columns) on a print copy of your workbook so only the essential 6–10 reporting columns remain in A–J.</li>
+        <li>Shorten verbose column headers ("Q4 Gross Margin %" instead of "Fourth Quarter Gross Profit Margin Percentage") so columns stay balanced.</li>
+        <li>Split a 16-column dataset logically across two tabs—for example, "Sales Summary" and "Regional Breakdown"—since PIXNIVO automatically puts each tab on its own fresh landscape page.</li>
+        <li>Keep row 1 as your actual header row so every table opens with a bold shaded header.</li>
+      </ul>
+
+      <h2 id="preventing-orphaned-headings-and-awkward-splits-in-word">Preventing Orphaned Headings and Awkward Splits in Word</h2>
+      <p>In Word documents, awkward page breaks usually happen for two reasons: manually hitting Enter repeatedly to push content down, or placing a large table right near the bottom of a page.</p>
+      <p>Before uploading your .docx to PIXNIVO Word to PDF (/pdf-tools#word2pdf), strip out clusters of empty paragraphs and use concise table cells. If a two-page report spills three lines onto page three, tightening repetitive phrasing or trimming a few redundant blank lines pulls it neatly back onto two crisp pages.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>PDF Layout Issue</th><th>Cause in Source Office File</th><th>Quick Fix Before Re-Converting</th></tr></thead>
+          <tbody>
+            <tr><td>Columns missing past column J in Excel</td><td>Workbook exceeds 10-column landscape fit</td><td>Consolidate to <=10 columns or split across two tabs</td></tr>
+            <tr><td>Stray 3-line final page in Word</td><td>Extra blank Enter lines or oversized spacing</td><td>Remove empty spacer paragraphs and re-convert</td></tr>
+            <tr><td>Blank page between Excel sheets</td><td>Empty scratchpad tab left in workbook</td><td>Delete unused sheets or remove blank page in Organize PDF</td></tr>
+            <tr><td>Cramped Word table cells</td><td>Too many columns on portrait US Letter</td><td>Reduce to 3–5 concise columns or convert wide data via Excel to PDF</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="fixing-page-order-or-trailing-blank-pages-after-conversion">Fixing Page Order or Trailing Blank Pages After Conversion</h2>
+      <p>Sometimes a workbook or document converts 95% cleanly except for a single unwanted blank page or an appendix page that belongs at the end. You do not even need to re-edit the Office file for that—just drop the finished PDF into PIXNIVO Organize PDF (/pdf-tools#organize), delete the blank page or drag pages into the right order, and download the clean copy.</p>
+      <div class="callout-box"><p>Quick rule of thumb: Portrait Word tables look cleanest at 3–5 columns. Landscape Excel tables look cleanest at 5–10 columns. Match the tool to your table width.</p></div>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Trying to squeeze a 12-column financial grid into a portrait Word document.</h3>
+          <p>Move wide multi-column grids into Excel and convert via PIXNIVO Excel to PDF so they render in spacious landscape orientation.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Leaving empty &quot;Sheet2&quot; or &quot;Notes&quot; tabs inside an Excel file before converting.</h3>
+          <p>Delete unused tabs before uploading, or remove the resulting empty pages afterward in Organize PDF.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Using manual Enter keystrokes to force page breaks in Word, which shifts whenever text reflows.</h3>
+          <p>Remove empty spacer lines and keep section spacing clean with built-in Heading styles.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does PIXNIVO Excel to PDF limit each sheet to 10 columns?</summary>
+          <div class="faq-answer">Capping at 10 columns on landscape US Letter guarantees every cell remains wide enough to read cleanly without shrinking text to an unreadable 4pt size. Split wider tables across focused tabs for clear executive readability.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I remove a blank last page from my converted PDF?</summary>
+          <div class="faq-answer">Open the PDF in PIXNIVO Organize PDF (/pdf-tools#organize), click the delete icon on the blank page thumbnail, and export the cleaned PDF.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I combine a portrait Word report and a landscape Excel table into one PDF?</summary>
+          <div class="faq-answer">Yes! Convert the Word report with Word to PDF, convert the spreadsheet with Excel to PDF, and combine both files in order using PIXNIVO Merge PDF (/pdf-tools#merge).</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why did my Word heading appear slightly different in the PDF?</summary>
+          <div class="faq-answer">PIXNIVO styles Word Heading 1, Heading 2, and Heading 3 consistently for clean hierarchy. Make sure you use Word's native Heading styles rather than manually bolded normal paragraphs.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Eliminating clipped columns and awkward page breaks is simple once you match wide tables to landscape Excel to PDF, clear out manual spacer lines in Word, and trim any stray pages with Organize PDF.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Word, Excel &amp; PowerPoint to PDF on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#word2pdf">Open Word to PDF &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-convert-word-to-pdf-online/">
+          <span class="card-tag">Word, Excel &amp; PowerPoint to PDF</span>
+          <h3>How to Convert Word (.docx) Documents to PDF Without Layout Shifts</h3>
+          <p>Turn Microsoft Word (.docx) files into clean, portable PDFs with consistent margins, headings, and tables. No software install or watermark required.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-excel-spreadsheets-to-pdf/">
+          <span class="card-tag">Word, Excel &amp; PowerPoint to PDF</span>
+          <h3>How to Convert Excel Spreadsheets to Clean Printable PDFs</h3>
+          <p>Turn Excel (.xlsx) workbooks into landscape printable PDFs with clear sheet titles, bold headers, and gridded rows ready for sharing or archiving.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-powerpoint-to-pdf-handouts/">
+          <span class="card-tag">Word, Excel &amp; PowerPoint to PDF</span>
+          <h3>How to Convert PowerPoint Presentations to Shareable PDFs</h3>
+          <p>Turn PowerPoint (.pptx) slide decks into lightweight landscape PDFs for email, conference handouts, and client follow-ups without PowerPoint installed.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-to-word-online/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert a PDF to an Editable Word Document Online</h3>
+          <p>Turn any digital PDF into an editable Word (.docx) file in seconds. Follow our step-by-step guide to keep headings, lists, and paragraphs intact.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-tables-to-excel/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert PDF Tables and Financial Statements to Excel</h3>
+          <p>Extract tables, invoices, and financial statements from PDF into structured Excel (.xlsx) spreadsheets without manual retyping or copy-paste errors.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-to-powerpoint-slides/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert a PDF Presentation into Editable PowerPoint Slides</h3>
+          <p>Turn a PDF slide deck or handout back into an editable PowerPoint (.pptx) presentation. Learn how to map pages to slides and polish your deck.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

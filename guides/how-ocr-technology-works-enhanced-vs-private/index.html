@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhanced vs Private In-Browser OCR Engines | PIXNIVO</title>
+  <meta name="description" content="Understand how OCR turns pixels into text and learn when to pick PIXNIVO Enhanced PaddleOCR versus Private in-browser Tesseract for your files." />
+  <link rel="canonical" href="https://pixnivo.app/guides/how-ocr-technology-works-enhanced-vs-private/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/how-ocr-technology-works-enhanced-vs-private/" />
+  <meta property="og:title" content="Enhanced vs Private In-Browser OCR Engines | PIXNIVO" />
+  <meta property="og:description" content="Understand how OCR turns pixels into text and learn when to pick PIXNIVO Enhanced PaddleOCR versus Private in-browser Tesseract for your files." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How OCR Works: Choosing Between Enhanced and Private In-Browser Engines",
+  "description": "Understand how OCR turns pixels into text and learn when to pick PIXNIVO Enhanced PaddleOCR versus Private in-browser Tesseract for your files.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/how-ocr-technology-works-enhanced-vs-private/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI OCR",
+      "item": "https://pixnivo.app/guides/?category=AI%20OCR"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How OCR Works: Choosing Between Enhanced and Private In-Browser Engines",
+      "item": "https://pixnivo.app/guides/how-ocr-technology-works-enhanced-vs-private/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=AI%20OCR">AI OCR</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">AI OCR Studio</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">AI OCR</div>
+      <h1>How OCR Works: Choosing Between Enhanced and Private In-Browser Engines</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/ai-ocr">Tool: AI OCR Studio</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Most online OCR tools give you a single black-box button and never explain where your file goes or how it is processed. PIXNIVO AI OCR Studio (/ai-ocr) takes a transparent approach by giving you two distinct engines: Enhanced (server-side PaddleOCR) and Private (in-browser Tesseract). Knowing how modern OCR works—and where each engine excels—helps you balance recognition accuracy, speed, and data privacy on every job.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>AI OCR Studio</h3>
+          <p>Extract text from images and PDFs in 12 languages using Enhanced or fully private in-browser OCR.</p>
+        </div>
+        <a class="try-tool-btn" href="/ai-ocr">Open AI OCR Studio &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#inside-the-four-stages-of-optical-character-recognition">Inside the Four Stages of Optical Character Recognition</a></li>
+          <li><a href="#enhanced-paddleocr-vs-private-in-browser-tesseract">Enhanced (PaddleOCR) vs Private (In-Browser Tesseract)</a></li>
+          <li><a href="#when-to-pick-the-enhanced-engine">When to Pick the Enhanced Engine</a></li>
+          <li><a href="#when-to-pick-the-private-in-browser-engine">When to Pick the Private In-Browser Engine</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Core OCR pipeline from image preprocessing and text-line detection to character decoding." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Preprocess Image</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Detect Text Lines</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Recognize Glyphs</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Assemble Text</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Core OCR pipeline from image preprocessing and text-line detection to character decoding.</figcaption>
+      </figure>
+
+      <h2 id="inside-the-four-stages-of-optical-character-recognition">Inside the Four Stages of Optical Character Recognition</h2>
+      <p>Regardless of which engine you choose, OCR transforms a grid of colored pixels into Unicode text through four sequential stages. Failures in an early stage cascade into the final output, which is why input quality matters so much.</p>
+      <h3>1. Image preprocessing</h3>
+      <p>The engine normalizes brightness, converts color channels into contrast-friendly representations, and suppresses background noise so foreground ink separates cleanly from paper or UI backdrops.</p>
+      <h3>2. Text detection and segmentation</h3>
+      <p>Before reading a single letter, the engine locates bounding boxes around lines and words. Complex backgrounds, rotated text, and mixed columns make this stage the hardest part for older algorithms.</p>
+      <h3>3. Character and sequence recognition</h3>
+      <p>Neural models analyze each cropped text line, predicting character probabilities across the selected language script—whether Latin, Cyrillic, Arabic, Devanagari, or CJK.</p>
+      <h3>4. Post-processing and layout assembly</h3>
+      <p>Decoded lines are ordered top-to-bottom and left-to-right (or right-to-left for Arabic), stitched into paragraphs, and prepared for clipboard copy or TXT/Word export.</p>
+
+      <h2 id="enhanced-paddleocr-vs-private-in-browser-tesseract">Enhanced (PaddleOCR) vs Private (In-Browser Tesseract)</h2>
+      <p>Both engines in PIXNIVO AI OCR Studio solve the same problem using different architectures and execution environments. Here is how they compare in day-to-day work.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Factor</th><th>Enhanced Engine (PaddleOCR)</th><th>Private Engine (Tesseract)</th></tr></thead>
+          <tbody>
+            <tr><td>Where it runs</td><td>PIXNIVO server-side processing</td><td>100% locally inside your web browser</td></tr>
+            <tr><td>Data privacy</td><td>File sent over HTTPS for processing</td><td>Zero upload — image never leaves your device</td></tr>
+            <tr><td>Best input types</td><td>Phone photos, angled signs, dense tables, CJK/Arabic</td><td>Clean scans, crisp screenshots, standard printed pages</td></tr>
+            <tr><td>Layout resilience</td><td>Strong detection on uneven lighting and complex layouts</td><td>Best on upright, high-contrast, evenly lit text</td></tr>
+            <tr><td>Device load</td><td>Minimal local CPU/RAM usage</td><td>Uses your browser CPU and downloads language data once</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="when-to-pick-the-enhanced-engine">When to Pick the Enhanced Engine</h2>
+      <p>Choose Enhanced (PaddleOCR) whenever recognition accuracy on imperfect real-world images is your top priority and the file does not contain restricted personal data.</p>
+      <ul>
+        <li>Photos taken on a smartphone with slight perspective tilt or uneven room lighting.</li>
+        <li>Documents written in Arabic, Hindi, Simplified Chinese, Japanese, or Korean where dense strokes benefit from modern neural line detection.</li>
+        <li>Screenshots with colored backgrounds, badges, or stylized marketing typography.</li>
+        <li>Older devices or mobile browsers where running heavy local WebAssembly models would feel slow.</li>
+      </ul>
+
+      <h2 id="when-to-pick-the-private-in-browser-engine">When to Pick the Private In-Browser Engine</h2>
+      <p>Choose Private (in-browser Tesseract) whenever confidentiality is non-negotiable. Because execution happens entirely in your browser tab, it fits seamlessly into privacy-first workflows.</p>
+      <ul>
+        <li>Bank statements, tax forms, medical bills, and identity documents.</li>
+        <li>Internal company memos, legal drafts, or NDA-covered client PDFs.</li>
+        <li>Clean 300 DPI office scans and crisp software screenshots where Tesseract already achieves very high accuracy.</li>
+      </ul>
+      <div class="callout-box"><p>Practical hybrid habit: Default to Private Tesseract for clean, sensitive documents, and switch to Enhanced PaddleOCR when a non-sensitive photo or complex multilingual scan needs extra detection power.</p></div>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Assuming one engine is always better for every document.</h3>
+          <p>Match the engine to the job: use Private for sensitive clean scans and Enhanced for difficult lighting, photos, or dense non-Latin scripts.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Judging the Private engine after testing it on a blurry, rotated camera shot.</h3>
+          <p>Crop, straighten, and boost contrast before feeding a photo to in-browser Tesseract—it performs dramatically better on clean, horizontal inputs.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Forgetting to switch the language selector when testing both engines.</h3>
+          <p>Both PaddleOCR and Tesseract rely on the selected language model; set the correct language among the 12 supported options before running recognition.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does the Private engine take a moment on the very first run?</summary>
+          <div class="faq-answer">Your browser downloads the selected Tesseract language training data locally the first time you use it. Subsequent runs in the same language start much faster.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do both engines support exporting to TXT and Word?</summary>
+          <div class="faq-answer">Yes. Whether you process a file with Enhanced PaddleOCR or Private Tesseract, you can copy the text or export it as TXT or Word (.docx).</div>
+        </details>
+        <details class="faq-item">
+          <summary>Which engine is better for handwritten notes?</summary>
+          <div class="faq-answer">Enhanced PaddleOCR handles neat print-style handwriting better than Tesseract, though both engines are primarily designed for printed and digital typography rather than cursive script.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I switch engines on the same image without re-uploading?</summary>
+          <div class="faq-answer">Yes. If your first pass misses a difficult section, you can toggle the engine selector in PIXNIVO AI OCR Studio and re-run recognition to compare results.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Having both Enhanced PaddleOCR and Private in-browser Tesseract in one workspace means you never have to trade privacy for convenience—or settle for poor accuracy on tough photos. Pick the engine that matches your document sensitivity and visual complexity, and you will get cleaner text with far less manual cleanup.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use AI OCR Studio on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/ai-ocr">Open AI OCR Studio &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-extract-text-from-images-using-ocr/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How to Extract Text from Images Using Online AI OCR</h3>
+          <p>Learn how to extract editable text from screenshots, photos, and scans with PIXNIVO AI OCR Studio. Compare engines, pick languages, and export TXT or Word.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-scanned-documents-to-text/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How to Convert Scanned Documents and Receipts into Editable Text</h3>
+          <p>Turn paper scans, invoices, and thermal receipts into editable TXT or Word files using PIXNIVO AI OCR Studio. Practical prep and accuracy tips included.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-extract-text-from-multilingual-documents/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How to Extract Text from Arabic, Hindi, CJK, and European Documents</h3>
+          <p>Extract text from Arabic, Hindi, Chinese, Japanese, Korean, Russian, and European scans in PIXNIVO AI OCR Studio. Script-specific accuracy tips inside.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

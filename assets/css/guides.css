@@ -1,0 +1,437 @@
+/* ==========================================================================
+   PIXNIVO GUIDES & KNOWLEDGE CENTER STYLES
+   Extends assets/css/main.css tokens — zero disruption to existing tools
+   ========================================================================== */
+
+/* Breadcrumb Navigation */
+.guide-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-3, #64748b);
+  margin-bottom: 20px;
+}
+.guide-breadcrumbs a {
+  color: var(--text-2, #475569);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.guide-breadcrumbs a:hover {
+  color: var(--brand, #f97316);
+}
+.guide-breadcrumbs .sep {
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* Article Meta & Badges */
+.guide-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--text-3, #64748b);
+  margin-top: 12px;
+}
+.guide-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2, rgba(249, 115, 22, 0.1));
+  color: var(--brand, #f97316);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+}
+.guide-tool-pill:hover {
+  border-color: var(--brand, #f97316);
+}
+
+/* Inline Try-This-Tool Banner */
+.try-tool-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  margin: 28px 0;
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.try-tool-banner .try-tool-copy {
+  flex: 1 1 260px;
+}
+.try-tool-banner .try-tool-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand, #f97316);
+  margin-bottom: 4px;
+}
+.try-tool-banner h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.08rem;
+  color: var(--text-1, #0f172a);
+}
+.try-tool-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-2, #475569);
+}
+.try-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: var(--brand, #f97316);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.try-tool-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Explanatory Diagram Frame */
+.guide-diagram-card {
+  margin: 26px 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+}
+.guide-diagram-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.guide-diagram-caption {
+  margin: 12px 0 0 0;
+  font-size: 0.84rem;
+  color: var(--text-3, #64748b);
+  text-align: center;
+}
+
+/* Quick Table of Contents */
+.guide-toc {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+}
+.guide-toc-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-3, #64748b);
+  margin: 0 0 10px 0;
+}
+.guide-toc ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 20px;
+}
+.guide-toc li {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.guide-toc a {
+  color: var(--text-2, #334155);
+  text-decoration: none;
+}
+.guide-toc a:hover {
+  color: var(--brand, #f97316);
+  text-decoration: underline;
+}
+
+/* Common Mistakes Grid */
+.mistakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+.mistake-item {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+}
+.mistake-item h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: var(--text-1, #0f172a);
+}
+.mistake-item p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-2, #475569);
+}
+
+/* FAQ Accordion (Zero-JS Native Details) */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 28px;
+}
+.faq-item {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 15px 18px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-1, #0f172a);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--brand, #f97316);
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after {
+  content: '−';
+}
+.faq-item .faq-answer {
+  padding: 0 18px 16px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-2, #475569);
+  border-top: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+  padding-top: 12px;
+}
+
+/* Related Guides & Tool Collection Sections */
+.related-guides-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border, #e2e8f0);
+}
+.related-guides-section h2 {
+  font-size: 1.3rem;
+  margin: 0 0 18px 0;
+}
+.related-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Guides Hub Sections (Featured / Popular / Tool Collections / Pagination) */
+.guides-hub-section {
+  max-width: 1180px;
+  margin: 0 auto 44px;
+  padding: 0 20px;
+}
+.guides-hub-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.guides-hub-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.guides-hub-header p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-3, #64748b);
+}
+.tool-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.tool-collection-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  color: var(--text-1, #0f172a);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tool-collection-btn:hover,
+.tool-collection-btn.active {
+  border-color: var(--brand, #f97316);
+  transform: translateY(-1px);
+}
+.tool-collection-btn.active {
+  background: rgba(249, 115, 22, 0.08);
+}
+.tool-collection-btn .tc-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.tool-collection-btn .tc-meta {
+  font-size: 0.78rem;
+  color: var(--text-3, #64748b);
+}
+.guides-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.btn-load-more {
+  padding: 11px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: var(--text-1, #0f172a);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.btn-load-more:hover {
+  border-color: var(--brand, #f97316);
+  color: var(--brand, #f97316);
+}
+
+/* Tool-Page Embedded Related Guides Widget */
+.tool-guides-widget {
+  max-width: 1140px;
+  margin: 48px auto 32px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+}
+.tool-guides-widget-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.tool-guides-widget-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.tool-guides-widget-head a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brand, #f97316);
+  text-decoration: none;
+}
+.tool-guides-widget-head a:hover {
+  text-decoration: underline;
+}
+.tool-guides-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.tool-guide-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg, #fafafa);
+  border: 1px solid var(--border, #e2e8f0);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tool-guide-mini-card:hover {
+  border-color: var(--brand, #f97316);
+  transform: translateY(-2px);
+}
+.tool-guide-mini-card .tg-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand, #f97316);
+}
+.tool-guide-mini-card h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: var(--text-1, #0f172a);
+}
+.tool-guide-mini-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-2, #475569);
+}
+
+/* Dark theme adjustments */
+html[data-theme="dark"] .try-tool-banner,
+html[data-theme="dark"] .guide-diagram-card,
+html[data-theme="dark"] .guide-toc,
+html[data-theme="dark"] .mistake-item,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .tool-collection-btn,
+html[data-theme="dark"] .btn-load-more,
+html[data-theme="dark"] .tool-guides-widget {
+  background: var(--surface, #18181b);
+  border-color: var(--border, #27272a);
+}
+html[data-theme="dark"] .tool-guide-mini-card {
+  background: var(--bg, #09090b);
+  border-color: var(--border, #27272a);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .try-tool-banner {
+    padding: 16px;
+  }
+  .try-tool-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .tool-guides-widget {
+    margin: 32px 12px 24px;
+    padding: 20px 16px;
+  }
+}

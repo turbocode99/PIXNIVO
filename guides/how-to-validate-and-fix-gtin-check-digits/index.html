@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validate &amp; Auto-Fix GTIN, EAN &amp; UPC Digits | PIXNIVO</title>
+  <meta name="description" content="Learn how Modulo-10 GTIN check digits work and how to validate or Auto-Fix GTIN-8, UPC-A, EAN-13, and GTIN-14 codes in PIXNIVO AIDC Studio." />
+  <link rel="canonical" href="https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/" />
+  <meta property="og:title" content="Validate &amp; Auto-Fix GTIN, EAN &amp; UPC Digits | PIXNIVO" />
+  <meta property="og:description" content="Learn how Modulo-10 GTIN check digits work and how to validate or Auto-Fix GTIN-8, UPC-A, EAN-13, and GTIN-14 codes in PIXNIVO AIDC Studio." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits",
+  "description": "Learn how Modulo-10 GTIN check digits work and how to validate or Auto-Fix GTIN-8, UPC-A, EAN-13, and GTIN-14 codes in PIXNIVO AIDC Studio.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Barcode & QR Tools",
+      "item": "https://pixnivo.app/guides/?category=Barcode%20%26%20QR%20Tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits",
+      "item": "https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=Barcode%20%26%20QR%20Tools">Barcode &amp; QR Tools</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">AIDC Barcode &amp; GTIN Studio</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">Barcode &amp; QR Tools</div>
+      <h1>How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/aidc-studio">Tool: AIDC Barcode &amp; GTIN Studio</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>A single mistyped digit in a 13-digit EAN or 12-digit UPC will cause a retail scanner to reject the barcode—or worse, stop a warehouse receiving dock cold. That is why every GS1 Global Trade Item Number (GTIN) ends with a mathematically calculated check digit. PIXNIVO AIDC Studio (/aidc-studio) validates GTIN check digits in real time and includes one-click Auto-Fix plus a built-in GTIN generator so bad numbers never reach your printer.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>AIDC Barcode &amp; GTIN Studio</h3>
+          <p>Industrial 25+ symbology barcode generator with GTIN check-digit validation, UUIDs, GS1 Digital Links, and vector exports.</p>
+        </div>
+        <a class="try-tool-btn" href="/aidc-studio">Open AIDC Studio &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#how-the-gs1-modulo-10-check-digit-works">How the GS1 Modulo-10 Check Digit Works</a></li>
+          <li><a href="#step-by-step-validating-and-auto-fixing-codes-in-pixnivo-aid">Step-by-Step: Validating and Auto-Fixing Codes in PIXNIVO AIDC Studio</a></li>
+          <li><a href="#minting-valid-gtins-for-testing-and-internal-catalogs">Minting Valid GTINs for Testing and Internal Catalogs</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="GTIN check-digit validation and Auto-Fix workflow inside PIXNIVO AIDC Studio." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Enter GTIN/EAN</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Run Mod-10 Check</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Click Auto-Fix</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Export Valid Code</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">GTIN check-digit validation and Auto-Fix workflow inside PIXNIVO AIDC Studio.</figcaption>
+      </figure>
+
+      <h2 id="how-the-gs1-modulo-10-check-digit-works">How the GS1 Modulo-10 Check Digit Works</h2>
+      <p>Every GTIN family format—GTIN-8 (EAN-8), GTIN-12 (UPC-A), GTIN-13 (EAN-13), and GTIN-14 (ITF-14/GS1-128)—uses the exact same Modulo-10 algorithm. Starting from the rightmost payload digit (just left of the check digit) and moving left, digits alternate weights of 3 and 1.</p>
+      <p>Add all weighted products together, find the next multiple of 10 (or subtract the sum modulo 10 from 10), and the result is the required check digit. If the sum is already a multiple of 10, the check digit is 0. Because adjacent digits get different weights (3 vs 1), the check digit immediately catches every single-digit typo and almost every accidental digit swap.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>GTIN Format</th><th>Common Name</th><th>Total Length</th><th>Payload + Check Digit</th><th>Typical Use</th></tr></thead>
+          <tbody>
+            <tr><td>GTIN-8</td><td>EAN-8</td><td>8 digits</td><td>7 + 1 check digit</td><td>Very small retail items (cosmetics, candy)</td></tr>
+            <tr><td>GTIN-12</td><td>UPC-A</td><td>12 digits</td><td>11 + 1 check digit</td><td>North American retail point-of-sale</td></tr>
+            <tr><td>GTIN-13</td><td>EAN-13</td><td>13 digits</td><td>12 + 1 check digit</td><td>Global retail point-of-sale</td></tr>
+            <tr><td>GTIN-14</td><td>ITF-14 / GS1-128</td><td>14 digits</td><td>13 + 1 check digit</td><td>Outer shipping cases and master cartons</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="step-by-step-validating-and-auto-fixing-codes-in-pixnivo-aid">Step-by-Step: Validating and Auto-Fixing Codes in PIXNIVO AIDC Studio</h2>
+      <p>You never need to calculate Modulo-10 sums in a spreadsheet by hand. AIDC Studio checks every code automatically as you type or import.</p>
+      <ol>
+        <li>Open PIXNIVO AIDC Studio (/aidc-studio) and select your GTIN symbology (such as EAN-13, UPC-A, EAN-8, or ITF-14 / GTIN-14).</li>
+        <li>Paste your product number—either the full string including an existing check digit, or the base digits without the final digit.</li>
+        <li>Check the validation indicator: AIDC Studio immediately confirms whether the trailing digit matches the GS1 Modulo-10 calculation.</li>
+        <li>If the check digit is missing or incorrect, click Auto-Fix to replace or append the mathematically valid check digit.</li>
+        <li>Export the validated barcode as SVG, Vector PDF, PNG, Base64, Word, or Excel—or save it to your AIDC Studio library.</li>
+      </ol>
+      <div class="callout-box"><p>Important safeguard: If Auto-Fix changes the last digit of a supplier-provided barcode, double-check whether the typo was in the check digit itself or in one of the earlier body digits. Auto-Fix guarantees mathematical validity, while your GS1 prefix records guarantee the right SKU.</p></div>
+
+      <h2 id="minting-valid-gtins-for-testing-and-internal-catalogs">Minting Valid GTINs for Testing and Internal Catalogs</h2>
+      <p>When setting up a new ERP, testing POS scanners, or preparing packaging mockups before official GS1 assignments arrive, typing random 13-digit numbers wastes time because 90% of them fail check-digit validation.</p>
+      <p>AIDC Studio includes a built-in GTIN generator that produces structurally valid GTINs with accurate check digits instantly, so your prototypes and scanner tests pass cleanly from day one.</p>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Blindly running Auto-Fix on a supplier spreadsheet without investigating why a previously valid GTIN broke.</h3>
+          <p>Check if Excel stripped a leading zero or rounded the last digit first—fixing a truncated 11-digit string creates the wrong product code.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Confusing a 12-digit UPC-A with a 13-digit EAN-13 by adding a random trailing digit instead of a leading zero.</h3>
+          <p>To represent a UPC-A as a 13-digit EAN-13, prepend a single leading "0" at the front—the check digit at the end stays unchanged.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Using random internal numbers with valid check digits for live Amazon or supermarket listings.</h3>
+          <p>Check-digit validity only proves mathematical structure; external retail listings still require officially licensed GS1 company prefixes.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does a valid check digit mean a GTIN is officially registered with GS1?</summary>
+          <div class="faq-answer">No. Check-digit validation verifies mathematical correctness under the Modulo-10 rule so scanners will read the symbol, but official retail ownership still comes from licensing a GS1 prefix.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if I enter only 12 digits for an EAN-13 barcode in AIDC Studio?</summary>
+          <div class="faq-answer">AIDC Studio detects the missing 13th digit and uses Auto-Fix to calculate and append the exact valid check digit automatically.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can AIDC Studio validate check digits across a batch CSV file?</summary>
+          <div class="faq-answer">Yes. Batch CSV workflows in AIDC Studio surface invalid payloads so you can catch and resolve check-digit problems before exporting print sheets.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does adding a leading zero to a UPC-A keep the same check digit?</summary>
+          <div class="faq-answer">In Modulo-10 weighting, a leading zero contributes 0 × weight = 0 to the total sum, so a 12-digit UPC-A and its zero-prefixed 13-digit EAN-13 share the exact same check digit.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Check digits exist to stop costly misreads before they happen. By validating every GTIN-8, UPC-A, EAN-13, and GTIN-14 inside PIXNIVO AIDC Studio—and using Auto-Fix carefully alongside source verification—you eliminate one of the most common causes of rejected retail and warehouse labels.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use AIDC Barcode &amp; GTIN Studio on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/aidc-studio">Open AIDC Studio &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/getting-started-with-aidc-barcode-studio/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>Getting Started with PIXNIVO AIDC Studio for Industrial Barcodes</h3>
+          <p>Explore PIXNIVO AIDC Studio for industrial barcodes: 25+ symbologies, GTIN check-digit Auto-Fix, templates, library, CSV batches, and SVG/PDF exports.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-export-vector-svg-and-pdf-barcodes/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>Why Vector SVG and PDF Barcodes Scan Better Than Raster Images</h3>
+          <p>Learn why SVG and Vector PDF barcodes from PIXNIVO AIDC Studio outperform PNG/JPG in print and packaging, and when to choose each export format.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-generate-gs1-digital-links-and-uuids/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>How to Generate GS1 Digital Links and Unique Identifiers for Inventory</h3>
+          <p>Create standards-compliant GS1 Digital Link URLs and unique UUID/GTIN identifiers for smart packaging and inventory tracking in PIXNIVO AIDC Studio.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-generate-barcodes-online-in-bulk/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>How to Generate Barcodes and QR Codes Online in Bulk</h3>
+          <p>Create hundreds of QR codes, Code 128, EAN-13, UPC-A, and Data Matrix barcodes from CSV or lists in PIXNIVO. Export to PDF, PNG zip, Word, or Excel.</p>
+        </a>
+        <a class="guide-card" href="/guides/understanding-different-barcode-formats/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix</h3>
+          <p>Compare Code 128, EAN-13, UPC-A, Data Matrix, QR Code, and GS1 formats. Learn which symbology fits retail, shipping, and small-part labels.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-create-barcodes-for-product-labels/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>How to Create Printable Barcodes for Retail Product Labels</h3>
+          <p>Design and export scan-ready retail product barcodes (UPC-A, EAN-13, Code 128) in PIXNIVO. Learn sizing, quiet zones, contrast, and label printing tips.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

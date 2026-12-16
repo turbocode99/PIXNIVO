@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual OCR: Arabic, Hindi &amp; CJK Guide | PIXNIVO</title>
+  <meta name="description" content="Extract text from Arabic, Hindi, Chinese, Japanese, Korean, Russian, and European scans in PIXNIVO AI OCR Studio. Script-specific accuracy tips inside." />
+  <link rel="canonical" href="https://pixnivo.app/guides/how-to-extract-text-from-multilingual-documents/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/how-to-extract-text-from-multilingual-documents/" />
+  <meta property="og:title" content="Multilingual OCR: Arabic, Hindi &amp; CJK Guide | PIXNIVO" />
+  <meta property="og:description" content="Extract text from Arabic, Hindi, Chinese, Japanese, Korean, Russian, and European scans in PIXNIVO AI OCR Studio. Script-specific accuracy tips inside." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Extract Text from Arabic, Hindi, CJK, and European Documents",
+  "description": "Extract text from Arabic, Hindi, Chinese, Japanese, Korean, Russian, and European scans in PIXNIVO AI OCR Studio. Script-specific accuracy tips inside.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/how-to-extract-text-from-multilingual-documents/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI OCR",
+      "item": "https://pixnivo.app/guides/?category=AI%20OCR"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Extract Text from Arabic, Hindi, CJK, and European Documents",
+      "item": "https://pixnivo.app/guides/how-to-extract-text-from-multilingual-documents/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=AI%20OCR">AI OCR</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">AI OCR Studio</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">AI OCR</div>
+      <h1>How to Extract Text from Arabic, Hindi, CJK, and European Documents</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/ai-ocr">Tool: AI OCR Studio</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Extracting plain English text from a clean scan is the easiest case in OCR. Things get far more interesting when a document uses right-to-left connected Arabic script, Hindi Devanagari with its continuous top bar (shirorekha), dense Chinese/Japanese/Korean (CJK) characters, or European accents and Cyrillic letters. PIXNIVO AI OCR Studio (/ai-ocr) supports 12 languages out of the box—English, Spanish, French, German, Portuguese, Italian, Russian, Arabic, Hindi, Simplified Chinese, Japanese, and Korean—and lets you export UTF-8 TXT or Word files cleanly.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>AI OCR Studio</h3>
+          <p>Extract text from images and PDFs in 12 languages using Enhanced or fully private in-browser OCR.</p>
+        </div>
+        <a class="try-tool-btn" href="/ai-ocr">Open AI OCR Studio &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#supported-languages-and-script-characteristics">Supported Languages and Script Characteristics</a></li>
+          <li><a href="#step-by-step-multilingual-extraction-workflow">Step-by-Step Multilingual Extraction Workflow</a></li>
+          <li><a href="#script-specific-tips-for-cleaner-results">Script-Specific Tips for Cleaner Results</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Multilingual OCR workflow for right-to-left, Devanagari, CJK, Cyrillic, and European scripts." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Check Script</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Pick Language</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Use Enhanced OCR</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Export UTF-8/Word</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Multilingual OCR workflow for right-to-left, Devanagari, CJK, Cyrillic, and European scripts.</figcaption>
+      </figure>
+
+      <h2 id="supported-languages-and-script-characteristics">Supported Languages and Script Characteristics</h2>
+      <p>Every writing system presents distinct visual patterns to an OCR model. Selecting the exact language tells the engine which character vocabulary, diacritics, and reading direction to apply.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Script Group</th><th>Supported Languages in PIXNIVO</th><th>Key OCR Challenge</th><th>Recommended Engine</th></tr></thead>
+          <tbody>
+            <tr><td>Western European</td><td>English, Spanish, French, German, Portuguese, Italian</td><td>Accents, umlauts, cedillas, ligatures</td><td>Enhanced or Private</td></tr>
+            <tr><td>Cyrillic</td><td>Russian</td><td>Lookalike glyphs (А/A, В/B, Р/P, С/C)</td><td>Enhanced or Private</td></tr>
+            <tr><td>Right-to-Left (RTL)</td><td>Arabic</td><td>Connected cursive forms, dots, RTL ordering</td><td>Enhanced (PaddleOCR)</td></tr>
+            <tr><td>Indic (Devanagari)</td><td>Hindi</td><td>Top horizontal bar, vowel matras, conjuncts</td><td>Enhanced (PaddleOCR)</td></tr>
+            <tr><td>East Asian (CJK)</td><td>Simplified Chinese, Japanese, Korean</td><td>Thousands of dense multi-stroke characters</td><td>Enhanced (PaddleOCR)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="step-by-step-multilingual-extraction-workflow">Step-by-Step Multilingual Extraction Workflow</h2>
+      <p>Follow these steps to avoid garbled characters (mojibake) and broken word spacing across non-English scripts.</p>
+      <ol>
+        <li>Open PIXNIVO AI OCR Studio (/ai-ocr) and upload a sharp, upright image of your document.</li>
+        <li>Select the exact language from the 12-language dropdown before starting recognition. Never leave it on English when scanning non-Latin or accented scripts.</li>
+        <li>Choose the Enhanced (PaddleOCR) engine for Arabic, Hindi, Simplified Chinese, Japanese, and Korean, where neural line recognition handles complex strokes and ligatures noticeably better.</li>
+        <li>Run recognition and inspect a few lines in the preview to confirm accents, vowel marks, or RTL character order rendered cleanly.</li>
+        <li>Export to Word (.docx) if you need proper RTL paragraph direction and font rendering in Microsoft Word or Google Docs, or export to UTF-8 TXT for code and data pipelines.</li>
+      </ol>
+
+      <h2 id="script-specific-tips-for-cleaner-results">Script-Specific Tips for Cleaner Results</h2>
+      <p>Small capture habits make a huge difference when character shapes rely on tiny dots, accents, or fine strokes.</p>
+      <h3>Arabic documents</h3>
+      <p>Single dots distinguish letters like ب (ba), ت (ta), and ث (tha). Avoid low-resolution scans or heavy JPEG compression that blur dots together, and keep pages completely horizontal so connected baselines stay intact.</p>
+      <h3>Hindi (Devanagari) documents</h3>
+      <p>Upper and lower vowel marks (matras) sit tightly above and below the main headline bar. Scan at 300 DPI or higher so fine curved strokes above the top bar do not merge with the line above.</p>
+      <h3>Simplified Chinese, Japanese, and Korean</h3>
+      <p>Complex Kanji and Hanzi characters contain 15 or more strokes inside a small square. Zoom in or scan at higher resolution whenever source font sizes drop below 10 pt, and note that horizontal layouts generally extract more reliably than vertical book columns.</p>
+      <h3>European and Russian documents</h3>
+      <p>Selecting Spanish, French, German, Portuguese, Italian, or Russian explicitly prevents the engine from stripping accents (ñ, ç, é, ö) or confusing Cyrillic letters with visually identical Latin characters.</p>
+      <div class="callout-box"><p>Bilingual page tip: If a page is split into two distinct columns—say, English on the left and Japanese or Arabic on the right—crop each language column separately and run OCR with its matching language setting for noticeably cleaner text.</p></div>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Leaving the language selector on English when scanning Spanish, French, or German text.</h3>
+          <p>Always select the actual language so diacritics, inverted punctuation (¿ ¡), and characters like ß or ç are decoded properly.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Opening an exported TXT file in a legacy editor that defaults to ANSI instead of UTF-8.</h3>
+          <p>Open TXT exports in modern UTF-8 editors (VS Code, Notepad on Windows 11, TextEdit) or export directly to Word (.docx) for guaranteed Unicode display.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Using low-resolution thumbnails for dense Chinese, Japanese, or Hindi pages.</h3>
+          <p>Provide at least 300 DPI scans or full-resolution screenshots so tightly packed strokes remain visually distinct.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does PIXNIVO AI OCR Studio support right-to-left Arabic text?</summary>
+          <div class="faq-answer">Yes. Select Arabic from the language menu and use the Enhanced engine for best results on connected Arabic typography, then export to Word or UTF-8 TXT.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I extract text from a document that mixes two languages?</summary>
+          <div class="faq-answer">Short English terms or numbers inside another language usually come through fine, especially with the Enhanced engine. For full bilingual pages, cropping each language section and running its matching language pack yields the highest accuracy.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why did Russian text come out with random English letters?</summary>
+          <div class="faq-answer">That happens when the language dropdown is left on English. Switch the language to Russian so the OCR engine uses the Cyrillic alphabet instead of Latin lookalikes.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Are Simplified Chinese, Japanese, and Korean all separate options?</summary>
+          <div class="faq-answer">Yes. PIXNIVO provides dedicated language models for Simplified Chinese, Japanese, and Korean so each script uses its own character set and grammar priors.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Accurate multilingual OCR is mostly about matching the right language model to a sharp, well-lit image. With 12 built-in languages, Enhanced PaddleOCR for complex non-Latin scripts, and clean UTF-8 TXT or Word export, PIXNIVO AI OCR Studio handles international documents without extra plugins or font packs.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use AI OCR Studio on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/ai-ocr">Open AI OCR Studio &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-extract-text-from-images-using-ocr/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How to Extract Text from Images Using Online AI OCR</h3>
+          <p>Learn how to extract editable text from screenshots, photos, and scans with PIXNIVO AI OCR Studio. Compare engines, pick languages, and export TXT or Word.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-scanned-documents-to-text/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How to Convert Scanned Documents and Receipts into Editable Text</h3>
+          <p>Turn paper scans, invoices, and thermal receipts into editable TXT or Word files using PIXNIVO AI OCR Studio. Practical prep and accuracy tips included.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-ocr-technology-works-enhanced-vs-private/">
+          <span class="card-tag">AI OCR Studio</span>
+          <h3>How OCR Works: Choosing Between Enhanced and Private In-Browser Engines</h3>
+          <p>Understand how OCR turns pixels into text and learn when to pick PIXNIVO Enhanced PaddleOCR versus Private in-browser Tesseract for your files.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

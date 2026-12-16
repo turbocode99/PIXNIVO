@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code 128 vs EAN-13, UPC-A &amp; Data Matrix | PIXNIVO</title>
+  <meta name="description" content="Compare Code 128, EAN-13, UPC-A, Data Matrix, QR Code, and GS1 formats. Learn which symbology fits retail, shipping, and small-part labels." />
+  <link rel="canonical" href="https://pixnivo.app/guides/understanding-different-barcode-formats/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/understanding-different-barcode-formats/" />
+  <meta property="og:title" content="Code 128 vs EAN-13, UPC-A &amp; Data Matrix | PIXNIVO" />
+  <meta property="og:description" content="Compare Code 128, EAN-13, UPC-A, Data Matrix, QR Code, and GS1 formats. Learn which symbology fits retail, shipping, and small-part labels." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix",
+  "description": "Compare Code 128, EAN-13, UPC-A, Data Matrix, QR Code, and GS1 formats. Learn which symbology fits retail, shipping, and small-part labels.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/understanding-different-barcode-formats/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Barcode & QR Tools",
+      "item": "https://pixnivo.app/guides/?category=Barcode%20%26%20QR%20Tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix",
+      "item": "https://pixnivo.app/guides/understanding-different-barcode-formats/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=Barcode%20%26%20QR%20Tools">Barcode &amp; QR Tools</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Bulk Barcode &amp; QR Generator</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">Barcode &amp; QR Tools</div>
+      <h1>Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/barcode-tools">Tool: Bulk Barcode &amp; QR Generator</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Pick the wrong barcode format and your label might refuse to scan at a retail checkout, overflow a tiny component sticker, or reject your alphanumeric warehouse SKU. Every barcode symbology was engineered for a specific environment—retail POS, global logistics, high-density manufacturing, or smartphone engagement. Here is a practical breakdown of the major formats available in PIXNIVO Bulk Barcode & QR Code Generator (/barcode-tools) so you can choose the right one on the first try.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Bulk Barcode &amp; QR Generator</h3>
+          <p>Generate QR codes, Code 128, EAN-13, UPC-A, and Data Matrix labels in bulk with PDF, PNG, Word, and Excel export.</p>
+        </div>
+        <a class="try-tool-btn" href="/barcode-tools">Open Barcode Generator &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#side-by-side-comparison-of-core-barcode-symbologies">Side-by-Side Comparison of Core Barcode Symbologies</a></li>
+          <li><a href="#when-to-use-1d-linear-formats-code-128-ean-13-and-upc-a">When to Use 1D Linear Formats: Code 128, EAN-13, and UPC-A</a></li>
+          <li><a href="#when-to-step-up-to-2d-formats-data-matrix-and-qr-code">When to Step Up to 2D Formats: Data Matrix and QR Code</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Decision path for selecting the right barcode symbology based on data, space, and scanner hardware." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Check Data Type</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Check Label Size</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Match Scanner</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Pick Symbology</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Decision path for selecting the right barcode symbology based on data, space, and scanner hardware.</figcaption>
+      </figure>
+
+      <h2 id="side-by-side-comparison-of-core-barcode-symbologies">Side-by-Side Comparison of Core Barcode Symbologies</h2>
+      <p>The table below summarizes character limits, structure, and typical real-world deployments for the main formats supported in PIXNIVO.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Format</th><th>Type</th><th>Accepted Data</th><th>Length</th><th>Primary Use Case</th></tr></thead>
+          <tbody>
+            <tr><td>Code 128</td><td>1D Linear</td><td>Full ASCII (letters, digits, symbols)</td><td>Variable</td><td>Internal SKUs, shipping labels, warehouse bins</td></tr>
+            <tr><td>EAN-13</td><td>1D Linear</td><td>Numeric digits only (0–9)</td><td>13 digits (12 + check)</td><td>International retail point-of-sale</td></tr>
+            <tr><td>UPC-A</td><td>1D Linear</td><td>Numeric digits only (0–9)</td><td>12 digits (11 + check)</td><td>North American retail point-of-sale</td></tr>
+            <tr><td>Data Matrix</td><td>2D Matrix</td><td>Alphanumeric, binary, GS1 strings</td><td>Up to 2,335 chars</td><td>Small electronics, medical devices, lab vials</td></tr>
+            <tr><td>QR Code</td><td>2D Matrix</td><td>URLs, text, vCards, GS1 links</td><td>Up to 4,296 chars</td><td>Consumer packaging, menus, smartphone scanning</td></tr>
+            <tr><td>GS1</td><td>Structured Standard</td><td>Application Identifiers (GTIN, lot, expiry)</td><td>Variable structured</td><td>Supply chain, pharma, regulated logistics</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="when-to-use-1d-linear-formats-code-128-ean-13-and-upc-a">When to Use 1D Linear Formats: Code 128, EAN-13, and UPC-A</h2>
+      <p>Linear (1D) barcodes encode data strictly in the varying widths of vertical black bars and white spaces. They work with inexpensive laser scanners as well as modern camera-based imagers.</p>
+      <h3>Code 128: the all-purpose operations workhorse</h3>
+      <p>If you control both the labels and the scanners—such as warehouse shelving, asset tags, internal inventory, or shipping cartons—Code 128 is almost always the smartest 1D choice. It packs alphanumeric SKUs compactly and includes a built-in checksum for reliable reads.</p>
+      <h3>EAN-13 and UPC-A: retail checkout standards</h3>
+      <p>Use EAN-13 for global retail and UPC-A for North American retail stores. Both require official GS1-issued product numbers if you sell through third-party retailers or major marketplaces, and both rely on a strict trailing check digit to prevent misreads at the register.</p>
+
+      <h2 id="when-to-step-up-to-2d-formats-data-matrix-and-qr-code">When to Step Up to 2D Formats: Data Matrix and QR Code</h2>
+      <p>Once a barcode needs to carry more than ~20 characters—or fit on a label smaller than a postage stamp—linear bars become too wide or too thin to print cleanly. That is where 2D matrix codes take over.</p>
+      <h3>Data Matrix: built for tiny, high-reliability industrial labels</h3>
+      <p>Data Matrix stores dozens of characters in a square just a few millimeters wide, with built-in Reed-Solomon error correction so it still scans even if part of the sticker gets scuffed. Electronics makers, healthcare labs, and aerospace suppliers favor Data Matrix for direct part marking and small-vial tracking.</p>
+      <h3>QR Code: built for smartphones and consumers</h3>
+      <p>Every modern iOS and Android camera decodes QR Codes natively without a third-party app. Use QR Codes when customers, field technicians, or event guests will scan the label with a phone to open a URL, product manual, or registration page.</p>
+      <div class="callout-box"><p>Scanner check: Older single-line laser scanners can only read 1D barcodes (Code 128, EAN-13, UPC-A). Make sure your warehouse or retail hardware uses 2D area imagers before migrating internal labels to Data Matrix or QR Code.</p></div>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Trying to encode a 15-character alphanumeric SKU like &quot;TSHIRT-BLK-XL&quot; as an EAN-13 barcode.</h3>
+          <p>Use Code 128 for alphanumeric internal SKUs. Reserve EAN-13 and UPC-A strictly for 13-digit or 12-digit numeric retail identifiers.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Choosing a 1D Code 128 barcode for a 60-character URL on a small product box.</h3>
+          <p>Long strings make 1D barcodes excessively wide and hard to scan. Switch to a QR Code or Data Matrix so the symbol stays compact.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Assuming GS1 is a single visual barcode shape rather than a data standard.</h3>
+          <p>GS1 defines structured data rules (like GTIN, batch, and expiry date using Application Identifiers) that can be carried inside GS1-128, GS1 DataMatrix, or QR-based GS1 formats.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can North American retail scanners read EAN-13 barcodes?</summary>
+          <div class="faq-answer">Yes. Modern POS scanners in the US and Canada read both UPC-A and EAN-13, though some legacy retail chains still request 12-digit UPC-A for domestic store listings.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does Data Matrix scan better than QR Code on tiny labels?</summary>
+          <div class="faq-answer">Data Matrix uses a simpler L-shaped finder pattern instead of three large corner squares, leaving more room for actual data modules inside very small footprints.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I generate all of these formats in bulk in PIXNIVO?</summary>
+          <div class="faq-answer">Yes. PIXNIVO Bulk Barcode & QR Code Generator (/barcode-tools) supports QR Code, Code 128, EAN-13, UPC-A, Data Matrix, and GS1 with CSV/batch input and PDF, PNG .zip, Word, and Excel export.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What if I need specialized industrial symbologies like ITF-14, PDF417, or Aztec?</summary>
+          <div class="faq-answer">For 25+ industrial symbologies, GTIN check-digit Auto-Fix, and vector SVG/PDF exports, use PIXNIVO AIDC Studio (/aidc-studio).</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Choosing the right barcode format comes down to three questions: what characters you need to encode, how much label space you have, and what hardware will scan it. Once you match your use case to Code 128, EAN-13, UPC-A, Data Matrix, QR Code, or GS1, PIXNIVO lets you generate and export the whole batch cleanly.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Bulk Barcode &amp; QR Generator on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/barcode-tools">Open Barcode Generator &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-generate-barcodes-online-in-bulk/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>How to Generate Barcodes and QR Codes Online in Bulk</h3>
+          <p>Create hundreds of QR codes, Code 128, EAN-13, UPC-A, and Data Matrix barcodes from CSV or lists in PIXNIVO. Export to PDF, PNG zip, Word, or Excel.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-create-barcodes-for-product-labels/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>How to Create Printable Barcodes for Retail Product Labels</h3>
+          <p>Design and export scan-ready retail product barcodes (UPC-A, EAN-13, Code 128) in PIXNIVO. Learn sizing, quiet zones, contrast, and label printing tips.</p>
+        </a>
+        <a class="guide-card" href="/guides/barcode-vs-qr-code-whats-the-difference/">
+          <span class="card-tag">Bulk Barcode &amp; QR Generator</span>
+          <h3>Barcode vs QR Code: Key Differences and Which One to Choose</h3>
+          <p>Compare 1D barcodes and 2D QR codes across data capacity, scanner support, damage tolerance, and label space so you choose the right format in PIXNIVO.</p>
+        </a>
+        <a class="guide-card" href="/guides/getting-started-with-aidc-barcode-studio/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>Getting Started with PIXNIVO AIDC Studio for Industrial Barcodes</h3>
+          <p>Explore PIXNIVO AIDC Studio for industrial barcodes: 25+ symbologies, GTIN check-digit Auto-Fix, templates, library, CSV batches, and SVG/PDF exports.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-validate-and-fix-gtin-check-digits/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits</h3>
+          <p>Learn how Modulo-10 GTIN check digits work and how to validate or Auto-Fix GTIN-8, UPC-A, EAN-13, and GTIN-14 codes in PIXNIVO AIDC Studio.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-export-vector-svg-and-pdf-barcodes/">
+          <span class="card-tag">AIDC Barcode &amp; GTIN Studio</span>
+          <h3>Why Vector SVG and PDF Barcodes Scan Better Than Raster Images</h3>
+          <p>Learn why SVG and Vector PDF barcodes from PIXNIVO AIDC Studio outperform PNG/JPG in print and packaging, and when to choose each export format.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

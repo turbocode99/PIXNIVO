@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix Dark Shadows &amp; Low Contrast in PDF Scans | PIXNIVO</title>
+  <meta name="description" content="Rescue dark, shadowed, crooked, or low-contrast phone scans using simple PIXNIVO brightness, contrast, rotation, and crop adjustments." />
+  <link rel="canonical" href="https://pixnivo.app/guides/fixing-dark-shadows-in-scanned-pdfs/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/fixing-dark-shadows-in-scanned-pdfs/" />
+  <meta property="og:title" content="Fix Dark Shadows &amp; Low Contrast in PDF Scans | PIXNIVO" />
+  <meta property="og:description" content="Rescue dark, shadowed, crooked, or low-contrast phone scans using simple PIXNIVO brightness, contrast, rotation, and crop adjustments." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Fix Dark Shadows, Skewed Edges, and Low Contrast in Scans",
+  "description": "Rescue dark, shadowed, crooked, or low-contrast phone scans using simple PIXNIVO brightness, contrast, rotation, and crop adjustments.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/fixing-dark-shadows-in-scanned-pdfs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF Converters",
+      "item": "https://pixnivo.app/guides/?category=PDF%20Converters"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Fix Dark Shadows, Skewed Edges, and Low Contrast in Scans",
+      "item": "https://pixnivo.app/guides/fixing-dark-shadows-in-scanned-pdfs/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=PDF%20Converters">PDF Converters</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Scan to PDF</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">PDF Converters</div>
+      <h1>How to Fix Dark Shadows, Skewed Edges, and Low Contrast in Scans</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/pdf-tools#scan2pdf">Tool: Scan to PDF</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>3 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Sometimes you no longer have the original paper sheet in front of you—all you have is a dim phone capture with a heavy shadow across the bottom corner, crooked edges, or faint gray pencil writing. Instead of submitting a hard-to-read scan, you can rescue it in under two minutes using PIXNIVO's browser-based editing and PDF tools.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Scan to PDF</h3>
+          <p>Turn phone camera captures and paper scans into crisp, deskewed PDF documents.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#scan2pdf">Open Scan to PDF &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#diagnosing-what-makes-a-scan-hard-to-read">Diagnosing What Makes a Scan Hard to Read</a></li>
+          <li><a href="#step-by-step-rescuing-an-existing-dark-or-shadowy-pdf-scan">Step-by-Step: Rescuing an Existing Dark or Shadowy PDF Scan</a></li>
+          <li><a href="#why-subtle-adjustments-beat-extreme-filters">Why Subtle Adjustments Beat Extreme Filters</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Rescuing shadowy, crooked, or faded document scans using PIXNIVO image and PDF tools." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Export or Open Image</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Boost Contrast</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Rotate &amp; Crop Edges</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Rebuild Clean PDF</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Rescuing shadowy, crooked, or faded document scans using PIXNIVO image and PDF tools.</figcaption>
+      </figure>
+
+      <h2 id="diagnosing-what-makes-a-scan-hard-to-read">Diagnosing What Makes a Scan Hard to Read</h2>
+      <p>Most messy scans suffer from one or more of three fixable flaws: muddy gray paper background (low contrast), crooked framing or excess tabletop borders (skew/margins), or sideways orientation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scan Problem</th><th>Best PIXNIVO Fix</th><th>Target Result</th></tr></thead>
+          <tbody>
+            <tr><td>Dim gray paper & faint ink</td><td>Quick Photo Editor (/?tab=edit): boost Brightness +10 to +20, Contrast +20 to +35</td><td>Brighter white page with crisp dark text</td></tr>
+            <tr><td>Heavy desk clutter around edges</td><td>Quick Photo Editor Crop tool or Organize/Crop PDF (/pdf-tools#organize)</td><td>Tight, clean document borders</td></tr>
+            <tr><td>Sideways or upside-down page</td><td>Organize PDF (/pdf-tools#organize) rotate button</td><td>Every page upright and consistent</td></tr>
+            <tr><td>Slightly soft text on a small scan</td><td>Image Upscaler (/image-upscaler) 2x with edge sharpening</td><td>Sharper, more legible letters</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="step-by-step-rescuing-an-existing-dark-or-shadowy-pdf-scan">Step-by-Step: Rescuing an Existing Dark or Shadowy PDF Scan</h2>
+      <p>If your dim scan is already wrapped inside a PDF, you can extract it, clean up the tone and framing in seconds, and re-bundle it cleanly—all privately inside your browser.</p>
+      <ol>
+        <li>If the scan is already a PDF, export its pages to JPG using PIXNIVO PDF to JPG (/pdf-tools#pdf2jpg). (If you still have the original phone JPGs, start right at step 2.)</li>
+        <li>Open the dark or crooked page image in PIXNIVO Quick Photo Editor (/?tab=edit).</li>
+        <li>Crop tightly around the paper edges to eliminate dark tabletop borders and outer shadow areas.</li>
+        <li>Increase Contrast moderately (+15 to +35) and nudge Brightness upward (+10 to +20) until the background turns clean near-white while keeping fine print dark and unbroken.</li>
+        <li>Save the cleaned JPG(s) and recompile them into a crisp PDF using PIXNIVO JPG to PDF (/pdf-tools#jpg2pdf).</li>
+      </ol>
+
+      <h2 id="why-subtle-adjustments-beat-extreme-filters">Why Subtle Adjustments Beat Extreme Filters</h2>
+      <p>It is tempting to crank contrast and brightness all the way to +100 to force a pure white background, but pushing sliders too far washes out light blue signatures, faint rubber stamps, and thin pencil notes.</p>
+      <p>Zoom in on the smallest text or signature on the page while adjusting. Stop as soon as the paper background looks clean and every fine stroke remains solid and unbroken.</p>
+      <div class="callout-box"><p>Prevention beats repair: Next time you scan paper live in Scan to PDF, move near indirect side window light so shadows never land on the page in the first place.</p></div>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Pushing brightness too high and accidentally erasing a light-blue ink signature or official stamp.</h3>
+          <p>Adjust brightness and contrast gradually while watching signatures, checkboxes, and fine print closely.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Leaving huge dark desk borders around a cropped scan, which tricks printers into wasting black ink.</h3>
+          <p>Always crop right down to the paper edges in Quick Photo Editor or Organize/Crop PDF before printing or emailing.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Trying to fix a severe hard black shadow over tiny 6pt text when the paper is still sitting on your desk.</h3>
+          <p>If you still have the physical document, re-capturing it in even light with Scan to PDF takes 10 seconds and always beats heavy editing.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can I brighten a dark scan that is already saved as a PDF?</summary>
+          <div class="faq-answer">Yes. Convert the PDF pages to JPG with PIXNIVO PDF to JPG, brighten and crop them in Quick Photo Editor, and re-combine them into a clean PDF with JPG to PDF.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Will boosting contrast help if I plan to run OCR on the scanned PDF?</summary>
+          <div class="faq-answer">Yes. Increasing contrast between dark ink and a bright paper background—while trimming noisy desk edges—consistently improves OCR recognition accuracy.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I fix a page that was scanned sideways without re-editing the image?</summary>
+          <div class="faq-answer">Drop the PDF directly into PIXNIVO Organize PDF (/pdf-tools#organize), rotate just the sideways page 90 degrees, and download.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does a printed scan use so much toner if I do not fix the gray background?</summary>
+          <div class="faq-answer">A muddy gray background forces laser and inkjet printers to lay down light ink across the entire sheet. Brightening the page toward clean white saves toner and looks far more professional.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Dark shadows, crooked borders, and low contrast do not ruin a scan. Extract or open the image in PIXNIVO Quick Photo Editor, trim the edges, gently lift brightness and contrast, and recompile a crisp, readable PDF.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Scan to PDF on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#scan2pdf">Open Scan to PDF &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-scan-paper-documents-to-pdf/">
+          <span class="card-tag">Scan to PDF</span>
+          <h3>How to Turn Paper Documents and Phone Captures into Clean PDFs</h3>
+          <p>Use your phone or laptop camera in PIXNIVO Scan to PDF to capture multi-page paper documents into a single clean PDF privately—no app install needed.</p>
+        </a>
+        <a class="guide-card" href="/guides/lighting-and-framing-tips-for-scan-to-pdf/">
+          <span class="card-tag">Scan to PDF</span>
+          <h3>Lighting, Framing, and Perspective Tips for Crisp PDF Scans</h3>
+          <p>Learn simple lighting, camera angle, and flat-surface techniques to capture sharp, glare-free, readable paper scans with your phone camera.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-digitize-receipts-and-id-cards/">
+          <span class="card-tag">Scan to PDF</span>
+          <h3>How to Digitize Receipts, Forms, and ID Cards into Readable PDFs</h3>
+          <p>Capture fading thermal receipts, multi-page forms, and front-and-back ID cards into clean, readable, privacy-safe PDFs right in your browser.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-to-word-online/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert a PDF to an Editable Word Document Online</h3>
+          <p>Turn any digital PDF into an editable Word (.docx) file in seconds. Follow our step-by-step guide to keep headings, lists, and paragraphs intact.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-tables-to-excel/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert PDF Tables and Financial Statements to Excel</h3>
+          <p>Extract tables, invoices, and financial statements from PDF into structured Excel (.xlsx) spreadsheets without manual retyping or copy-paste errors.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-convert-pdf-to-powerpoint-slides/">
+          <span class="card-tag">PDF to Word, Excel &amp; PowerPoint</span>
+          <h3>How to Convert a PDF Presentation into Editable PowerPoint Slides</h3>
+          <p>Turn a PDF slide deck or handout back into an editable PowerPoint (.pptx) presentation. Learn how to map pages to slides and polish your deck.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

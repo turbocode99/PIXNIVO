@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split Oversized PDFs for Portal Upload Limits | PIXNIVO</title>
+  <meta name="description" content="Bypass strict 5 MB or 10 MB portal upload limits by splitting large PDFs into clean, logically named parts with PIXNIVO Split PDF." />
+  <link rel="canonical" href="https://pixnivo.app/guides/how-to-split-large-pdfs-for-portal-uploads/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/how-to-split-large-pdfs-for-portal-uploads/" />
+  <meta property="og:title" content="Split Oversized PDFs for Portal Upload Limits | PIXNIVO" />
+  <meta property="og:description" content="Bypass strict 5 MB or 10 MB portal upload limits by splitting large PDFs into clean, logically named parts with PIXNIVO Split PDF." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Split Oversized PDFs to Meet Portal Upload Limits",
+  "description": "Bypass strict 5 MB or 10 MB portal upload limits by splitting large PDFs into clean, logically named parts with PIXNIVO Split PDF.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/how-to-split-large-pdfs-for-portal-uploads/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF Organize & Security",
+      "item": "https://pixnivo.app/guides/?category=PDF%20Organize%20%26%20Security"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Split Oversized PDFs to Meet Portal Upload Limits",
+      "item": "https://pixnivo.app/guides/how-to-split-large-pdfs-for-portal-uploads/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=PDF%20Organize%20%26%20Security">PDF Organize &amp; Security</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Split PDF</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">PDF Organize &amp; Security</div>
+      <h1>How to Split Oversized PDFs to Meet Portal Upload Limits</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/pdf-tools#split">Tool: Split PDF</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>3 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Government immigration portals, university application systems, insurance claim forms, and court e-filing websites are notorious for rigid file-size limits—often 4 MB, 5 MB, or 10 MB per upload slot. When you have a 35 MB scanned document packet, compressing it down to 4 MB can turn fine print into unreadable blur. Splitting the PDF into cleanly numbered parts lets you meet the portal cap while keeping every page legible.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Split PDF</h3>
+          <p>Extract specific page ranges or split a PDF into individual single-page documents.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#split">Open Split PDF &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#compress-first-split-second-or-combine-both">Compress First, Split Second—or Combine Both</a></li>
+          <li><a href="#step-by-step-split-a-heavy-pdf-for-multi-slot-portals">Step-by-Step: Split a Heavy PDF for Multi-Slot Portals</a></li>
+          <li><a href="#how-to-estimate-where-to-split">How to Estimate Where to Split</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="When compression alone cannot hit a portal size cap, logical splitting keeps every page crisp." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Check Size Cap</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Try Compress</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Split by Section</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Label Parts</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">When compression alone cannot hit a portal size cap, logical splitting keeps every page crisp.</figcaption>
+      </figure>
+
+      <h2 id="compress-first-split-second-or-combine-both">Compress First, Split Second—or Combine Both</h2>
+      <p>Before breaking a document into parts, check whether a single compression pass gets you under the portal’s ceiling. If your file is 12 MB and the limit is 10 MB, PIXNIVO Compress PDF on Balanced will usually solve it without splitting at all.</p>
+      <p>When your file is 3x to 8x larger than the upload limit—such as a 40 MB property inspection report facing a 5 MB cap—splitting into logical sections is far better than crushing image quality to the point of illegibility.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Original File Size</th><th>Portal Limit</th><th>Recommended Approach</th></tr></thead>
+          <tbody>
+            <tr><td>8–14 MB</td><td>10 MB</td><td>Compress PDF (Light or Balanced) — no split needed</td></tr>
+            <tr><td>20–30 MB</td><td>10 MB</td><td>Compress PDF (Balanced) first, then split into 2 parts if still over 10 MB</td></tr>
+            <tr><td>35–60 MB (high-res scans)</td><td>5 MB per slot</td><td>Split into logical sections by document type or chapter, then apply Balanced compression if needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="step-by-step-split-a-heavy-pdf-for-multi-slot-portals">Step-by-Step: Split a Heavy PDF for Multi-Slot Portals</h2>
+      <p>Always split at natural document boundaries (between chapters, between bank statement months, or between exhibits) rather than cutting right through the middle of a form.</p>
+      <ol>
+        <li>Check the portal’s exact per-file limit and how many upload slots it accepts.</li>
+        <li>Review your PDF and note natural break points—for example, pages 1–12 (Part 1: Application & ID) and pages 13–24 (Part 2: Supporting Statements).</li>
+        <li>Open PIXNIVO Split PDF (/pdf-tools#split) and extract your first range, then download it and check its file size.</li>
+        <li>Repeat for the remaining ranges until every part sits comfortably below the portal’s ceiling (aim for 10–15% headroom below the stated cap).</li>
+        <li>Name each file clearly: "Application_Part1_of_3.pdf", "Application_Part2_of_3.pdf", and "Application_Part3_of_3.pdf".</li>
+      </ol>
+      <div class="callout-box"><p>Watch out for binary vs. decimal megabytes: A portal that says "5 MB max" sometimes enforces 5,000,000 bytes (~4.76 MiB). Aim for 4.5 MB or less to avoid surprise rejections.</p></div>
+
+      <h2 id="how-to-estimate-where-to-split">How to Estimate Where to Split</h2>
+      <p>Pages do not weigh the same. A 20-page PDF might have 18 light text pages (1 MB total) and 2 full-page color photo scans (14 MB total). If Part 1 still comes out heavier than expected, check which pages contain color photos or full-page scans and isolate them into their own smaller range.</p>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Splitting right in the middle of a multi-page contract or table</h3>
+          <p>Choose range breaks at natural section boundaries so reviewers can read each uploaded file as a coherent unit.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Hitting 4.98 MB on a 5 MB portal limit and getting rejected on upload</h3>
+          <p>Leave at least 10% headroom (target 4.5 MB for a 5 MB cap) to account for base64 encoding or decimal MB calculations.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Using vague filenames like split1.pdf and split2.pdf</h3>
+          <p>Use clear labels with part numbers and contents (e.g., "TaxReturn_2025_Part1of2.pdf") so reviewers immediately know the reading order.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why did my 50/50 page split produce one 18 MB file and one 2 MB file?</summary>
+          <div class="faq-answer">Because image-heavy scanned pages take far more space than digital text pages. Check where the scanned photos or attachments sit and adjust your page ranges accordingly.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Should I compress before splitting or split before compressing?</summary>
+          <div class="faq-answer">Either order works, though compressing the master file once with Balanced compression first often reduces the number of split parts you need.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What if the portal only allows ONE file upload and my PDF is still too big?</summary>
+          <div class="faq-answer">In that case, remove any unnecessary appendix pages with Organize PDF, then run PIXNIVO Compress PDF on Balanced or Strong to fit the single-file cap.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Are my immigration, tax, or HR documents safe when splitting on PIXNIVO?</summary>
+          <div class="faq-answer">Yes. PIXNIVO Split PDF runs locally inside your browser—your files are never uploaded to external servers.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Strict portal upload limits do not mean you have to sacrifice readable text. Combine smart page-range splitting in PIXNIVO Split PDF with clear part numbering so every upload passes on the first try.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Split PDF on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#split">Open Split PDF &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-split-pdf-pages-online/">
+          <span class="card-tag">Split PDF</span>
+          <h3>How to Split a PDF into Separate Files Online</h3>
+          <p>Split any multi-page PDF into individual pages or custom page ranges privately in your browser with PIXNIVO Split PDF. No uploads or sign-up needed.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-extract-specific-pages-from-pdf/">
+          <span class="card-tag">Split PDF</span>
+          <h3>How to Extract Specific Page Ranges from a Large PDF</h3>
+          <p>Pull exact chapters, exhibits, or signature pages from a large PDF using custom page ranges in PIXNIVO Split PDF. Fast, lossless, and private.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-separate-invoices-and-receipts-pdf/">
+          <span class="card-tag">Split PDF</span>
+          <h3>How to Separate Multi-Page Invoices and Receipts into Single PDFs</h3>
+          <p>Turn a batch-scanned PDF of invoices or receipts into individual single-page PDFs for accounting software using PIXNIVO Split PDF.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-merge-multiple-pdf-files-online/">
+          <span class="card-tag">Merge PDF</span>
+          <h3>How to Merge Multiple PDF Files Online</h3>
+          <p>Combine multiple PDF documents into one ordered file right in your browser with PIXNIVO Merge PDF. Private on-device processing with lossless page quality.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-combine-pdf-without-installing-software/">
+          <span class="card-tag">Merge PDF</span>
+          <h3>How to Combine PDF Documents Without Installing Software</h3>
+          <p>Learn how to combine PDF documents in your browser without downloading desktop apps or plugins. Fast, private, on-device merging with PIXNIVO.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-merge-pdf-on-mobile-and-desktop/">
+          <span class="card-tag">Merge PDF</span>
+          <h3>How to Merge PDF Files on Mobile and Desktop Browsers</h3>
+          <p>Step-by-step guide to merging PDF files on iPhone, Android, Windows, and Mac using your browser—no app downloads or cloud uploads required.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

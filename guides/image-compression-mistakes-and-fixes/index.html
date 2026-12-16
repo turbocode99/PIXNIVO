@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Image Compression Mistakes &amp; Fixes | PIXNIVO</title>
+  <meta name="description" content="Avoid blurry text, bloated PNGs, lost transparency, and double-compression artifacts with these practical image compression fixes." />
+  <link rel="canonical" href="https://pixnivo.app/guides/image-compression-mistakes-and-fixes/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/image-compression-mistakes-and-fixes/" />
+  <meta property="og:title" content="Common Image Compression Mistakes &amp; Fixes | PIXNIVO" />
+  <meta property="og:description" content="Avoid blurry text, bloated PNGs, lost transparency, and double-compression artifacts with these practical image compression fixes." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Common Image Compression Mistakes and How to Avoid Them",
+  "description": "Avoid blurry text, bloated PNGs, lost transparency, and double-compression artifacts with these practical image compression fixes.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/image-compression-mistakes-and-fixes/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Image Tools",
+      "item": "https://pixnivo.app/guides/?category=Image%20Tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Common Image Compression Mistakes and How to Avoid Them",
+      "item": "https://pixnivo.app/guides/image-compression-mistakes-and-fixes/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=Image%20Tools">Image Tools</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Image Compressor</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">Image Tools</div>
+      <h1>Common Image Compression Mistakes and How to Avoid Them</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/?tab=compress">Tool: Image Compressor</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>3 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Most bad-looking compressed images are not caused by the compression tool—they come from a handful of repeatable workflow habits. Overwriting originals, picking the wrong format, or squeezing a 5000-pixel photo down to 100 KB with quality alone will ruin even a great photograph. Here are the most common image compression mistakes and how to fix each one cleanly in PIXNIVO.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Image Compressor</h3>
+          <p>Compress JPG, PNG, and WebP images privately in your browser with quality and format controls.</p>
+        </div>
+        <a class="try-tool-btn" href="/?tab=compress">Open Image Compressor &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#mistake-1-compressing-before-resizing">Mistake 1: Compressing Before Resizing</a></li>
+          <li><a href="#mistake-2-using-the-wrong-format-for-the-job">Mistake 2: Using the Wrong Format for the Job</a></li>
+          <li><a href="#mistake-3-stacking-multiple-lossy-saves">Mistake 3: Stacking Multiple Lossy Saves</a></li>
+          <li><a href="#mistake-4-ignoring-color-gradients-and-dark-shadows">Mistake 4: Ignoring Color Gradients and Dark Shadows</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Troubleshooting loop for diagnosing and fixing poor image compression results." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Spot Artifact</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Check Source</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Fix Format/Size</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Re-Export Once</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Troubleshooting loop for diagnosing and fixing poor image compression results.</figcaption>
+      </figure>
+
+      <h2 id="mistake-1-compressing-before-resizing">Mistake 1: Compressing Before Resizing</h2>
+      <p>Trying to force a 4032 × 3024 px smartphone photo under 150 KB purely with a quality slider forces you into extreme compression (often below 40%). The result is blocky, muddy, and full of halos.</p>
+      <p>The fix is simple: resize first, compress second. If the photo will display at 1000 px wide, resize it to 1200 px or 1600 px in PIXNIVO Quick Photo Editor, then compress it at 80% quality in Image Compressor. You will get a sharper image at a smaller byte count.</p>
+
+      <h2 id="mistake-2-using-the-wrong-format-for-the-job">Mistake 2: Using the Wrong Format for the Job</h2>
+      <p>Every image format has a clear strength. Mismatching format and content either bloats your file size or destroys visual fidelity.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Clean Fix in PIXNIVO</th></tr></thead>
+          <tbody>
+            <tr><td>File is still 2+ MB after compression</td><td>Photograph saved as PNG</td><td>Switch output to WebP or JPG at 78%–84%</td></tr>
+            <tr><td>Transparent logo turned solid white/black</td><td>Transparent PNG exported as JPG</td><td>Re-export from original using WebP or PNG</td></tr>
+            <tr><td>Fuzzy halos around screenshot text</td><td>Screenshot saved as low-quality JPG</td><td>Use WebP at 85%–90% or PNG</td></tr>
+            <tr><td>Banding in smooth blue skies</td><td>Quality slider pushed too low (<65%)</td><td>Raise quality to 78%–84% or switch to WebP</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mistake-3-stacking-multiple-lossy-saves">Mistake 3: Stacking Multiple Lossy Saves</h2>
+      <p>Every time you open a JPG, tweak it, and save it again as JPG, the encoder re-quantizes existing artifacts. After three or four rounds—especially if a photo passed through a messaging app first—the image looks noticeably degraded.</p>
+      <p>Always keep an untouched master folder. When you need a smaller version or a different format, go back to the original file and run one clean export.</p>
+      <div class="callout-box"><p>Quick habit: Add a suffix like "-web" or "-compressed" to exported files so you never accidentally overwrite your master copy.</p></div>
+
+      <h2 id="mistake-4-ignoring-color-gradients-and-dark-shadows">Mistake 4: Ignoring Color Gradients and Dark Shadows</h2>
+      <p>Compression artifacts hide well in bright, detailed scenes like brick walls or grass, but they stand out immediately in dark shadows, moody studio backdrops, and sunset skies. Always inspect dark areas and smooth gradients before finalizing your download.</p>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Compressing an image that already went through WhatsApp, Instagram, or Slack.</h3>
+          <p>Messaging platforms aggressively strip resolution and re-compress images. Ask for or locate the original camera file before optimizing.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Applying one blind quality percentage to an entire website without checking outputs.</h3>
+          <p>Group assets by type—photos, UI screenshots, and transparent graphics—and give each group its own format and quality sweet spot.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Forgetting to check file size after converting WebP or JPG to PNG.</h3>
+          <p>Converting a lossy JPG into PNG never restores lost detail—it only inflates the file size. Keep photographs in JPG or WebP.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does my compressed photo look blurry around text?</summary>
+          <div class="faq-answer">Sharp high-contrast edges like text suffer from ringing artifacts at low JPG quality. Raise quality above 85% or switch to WebP or PNG for text-heavy graphics.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I undo over-compression on a saved JPG?</summary>
+          <div class="faq-answer">No tool can mathematically recover discarded JPG data. Always re-compress from the original file, or if the original is gone, try subtle sharpening in PIXNIVO Image Upscaler at 1x.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is smaller file size always better for SEO?</summary>
+          <div class="faq-answer">Smaller files speed up page loads, which helps SEO, but visibly degraded images hurt user trust and conversions. Aim for the smallest file that still looks crisp at display size.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why did my transparent background disappear after compression?</summary>
+          <div class="faq-answer">You likely exported the image as JPG, which does not support transparency. Switch the output format to WebP or PNG to preserve the transparent background.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Clean image compression comes down to four habits: start from the original file, resize oversized dimensions first, match the format to the subject, and stop lowering quality before artifacts appear.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Image Compressor on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/?tab=compress">Open Image Compressor &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-compress-images-online/">
+          <span class="card-tag">Image Compressor</span>
+          <h3>How to Compress Images Online Without Installing Software</h3>
+          <p>Shrink JPG, PNG, and WebP photos right in your browser with PIXNIVO Image Compressor. Adjust quality, convert formats, and keep every file private.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-reduce-image-size-for-websites/">
+          <span class="card-tag">Image Compressor</span>
+          <h3>How to Reduce Image Size for Faster Website Loading</h3>
+          <p>Cut page weight and improve Core Web Vitals by compressing hero banners, product shots, and blog images to WebP or JPG in PIXNIVO.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-compress-jpg-without-quality-loss/">
+          <span class="card-tag">Image Compressor</span>
+          <h3>How to Compress JPG Images Without Noticeable Quality Loss</h3>
+          <p>Learn the sweet-spot quality range to shrink JPG photos cleanly in PIXNIVO without introducing blockiness, halos, or muddy skin tones.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-crop-and-resize-photos-online/">
+          <span class="card-tag">Quick Photo Editor</span>
+          <h3>How to Crop and Resize Photos Online in Seconds</h3>
+          <p>Crop distracting edges and resize photos to exact pixel dimensions in your browser using PIXNIVO Quick Photo Editor with instant export.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-fix-dark-or-washed-out-photos/">
+          <span class="card-tag">Quick Photo Editor</span>
+          <h3>How to Fix Dark or Washed-Out Photos Using Tone Controls</h3>
+          <p>Rescue underexposed indoor shots and flat hazy photos with brightness, contrast, and saturation controls in PIXNIVO Quick Photo Editor.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-rotate-and-straighten-photos/">
+          <span class="card-tag">Quick Photo Editor</span>
+          <h3>How to Rotate, Flip, and Straighten Photos Without Quality Loss</h3>
+          <p>Fix sideways phone photos, mirror selfies, and level crooked horizons cleanly in your browser using PIXNIVO Quick Photo Editor.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

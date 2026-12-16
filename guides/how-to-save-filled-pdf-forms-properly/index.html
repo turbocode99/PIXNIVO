@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save Filled PDF Forms Without Losing Data | PIXNIVO</title>
+  <meta name="description" content="Stop sending blank PDF forms by mistake. Learn why filled answers disappear in some viewers and how to save and verify PDF forms cleanly in PIXNIVO." />
+  <link rel="canonical" href="https://pixnivo.app/guides/how-to-save-filled-pdf-forms-properly/" />
+  <meta name="theme-color" content="#fafafa" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pixnivo.app/guides/how-to-save-filled-pdf-forms-properly/" />
+  <meta property="og:title" content="Save Filled PDF Forms Without Losing Data | PIXNIVO" />
+  <meta property="og:description" content="Stop sending blank PDF forms by mistake. Learn why filled answers disappear in some viewers and how to save and verify PDF forms cleanly in PIXNIVO." />
+
+  <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var savedConsent = localStorage.getItem('pixnivo_consent_v2');
+      if (savedConsent) {
+        var parsed = JSON.parse(savedConsent);
+        gtag('consent', 'default', {
+          'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+          'ad_storage': parsed.advertising ? 'granted' : 'denied',
+          'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+          'ad_personalization': parsed.advertising ? 'granted' : 'denied'
+        });
+      } else {
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied'
+        });
+      }
+    } catch(e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RDW8F1H9D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RDW8F1H9D');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8972850134795669" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261217" />
+  <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
+  <script src="/assets/js/site.js?v=20261217"></script>
+
+  <!-- Instant Theme Detection Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('pixnivo_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Save Filled PDF Forms So Your Answers Never Disappear",
+  "description": "Stop sending blank PDF forms by mistake. Learn why filled answers disappear in some viewers and how to save and verify PDF forms cleanly in PIXNIVO.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pixnivo.app/guides/how-to-save-filled-pdf-forms-properly/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PIXNIVO",
+    "url": "https://pixnivo.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pixnivo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pixnivo.app/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF Edit, Sign & AI",
+      "item": "https://pixnivo.app/guides/?category=PDF%20Edit%2C%20Sign%20%26%20AI"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Save Filled PDF Forms So Your Answers Never Disappear",
+      "item": "https://pixnivo.app/guides/how-to-save-filled-pdf-forms-properly/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="/" aria-label="PIXNIVO home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="brand-name">PIX<span>NIVO</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><span>Image Tools</span></a>
+        <a class="nav-link" href="/pdf-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF Tools</span></a>
+        <a class="nav-link" href="/ai-ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>AI OCR</span></a>
+        <a class="nav-link" href="/aidc-studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg><span>AIDC Studio</span></a>
+        <a class="nav-link" href="/guides/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+        <div class="nav-divider" role="separator"></div>
+        <a class="nav-link nav-secondary" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About</span></a>
+        <a class="nav-link nav-secondary" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/?category=PDF%20Edit%2C%20Sign%20%26%20AI">PDF Edit, Sign &amp; AI</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Fill Forms &amp; Repair PDF</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-eyebrow">PDF Edit, Sign &amp; AI</div>
+      <h1>How to Save Filled PDF Forms So Your Answers Never Disappear</h1>
+      <div class="guide-meta-bar">
+        <a class="guide-tool-pill" href="/pdf-tools#forms">Tool: Fill Forms &amp; Repair PDF</a>
+        <span>Updated 2026-12-17</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p>Almost everyone has experienced the frustration of spending twenty minutes filling out a detailed PDF application, emailing it off, and getting a reply that says: "You sent us a blank form." That problem rarely means you forgot to type—it happens because of how different browsers and PDF viewers handle unsaved form state. Here is why filled PDF answers vanish and how to save them reliably every time.</p>
+
+      <div class="try-tool-banner">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Ready to try it?</div>
+          <h3>Fill Forms &amp; Repair PDF</h3>
+          <p>Complete interactive PDF form fields or rebuild damaged and unreadable PDF structures.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#forms">Open Fill PDF Forms &rarr;</a>
+      </div>
+
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">In this guide</p>
+        <ul>
+          <li><a href="#why-filled-pdf-forms-sometimes-arrive-blank">Why Filled PDF Forms Sometimes Arrive Blank</a></li>
+          <li><a href="#the-four-step-safe-save-routine-in-pixnivo">The Four-Step Safe-Save Routine in PIXNIVO</a></li>
+          <li><a href="#common-saving-traps-compared">Common Saving Traps Compared</a></li>
+          <li><a href="#combining-saved-forms-with-signatures-and-archiving">Combining Saved Forms with Signatures and Archiving</a></li>
+          <li><a href="#common-mistakes">Common Mistakes and Solutions</a></li>
+          <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <figure class="guide-diagram-card">
+        <svg viewBox="0 0 760 150" role="img" aria-label="Saving explicitly through PIXNIVO Fill PDF Forms and reopening the file in a viewer ensures your entered values stay intact for every recipient." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+            </marker>
+          </defs>
+          
+          <rect x="14" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="40" cy="56" r="11" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">1</text>
+          <text x="30" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Complete Fields</text>
+          <line x1="176" y1="75" x2="198" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="202" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="228" cy="56" r="11" fill="#f97316"/>
+          <text x="228" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">2</text>
+          <text x="218" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Click Save Form</text>
+          <line x1="364" y1="75" x2="386" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="390" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="416" cy="56" r="11" fill="#f97316"/>
+          <text x="416" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">3</text>
+          <text x="406" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Reopen &amp; Verify</text>
+          <line x1="552" y1="75" x2="574" y2="75" stroke="#f97316" stroke-width="2" marker-end="url(#arrowHead)"/>
+          <rect x="578" y="34" width="160" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="604" cy="56" r="11" fill="#f97316"/>
+          <text x="604" y="60" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">4</text>
+          <text x="594" y="94" fill="currentColor" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Rename &amp; Send</text>
+          
+        </svg>
+        <figcaption class="guide-diagram-caption">Saving explicitly through PIXNIVO Fill PDF Forms and reopening the file in a viewer ensures your entered values stay intact for every recipient.</figcaption>
+      </figure>
+
+      <h2 id="why-filled-pdf-forms-sometimes-arrive-blank">Why Filled PDF Forms Sometimes Arrive Blank</h2>
+      <p>When you open a PDF directly inside a web browser’s built-in viewer and click the standard Download icon, several browsers download the original untouched file from the URL rather than the modified copy containing your typed answers. Similarly, macOS Preview and certain mobile viewers occasionally store form values in viewer-specific layers that older Windows readers do not display properly.</p>
+      <p>Using a dedicated form-saving workflow like PIXNIVO Fill PDF Forms writes your field values directly into the PDF structure before generating a brand-new download file, eliminating the "downloaded the blank original" trap.</p>
+
+      <h2 id="the-four-step-safe-save-routine-in-pixnivo">The Four-Step Safe-Save Routine in PIXNIVO</h2>
+      <p>Follow this quick habit whenever you submit an application, vendor packet, or enrollment form.</p>
+      <ol>
+        <li>Load the blank form into PIXNIVO Fill PDF Forms (/pdf-tools#forms) rather than typing inside an email preview window.</li>
+        <li>Enter all required text and checkbox responses, then click Save Filled Form so PIXNIVO writes a fresh PDF containing your answers.</li>
+        <li>Rename the downloaded file immediately—for example, from Form_W9_Blank.pdf to Form_W9_Completed_2026.pdf—so you cannot confuse it with the empty copy.</li>
+        <li>Close PIXNIVO and open your newly saved PDF in a separate viewer (such as Chrome, Edge, Safari, or Adobe Reader) to verify every field displays cleanly.</li>
+      </ol>
+
+      <h2 id="common-saving-traps-compared">Common Saving Traps Compared</h2>
+      <p>Knowing which save actions preserve your data—and which ones silently discard it—saves you from retyping long forms.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Action Taken</th><th>What Actually Happens</th><th>Result for Recipient</th></tr></thead>
+          <tbody>
+            <tr><td>Click Save Filled Form in PIXNIVO</td><td>Writes field values into a newly generated PDF blob on-device</td><td>Reliable—answers appear across viewers</td></tr>
+            <tr><td>Browser Download button on a live URL</td><td>Often re-fetches the original blank PDF from the server</td><td>High risk of sending a completely blank form</td></tr>
+            <tr><td>Close tab without exporting</td><td>Temporary browser memory is discarded immediately</td><td>All typed answers are lost</td></tr>
+            <tr><td>Attach original file from Downloads</td><td>Sends the earlier blank file with a matching filename</td><td>Recipient sees an empty form</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-box"><p>Quick sanity check: Compare file sizes or modified timestamps before attaching. Your saved filled PDF will always have the newest timestamp in your Downloads folder.</p></div>
+
+      <h2 id="combining-saved-forms-with-signatures-and-archiving">Combining Saved Forms with Signatures and Archiving</h2>
+      <p>If your completed form also requires a handwritten signature, always save the filled PDF first and verify your answers before loading it into PIXNIVO Sign PDF (/pdf-tools#sign). Once both fields and signature are confirmed, archive the finished file in a dedicated Submitted Forms folder so you have an exact record of what you sent.</p>
+
+
+      <h2 id="common-mistakes">Common Mistakes and Solutions</h2>
+      <div class="mistakes-list">
+        <div class="mistake-item">
+          <h3>Leaving the downloaded file named &quot;application.pdf&quot; right next to the blank &quot;application.pdf&quot;</h3>
+          <p>Rename the exported file immediately to include _Filled or _Completed so you never attach the wrong one.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Closing the browser tab before checking that the download actually finished</h3>
+          <p>Open your Downloads folder and visually inspect the saved PDF before closing the PIXNIVO tab.</p>
+        </div>
+        <div class="mistake-item">
+          <h3>Typing directly into an email client’s built-in PDF previewer</h3>
+          <p>Download the blank PDF to your device first, then open it in PIXNIVO Fill PDF Forms to fill and save properly.</p>
+        </div>
+      </div>
+
+      <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does my filled form look right on my Mac but blank on my colleague’s Windows PC?</summary>
+          <div class="faq-answer">Some viewers write form updates in ways that do not refresh visual appearance streams across all PDF readers. Exporting through PIXNIVO Fill PDF Forms and verifying in Chrome or Adobe Reader helps catch visibility issues before sending.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I reopen a form I saved in PIXNIVO and edit one answer later?</summary>
+          <div class="faq-answer">Yes. If you keep the filled PDF, you can reload it into PIXNIVO Fill PDF Forms to update interactive field values and save a fresh copy.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What if an online portal rejects my filled PDF because it is too large?</summary>
+          <div class="faq-answer">After verifying your saved form, run it through PIXNIVO Compress PDF (/pdf-tools#compress) to shrink the file size while keeping your filled text crisp.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Save Filled Form work offline once the page is loaded?</summary>
+          <div class="faq-answer">Yes. Because PIXNIVO Fill PDF Forms processes everything locally on your device, your form is generated in-browser without uploading your answers.</div>
+        </details>
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>Never trust an unverified browser tab with twenty minutes of form entry. Fill your PDF inside PIXNIVO Fill PDF Forms, click Save Filled Form, rename the file clearly, and reopen it once before hitting Send.</p>
+
+      <div class="try-tool-banner" style="margin-top:32px;">
+        <div class="try-tool-copy">
+          <div class="try-tool-eyebrow">Put this guide into practice</div>
+          <h3>Use Fill Forms &amp; Repair PDF on PIXNIVO</h3>
+          <p>Free, fast, and built with privacy in mind — no sign-up or watermark required.</p>
+        </div>
+        <a class="try-tool-btn" href="/pdf-tools#forms">Open Fill PDF Forms &rarr;</a>
+      </div>
+    </article>
+
+    <section class="related-guides-section" aria-label="Related guides">
+      <h2>Related Guides</h2>
+      <div class="related-guides-grid">
+        <a class="guide-card" href="/guides/how-to-fill-out-pdf-forms-online/">
+          <span class="card-tag">Fill Forms &amp; Repair PDF</span>
+          <h3>How to Fill Out Interactive PDF Forms Online Without Printing</h3>
+          <p>Complete tax packets, HR onboarding forms, and applications directly in your browser using PIXNIVO Fill PDF Forms—processed privately on-device.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-repair-corrupted-or-broken-pdf/">
+          <span class="card-tag">Fill Forms &amp; Repair PDF</span>
+          <h3>How to Repair a Damaged or Unreadable PDF File Online</h3>
+          <p>Fix unreadable PDFs with broken cross-reference tables or damaged headers. Recover intact pages quickly using PIXNIVO Repair PDF.</p>
+        </a>
+        <a class="guide-card" href="/guides/why-pdfs-become-corrupted-and-how-to-prevent-it/">
+          <span class="card-tag">Fill Forms &amp; Repair PDF</span>
+          <h3>Why PDF Files Become Corrupted and How to Prevent Data Loss</h3>
+          <p>Discover the top causes of corrupted PDF files—from interrupted downloads to bad USB ejects—and simple habits that protect important documents.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-edit-pdf-files-online-free/">
+          <span class="card-tag">Edit PDF</span>
+          <h3>How to Edit and Annotate PDF Files Online for Free</h3>
+          <p>Learn how to add text annotations, notes, and remarks to PDF pages right in your browser using PIXNIVO Edit PDF—processed on-device with no sign-up.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-add-text-and-callouts-to-pdf/">
+          <span class="card-tag">Edit PDF</span>
+          <h3>How to Add Text Notes, Labels, and Callouts to Existing PDFs</h3>
+          <p>Add concise text notes, document labels, and clear reviewer callouts to existing PDFs in your browser with PIXNIVO Edit PDF—fast and private.</p>
+        </a>
+        <a class="guide-card" href="/guides/how-to-highlight-and-markup-study-pdfs/">
+          <span class="card-tag">Edit PDF</span>
+          <h3>How to Highlight and Mark Up Study Notes and Contracts in PDF</h3>
+          <p>Organize study readings and contract reviews with clear PDF markup workflows, structured margin notes, and browser-based annotation in PIXNIVO.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PIXNIVO home">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="brand-name">PIX<span>NIVO</span></span>
+        </a>
+        <p>Fast, privacy-first image, PDF, OCR, and barcode tools that run right in your browser. No sign-up, no watermarks.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Image tools</h2>
+        <ul>
+          <li><a href="/?tab=compress">Image Compressor</a></li>
+          <li><a href="/?tab=edit">Quick Photo Editor</a></li>
+          <li><a href="/?tab=bg">AI Background Remover</a></li>
+          <li><a href="/image-upscaler">Image Upscaler</a></li>
+          <li><a href="/photo-editor">Photo Studio Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Document &amp; ID tools</h2>
+        <ul>
+          <li><a href="/pdf-tools#merge">Merge PDF</a></li>
+          <li><a href="/pdf-tools#compress">Compress PDF</a></li>
+          <li><a href="/pdf-tools#pdf2word">PDF to Word</a></li>
+          <li><a href="/ai-ocr">AI OCR</a></li>
+          <li><a href="/barcode-tools">Barcode Generator</a></li>
+          <li><a href="/aidc-studio">AIDC Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Knowledge Center</h2>
+        <ul>
+          <li><a href="/guides/">All 120+ Guides</a></li>
+          <li><a href="/guides/?category=Image+Tools">Image Guides</a></li>
+          <li><a href="/guides/?category=PDF+Organize+%26+Security">PDF Security Guides</a></li>
+          <li><a href="/guides/?category=PDF+Converters">PDF Converter Guides</a></li>
+          <li><a href="/guides/?category=AI+OCR">OCR Guides</a></li>
+          <li><a href="/guides/?category=Barcode+%26+QR+Tools">Barcode &amp; QR Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company &amp; Legal</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PIXNIVO. All rights reserved.</span>
+      <span>Privacy-first tools &middot; Most processing happens directly on your device.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
