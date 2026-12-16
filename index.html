@@ -10,15 +10,16 @@
       window.location.replace('/admin.html' + window.location.search + window.location.hash);
     }
   </script>
-  <title>PIXNIVO &mdash; Smart Image Tool | 100% Private, In-Browser Image Studio</title>
-  <meta name="description" content="Compress, edit, and remove backgrounds with AI directly in your browser. 100% private, instant results, no uploads to servers." />
+  <title>PIXNIVO — Free Private In-Browser Image &amp; AI Studio</title>
+  <meta name="description" content="Compress, edit, resize, and remove backgrounds with AI directly in your browser. 100% private, instant results, and free with zero server uploads." />
+  <link rel="canonical" href="https://pixnivo.app/" />
   <meta name="theme-color" content="#fafafa" />
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pixnivo.app/" />
-  <meta property="og:title" content="PIXNIVO &mdash; Smart Image Tool" />
-  <meta property="og:description" content="Compress, edit, and remove backgrounds with AI directly in your browser. 100% private, zero uploads." />
+  <meta property="og:title" content="PIXNIVO — Free Private In-Browser Image &amp; AI Studio" />
+  <meta property="og:description" content="Compress, edit, resize, and remove backgrounds with AI directly in your browser. 100% private, instant results, and free with zero server uploads." />
   <meta property="og:image" content="https://pixnivo.app/assets/og-image.png" />
 
     <!-- Google Consent Mode v2 Default (MUST run before Gtag & AdSense) -->
@@ -83,6 +84,28 @@
         document.documentElement.setAttribute('data-theme', theme);
       } catch(e) {}
     })();
+  </script>
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PIXNIVO Image Studio",
+    "url": "https://pixnivo.app/",
+    "description": "Compress, edit, resize, and remove backgrounds with AI directly in your browser. 100% private, instant results, and free with zero server uploads.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PIXNIVO",
+      "url": "https://pixnivo.app/"
+    }
+  }
   </script>
 </head>
 <body>
