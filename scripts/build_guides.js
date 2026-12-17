@@ -360,6 +360,7 @@ ${relatedGuides.map(rg => `        <a class="guide-card" href="${esc(rg.url)}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(guide.metaTitle)}</title>
   <meta name="description" content="${esc(guide.metaDescription)}" />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${canonical}" />
   <meta name="theme-color" content="#fafafa" />
 
@@ -479,6 +480,7 @@ function renderHubHtml(allGuides, canonicalUrl) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guides &amp; Best Practices — ${allGuides.length} Tutorials | PIXNIVO</title>
   <meta name="description" content="Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${canonicalUrl}" />
   <meta name="theme-color" content="#fafafa" />
 
@@ -540,7 +542,7 @@ ${Object.values(registry.tools).map(t => `            <button type="button" clas
       <p class="hint blog-count" id="resultCount" aria-live="polite">Showing ${Math.min(24, allGuides.length)} of ${allGuides.length} guides</p>
 
       <div class="guides-grid" id="guidesGrid">
-${allGuides.slice(0, 24).map(g => `        <a class="guide-card" href="${esc(g.url)}">
+${allGuides.map(g => `        <a class="guide-card" href="${esc(g.url)}">
           <span class="card-tag">${esc(g.toolName)}</span>
           <h3>${esc(g.title)}</h3>
           <p>${esc(g.excerpt)}</p>
