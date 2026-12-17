@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 126,
+  "totalGuides": 139,
   "categories": [
     {
       "id": "image-tools",
@@ -337,6 +337,7 @@
   },
   "guides": [
     {
+      "id": "guide-how-to-compress-images-online",
       "slug": "how-to-compress-images-online",
       "url": "/guides/how-to-compress-images-online/",
       "title": "How to Compress Images Online Without Installing Software",
@@ -351,9 +352,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 822,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-reduce-image-size-for-websites",
       "slug": "how-to-reduce-image-size-for-websites",
       "url": "/guides/how-to-reduce-image-size-for-websites/",
       "title": "How to Reduce Image Size for Faster Website Loading",
@@ -368,9 +371,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 744,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-compress-jpg-without-quality-loss",
       "slug": "how-to-compress-jpg-without-quality-loss",
       "url": "/guides/how-to-compress-jpg-without-quality-loss/",
       "title": "How to Compress JPG Images Without Noticeable Quality Loss",
@@ -385,9 +390,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 712,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-optimize-png-and-webp-images",
       "slug": "how-to-optimize-png-and-webp-images",
       "url": "/guides/how-to-optimize-png-and-webp-images/",
       "title": "How to Optimize PNG and WebP Images for Web Performance",
@@ -402,9 +409,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 659,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-image-compression-mistakes-and-fixes",
       "slug": "image-compression-mistakes-and-fixes",
       "url": "/guides/image-compression-mistakes-and-fixes/",
       "title": "Common Image Compression Mistakes and How to Avoid Them",
@@ -419,9 +428,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 668,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-crop-and-resize-photos-online",
       "slug": "how-to-crop-and-resize-photos-online",
       "url": "/guides/how-to-crop-and-resize-photos-online/",
       "title": "How to Crop and Resize Photos Online in Seconds",
@@ -436,9 +447,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 648,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-fix-dark-or-washed-out-photos",
       "slug": "how-to-fix-dark-or-washed-out-photos",
       "url": "/guides/how-to-fix-dark-or-washed-out-photos/",
       "title": "How to Fix Dark or Washed-Out Photos Using Tone Controls",
@@ -453,9 +466,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 697,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-rotate-and-straighten-photos",
       "slug": "how-to-rotate-and-straighten-photos",
       "url": "/guides/how-to-rotate-and-straighten-photos/",
       "title": "How to Rotate, Flip, and Straighten Photos Without Quality Loss",
@@ -470,9 +485,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 660,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-prepare-photos-for-social-media",
       "slug": "how-to-prepare-photos-for-social-media",
       "url": "/guides/how-to-prepare-photos-for-social-media/",
       "title": "How to Resize and Frame Photos for Social Media Platforms",
@@ -487,9 +504,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 650,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-quick-photo-editing-mistakes-to-avoid",
       "slug": "quick-photo-editing-mistakes-to-avoid",
       "url": "/guides/quick-photo-editing-mistakes-to-avoid/",
       "title": "Common Photo Editing Mistakes and How to Fix Them",
@@ -504,9 +523,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 675,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-remove-image-background-online",
       "slug": "how-to-remove-image-background-online",
       "url": "/guides/how-to-remove-image-background-online/",
       "title": "How to Remove an Image Background Online Privately",
@@ -521,9 +542,11 @@
       "popular": true,
       "readTime": "3 min read",
       "words": 654,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-create-transparent-png-cutouts",
       "slug": "how-to-create-transparent-png-cutouts",
       "url": "/guides/how-to-create-transparent-png-cutouts/",
       "title": "How to Create Clean Transparent PNG Cutouts for Logos and Products",
@@ -538,9 +561,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 673,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-change-photo-background-color",
       "slug": "how-to-change-photo-background-color",
       "url": "/guides/how-to-change-photo-background-color/",
       "title": "How to Replace a Photo Background with Solid White or Custom Colors",
@@ -555,9 +580,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 675,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-get-clean-hair-and-edge-cutouts",
       "slug": "how-to-get-clean-hair-and-edge-cutouts",
       "url": "/guides/how-to-get-clean-hair-and-edge-cutouts/",
       "title": "How to Get Cleaner Hair and Edge Cutouts with AI Background Removal",
@@ -572,9 +599,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 737,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-background-removal-problems",
       "slug": "common-background-removal-problems",
       "url": "/guides/common-background-removal-problems/",
       "title": "Common Background Removal Problems and Practical Fixes",
@@ -589,9 +618,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 659,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-upscale-low-resolution-images",
       "slug": "how-to-upscale-low-resolution-images",
       "url": "/guides/how-to-upscale-low-resolution-images/",
       "title": "How to Upscale Low-Resolution Images 2x or 4x Online",
@@ -606,9 +637,11 @@
       "popular": true,
       "readTime": "3 min read",
       "words": 642,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-sharpen-soft-photos-at-1x",
       "slug": "how-to-sharpen-soft-photos-at-1x",
       "url": "/guides/how-to-sharpen-soft-photos-at-1x/",
       "title": "How to Sharpen Slightly Soft Photos Without Enlarging Them",
@@ -623,9 +656,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 664,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-upscale-logos-and-screenshots",
       "slug": "how-to-upscale-logos-and-screenshots",
       "url": "/guides/how-to-upscale-logos-and-screenshots/",
       "title": "How to Enlarge Logos, UI Screenshots, and Graphics Cleanly",
@@ -640,9 +675,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 633,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-prepare-upscaled-images-for-print",
       "slug": "how-to-prepare-upscaled-images-for-print",
       "url": "/guides/how-to-prepare-upscaled-images-for-print/",
       "title": "How to Upscale Photos for Sharp Prints Without Halo Artifacts",
@@ -657,9 +694,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 705,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-image-upscaling-limits-and-best-practices",
       "slug": "image-upscaling-limits-and-best-practices",
       "url": "/guides/image-upscaling-limits-and-best-practices/",
       "title": "Image Upscaling Mistakes, Limits, and How to Get Better Results",
@@ -674,9 +713,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 610,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-getting-started-with-photo-studio-pro",
       "slug": "getting-started-with-photo-studio-pro",
       "url": "/guides/getting-started-with-photo-studio-pro/",
       "title": "Getting Started with Layers and Masks in Photo Studio Pro",
@@ -691,9 +732,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 708,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-use-lasso-and-marquee-selections",
       "slug": "how-to-use-lasso-and-marquee-selections",
       "url": "/guides/how-to-use-lasso-and-marquee-selections/",
       "title": "How to Make Precise Freehand Lasso and Marquee Selections",
@@ -708,9 +751,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 623,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-retouch-portraits-with-healing-tools",
       "slug": "how-to-retouch-portraits-with-healing-tools",
       "url": "/guides/how-to-retouch-portraits-with-healing-tools/",
       "title": "How to Retouch Portraits Using Spot Healing and Frequency Separation",
@@ -725,9 +770,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 677,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-apply-filters-and-color-adjustments",
       "slug": "how-to-apply-filters-and-color-adjustments",
       "url": "/guides/how-to-apply-filters-and-color-adjustments/",
       "title": "How to Apply Selective Filters and Non-Destructive Color Adjustments",
@@ -742,9 +789,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 642,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-use-brushes-shapes-and-typography",
       "slug": "how-to-use-brushes-shapes-and-typography",
       "url": "/guides/how-to-use-brushes-shapes-and-typography/",
       "title": "How to Use Brushes, Vector Shapes, and Typography in Photo Studio Pro",
@@ -759,9 +808,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 756,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-merge-multiple-pdf-files-online",
       "slug": "how-to-merge-multiple-pdf-files-online",
       "url": "/guides/how-to-merge-multiple-pdf-files-online/",
       "title": "How to Merge Multiple PDF Files Online",
@@ -776,9 +827,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 813,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-combine-pdf-without-installing-software",
       "slug": "how-to-combine-pdf-without-installing-software",
       "url": "/guides/how-to-combine-pdf-without-installing-software/",
       "title": "How to Combine PDF Documents Without Installing Software",
@@ -793,9 +846,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 695,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-merge-pdf-on-mobile-and-desktop",
       "slug": "how-to-merge-pdf-on-mobile-and-desktop",
       "url": "/guides/how-to-merge-pdf-on-mobile-and-desktop/",
       "title": "How to Merge PDF Files on Mobile and Desktop Browsers",
@@ -810,9 +865,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 744,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-combine-pdfs-maintaining-page-quality",
       "slug": "how-to-combine-pdfs-maintaining-page-quality",
       "url": "/guides/how-to-combine-pdfs-maintaining-page-quality/",
       "title": "How to Combine PDF Files While Maintaining Original Page Quality",
@@ -827,9 +884,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 707,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-merging-problems-and-solutions",
       "slug": "common-pdf-merging-problems-and-solutions",
       "url": "/guides/common-pdf-merging-problems-and-solutions/",
       "title": "Common PDF Merging Problems and How to Solve Them",
@@ -844,9 +903,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 778,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-split-pdf-pages-online",
       "slug": "how-to-split-pdf-pages-online",
       "url": "/guides/how-to-split-pdf-pages-online/",
       "title": "How to Split a PDF into Separate Files Online",
@@ -861,9 +922,11 @@
       "popular": true,
       "readTime": "3 min read",
       "words": 612,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-extract-specific-pages-from-pdf",
       "slug": "how-to-extract-specific-pages-from-pdf",
       "url": "/guides/how-to-extract-specific-pages-from-pdf/",
       "title": "How to Extract Specific Page Ranges from a Large PDF",
@@ -878,9 +941,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 592,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-separate-invoices-and-receipts-pdf",
       "slug": "how-to-separate-invoices-and-receipts-pdf",
       "url": "/guides/how-to-separate-invoices-and-receipts-pdf/",
       "title": "How to Separate Multi-Page Invoices and Receipts into Single PDFs",
@@ -895,9 +960,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 693,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-split-large-pdfs-for-portal-uploads",
       "slug": "how-to-split-large-pdfs-for-portal-uploads",
       "url": "/guides/how-to-split-large-pdfs-for-portal-uploads/",
       "title": "How to Split Oversized PDFs to Meet Portal Upload Limits",
@@ -912,9 +979,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 698,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-splitting-mistakes-and-fixes",
       "slug": "common-pdf-splitting-mistakes-and-fixes",
       "url": "/guides/common-pdf-splitting-mistakes-and-fixes/",
       "title": "Common PDF Splitting Mistakes and How to Avoid Them",
@@ -929,9 +998,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 684,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-reorder-and-delete-pdf-pages",
       "slug": "how-to-reorder-and-delete-pdf-pages",
       "url": "/guides/how-to-reorder-and-delete-pdf-pages/",
       "title": "How to Reorder and Delete Unwanted Pages in a PDF",
@@ -946,9 +1017,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 626,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-rotate-sideways-pdf-pages-permanently",
       "slug": "how-to-rotate-sideways-pdf-pages-permanently",
       "url": "/guides/how-to-rotate-sideways-pdf-pages-permanently/",
       "title": "How to Rotate Sideways or Upside-Down PDF Pages Permanently",
@@ -963,9 +1036,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 644,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-crop-pdf-margins-online",
       "slug": "how-to-crop-pdf-margins-online",
       "url": "/guides/how-to-crop-pdf-margins-online/",
       "title": "How to Crop White Margins and Extra Space from PDF Pages",
@@ -980,9 +1055,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 626,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-compare-two-pdf-documents",
       "slug": "how-to-compare-two-pdf-documents",
       "url": "/guides/how-to-compare-two-pdf-documents/",
       "title": "How to Compare Two Versions of a PDF Document Side by Side",
@@ -997,9 +1074,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 724,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-organizing-multi-page-pdfs-best-practices",
       "slug": "organizing-multi-page-pdfs-best-practices",
       "url": "/guides/organizing-multi-page-pdfs-best-practices/",
       "title": "Best Practices for Organizing Multi-Page Reports and Applications",
@@ -1014,9 +1093,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 690,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-compress-pdf-files-online",
       "slug": "how-to-compress-pdf-files-online",
       "url": "/guides/how-to-compress-pdf-files-online/",
       "title": "How to Compress PDF Files Online Quickly and Safely",
@@ -1031,9 +1112,11 @@
       "popular": true,
       "readTime": "3 min read",
       "words": 622,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-reduce-pdf-size-without-losing-readability",
       "slug": "how-to-reduce-pdf-size-without-losing-readability",
       "url": "/guides/how-to-reduce-pdf-size-without-losing-readability/",
       "title": "How to Reduce PDF File Size Without Losing Text Readability",
@@ -1048,9 +1131,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 651,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-compress-pdf-for-email-attachments",
       "slug": "how-to-compress-pdf-for-email-attachments",
       "url": "/guides/how-to-compress-pdf-for-email-attachments/",
       "title": "How to Compress PDF Files for Email Attachment Limits",
@@ -1065,9 +1150,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 640,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-make-large-scanned-pdfs-smaller",
       "slug": "how-to-make-large-scanned-pdfs-smaller",
       "url": "/guides/how-to-make-large-scanned-pdfs-smaller/",
       "title": "How to Make Large Scanned PDF Files Much Smaller",
@@ -1082,9 +1169,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 656,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-compression-problems-and-solutions",
       "slug": "common-pdf-compression-problems-and-solutions",
       "url": "/guides/common-pdf-compression-problems-and-solutions/",
       "title": "Common PDF Compression Problems and Practical Solutions",
@@ -1099,9 +1188,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 700,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-password-protect-a-pdf-online",
       "slug": "how-to-password-protect-a-pdf-online",
       "url": "/guides/how-to-password-protect-a-pdf-online/",
       "title": "How to Password-Protect a Sensitive PDF Online",
@@ -1116,9 +1207,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 674,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-unlock-password-protected-pdf",
       "slug": "how-to-unlock-password-protected-pdf",
       "url": "/guides/how-to-unlock-password-protected-pdf/",
       "title": "How to Unlock an Authorized Password-Protected PDF",
@@ -1133,9 +1226,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 651,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-when-to-encrypt-pdfs-before-sharing",
       "slug": "when-to-encrypt-pdfs-before-sharing",
       "url": "/guides/when-to-encrypt-pdfs-before-sharing/",
       "title": "When and How to Encrypt PDFs Before Emailing or Sharing",
@@ -1150,9 +1245,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 685,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-pdf-password-security-mistakes-to-avoid",
       "slug": "pdf-password-security-mistakes-to-avoid",
       "url": "/guides/pdf-password-security-mistakes-to-avoid/",
       "title": "Common PDF Password Protection Mistakes and Best Practices",
@@ -1167,9 +1264,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 699,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-redact-sensitive-information-in-pdf",
       "slug": "how-to-redact-sensitive-information-in-pdf",
       "url": "/guides/how-to-redact-sensitive-information-in-pdf/",
       "title": "How to Permanently Redact Sensitive Information in a PDF",
@@ -1184,9 +1283,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 717,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-why-black-rectangles-fail-real-pdf-redaction",
       "slug": "why-black-rectangles-fail-real-pdf-redaction",
       "url": "/guides/why-black-rectangles-fail-real-pdf-redaction/",
       "title": "Why Drawing Black Boxes Is Not Real PDF Redaction",
@@ -1201,9 +1302,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 786,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-redact-contracts-and-bank-statements",
       "slug": "how-to-redact-contracts-and-bank-statements",
       "url": "/guides/how-to-redact-contracts-and-bank-statements/",
       "title": "How to Safely Redact Contracts, IDs, and Bank Statements",
@@ -1218,9 +1321,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 691,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-pdf-redaction-checklist-and-common-errors",
       "slug": "pdf-redaction-checklist-and-common-errors",
       "url": "/guides/pdf-redaction-checklist-and-common-errors/",
       "title": "PDF Redaction Verification Checklist and Common Mistakes",
@@ -1235,9 +1340,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 726,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-to-pdfa-online",
       "slug": "how-to-convert-pdf-to-pdfa-online",
       "url": "/guides/how-to-convert-pdf-to-pdfa-online/",
       "title": "How to Convert Standard PDFs to Archival PDF/A Format",
@@ -1252,9 +1359,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 670,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-pdf-vs-pdfa-what-is-the-difference",
       "slug": "pdf-vs-pdfa-what-is-the-difference",
       "url": "/guides/pdf-vs-pdfa-what-is-the-difference/",
       "title": "PDF vs PDF/A: Key Differences and When Archival Format Matters",
@@ -1269,9 +1378,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 653,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-preparing-legal-and-tax-records-for-pdfa",
       "slug": "preparing-legal-and-tax-records-for-pdfa",
       "url": "/guides/preparing-legal-and-tax-records-for-pdfa/",
       "title": "Preparing Legal, Tax, and Compliance Records for PDF/A Archiving",
@@ -1286,9 +1397,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 716,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdfa-conversion-issues-and-fixes",
       "slug": "common-pdfa-conversion-issues-and-fixes",
       "url": "/guides/common-pdfa-conversion-issues-and-fixes/",
       "title": "Common PDF/A Conversion Issues and How to Resolve Them",
@@ -1303,9 +1416,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 728,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-to-word-online",
       "slug": "how-to-convert-pdf-to-word-online",
       "url": "/guides/how-to-convert-pdf-to-word-online/",
       "title": "How to Convert a PDF to an Editable Word Document Online",
@@ -1320,9 +1435,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 920,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-tables-to-excel",
       "slug": "how-to-convert-pdf-tables-to-excel",
       "url": "/guides/how-to-convert-pdf-tables-to-excel/",
       "title": "How to Convert PDF Tables and Financial Statements to Excel",
@@ -1337,9 +1454,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 851,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-to-powerpoint-slides",
       "slug": "how-to-convert-pdf-to-powerpoint-slides",
       "url": "/guides/how-to-convert-pdf-to-powerpoint-slides/",
       "title": "How to Convert a PDF Presentation into Editable PowerPoint Slides",
@@ -1354,9 +1473,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 753,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-preserve-formatting-pdf-to-office",
       "slug": "how-to-preserve-formatting-pdf-to-office",
       "url": "/guides/how-to-preserve-formatting-pdf-to-office/",
       "title": "How to Preserve Layout and Formatting When Converting PDF to Office",
@@ -1371,9 +1492,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 819,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-to-word-conversion-issues",
       "slug": "common-pdf-to-word-conversion-issues",
       "url": "/guides/common-pdf-to-word-conversion-issues/",
       "title": "Common PDF to Word and Excel Conversion Problems and Fixes",
@@ -1388,9 +1511,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 863,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-word-to-pdf-online",
       "slug": "how-to-convert-word-to-pdf-online",
       "url": "/guides/how-to-convert-word-to-pdf-online/",
       "title": "How to Convert Word (.docx) Documents to PDF Without Layout Shifts",
@@ -1405,9 +1530,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 737,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-excel-spreadsheets-to-pdf",
       "slug": "how-to-convert-excel-spreadsheets-to-pdf",
       "url": "/guides/how-to-convert-excel-spreadsheets-to-pdf/",
       "title": "How to Convert Excel Spreadsheets to Clean Printable PDFs",
@@ -1422,9 +1549,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 721,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-powerpoint-to-pdf-handouts",
       "slug": "how-to-convert-powerpoint-to-pdf-handouts",
       "url": "/guides/how-to-convert-powerpoint-to-pdf-handouts/",
       "title": "How to Convert PowerPoint Presentations to Shareable PDFs",
@@ -1439,9 +1568,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 679,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-why-convert-office-files-to-pdf-before-sending",
       "slug": "why-convert-office-files-to-pdf-before-sending",
       "url": "/guides/why-convert-office-files-to-pdf-before-sending/",
       "title": "Why You Should Convert Resumes and Proposals to PDF Before Sending",
@@ -1456,9 +1587,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 790,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-fixing-page-breaks-in-office-to-pdf",
       "slug": "fixing-page-breaks-in-office-to-pdf",
       "url": "/guides/fixing-page-breaks-in-office-to-pdf/",
       "title": "How to Fix Cut-Off Columns and Awkward Page Breaks in Office-to-PDF",
@@ -1473,9 +1606,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 779,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-pages-to-jpg-images",
       "slug": "how-to-convert-pdf-pages-to-jpg-images",
       "url": "/guides/how-to-convert-pdf-pages-to-jpg-images/",
       "title": "How to Convert PDF Pages into High-Quality JPG Images",
@@ -1490,9 +1625,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 687,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-turn-pdf-flyers-into-social-posts",
       "slug": "how-to-turn-pdf-flyers-into-social-posts",
       "url": "/guides/how-to-turn-pdf-flyers-into-social-posts/",
       "title": "How to Turn PDF Flyers and Brochures into Social Media Images",
@@ -1507,9 +1644,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 793,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-choosing-resolution-for-pdf-to-jpg",
       "slug": "choosing-resolution-for-pdf-to-jpg",
       "url": "/guides/choosing-resolution-for-pdf-to-jpg/",
       "title": "Choosing the Right Resolution When Exporting PDF Pages to JPG",
@@ -1524,9 +1663,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 775,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-to-jpg-quality-problems",
       "slug": "common-pdf-to-jpg-quality-problems",
       "url": "/guides/common-pdf-to-jpg-quality-problems/",
       "title": "Why PDF to JPG Exports Look Blurry and How to Fix Them",
@@ -1541,9 +1682,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 766,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-jpg-to-pdf-online",
       "slug": "how-to-convert-jpg-to-pdf-online",
       "url": "/guides/how-to-convert-jpg-to-pdf-online/",
       "title": "How to Convert JPG Images to a Single PDF Online",
@@ -1558,9 +1701,11 @@
       "popular": true,
       "readTime": "3 min read",
       "words": 692,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-combine-multiple-photos-into-one-pdf",
       "slug": "how-to-combine-multiple-photos-into-one-pdf",
       "url": "/guides/how-to-combine-multiple-photos-into-one-pdf/",
       "title": "How to Combine Multiple Photos and Receipts into One PDF",
@@ -1575,9 +1720,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 690,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-order-and-size-images-in-a-pdf",
       "slug": "how-to-order-and-size-images-in-a-pdf",
       "url": "/guides/how-to-order-and-size-images-in-a-pdf/",
       "title": "How to Keep Consistent Page Orientation When Converting Images to PDF",
@@ -1592,9 +1739,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 745,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-jpg-to-pdf-common-mistakes-and-solutions",
       "slug": "jpg-to-pdf-common-mistakes-and-solutions",
       "url": "/guides/jpg-to-pdf-common-mistakes-and-solutions/",
       "title": "Common Mistakes When Converting Images to PDF and How to Fix Them",
@@ -1609,9 +1758,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 692,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-html-to-pdf-online",
       "slug": "how-to-convert-html-to-pdf-online",
       "url": "/guides/how-to-convert-html-to-pdf-online/",
       "title": "How to Convert HTML Code into a Clean Printable PDF",
@@ -1626,9 +1777,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 692,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-style-html-invoices-for-pdf",
       "slug": "how-to-style-html-invoices-for-pdf",
       "url": "/guides/how-to-style-html-invoices-for-pdf/",
       "title": "How to Style HTML Invoices and Reports for Reliable PDF Output",
@@ -1643,9 +1796,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 761,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-handling-css-and-fonts-in-html-to-pdf",
       "slug": "handling-css-and-fonts-in-html-to-pdf",
       "url": "/guides/handling-css-and-fonts-in-html-to-pdf/",
       "title": "Handling CSS Layouts, Tables, and Fonts in HTML to PDF Conversion",
@@ -1660,9 +1815,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 687,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-troubleshooting-html-to-pdf-rendering",
       "slug": "troubleshooting-html-to-pdf-rendering",
       "url": "/guides/troubleshooting-html-to-pdf-rendering/",
       "title": "Troubleshooting Clipped Content and Layout Breaks in HTML to PDF",
@@ -1677,9 +1834,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 591,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-scan-paper-documents-to-pdf",
       "slug": "how-to-scan-paper-documents-to-pdf",
       "url": "/guides/how-to-scan-paper-documents-to-pdf/",
       "title": "How to Turn Paper Documents and Phone Captures into Clean PDFs",
@@ -1694,9 +1853,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 701,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-lighting-and-framing-tips-for-scan-to-pdf",
       "slug": "lighting-and-framing-tips-for-scan-to-pdf",
       "url": "/guides/lighting-and-framing-tips-for-scan-to-pdf/",
       "title": "Lighting, Framing, and Perspective Tips for Crisp PDF Scans",
@@ -1711,9 +1872,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 770,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-digitize-receipts-and-id-cards",
       "slug": "how-to-digitize-receipts-and-id-cards",
       "url": "/guides/how-to-digitize-receipts-and-id-cards/",
       "title": "How to Digitize Receipts, Forms, and ID Cards into Readable PDFs",
@@ -1728,9 +1891,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 737,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-fixing-dark-shadows-in-scanned-pdfs",
       "slug": "fixing-dark-shadows-in-scanned-pdfs",
       "url": "/guides/fixing-dark-shadows-in-scanned-pdfs/",
       "title": "How to Fix Dark Shadows, Skewed Edges, and Low Contrast in Scans",
@@ -1745,9 +1910,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 730,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-pdf-to-markdown-online",
       "slug": "how-to-convert-pdf-to-markdown-online",
       "url": "/guides/how-to-convert-pdf-to-markdown-online/",
       "title": "How to Convert PDF Documents into Clean Markdown (.md) Files",
@@ -1762,9 +1929,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 302,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-using-pdf-to-markdown-for-docs-and-wikis",
       "slug": "using-pdf-to-markdown-for-docs-and-wikis",
       "url": "/guides/using-pdf-to-markdown-for-docs-and-wikis/",
       "title": "Using PDF to Markdown for Technical Docs, Git Repos, and Wikis",
@@ -1779,9 +1948,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 751,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-preparing-pdfs-for-ai-and-llm-workflows",
       "slug": "preparing-pdfs-for-ai-and-llm-workflows",
       "url": "/guides/preparing-pdfs-for-ai-and-llm-workflows/",
       "title": "Why Converting PDFs to Markdown Improves AI and Knowledge Workflows",
@@ -1796,9 +1967,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 774,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-cleaning-up-markdown-converted-from-pdf",
       "slug": "cleaning-up-markdown-converted-from-pdf",
       "url": "/guides/cleaning-up-markdown-converted-from-pdf/",
       "title": "How to Clean Up Headings, Lists, and Tables After PDF to Markdown",
@@ -1813,9 +1986,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 737,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-edit-pdf-files-online-free",
       "slug": "how-to-edit-pdf-files-online-free",
       "url": "/guides/how-to-edit-pdf-files-online-free/",
       "title": "How to Edit and Annotate PDF Files Online for Free",
@@ -1830,9 +2005,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 847,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-add-text-and-callouts-to-pdf",
       "slug": "how-to-add-text-and-callouts-to-pdf",
       "url": "/guides/how-to-add-text-and-callouts-to-pdf/",
       "title": "How to Add Text Notes, Labels, and Callouts to Existing PDFs",
@@ -1847,9 +2024,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 780,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-highlight-and-markup-study-pdfs",
       "slug": "how-to-highlight-and-markup-study-pdfs",
       "url": "/guides/how-to-highlight-and-markup-study-pdfs/",
       "title": "How to Highlight and Mark Up Study Notes and Contracts in PDF",
@@ -1864,9 +2043,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 742,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-editing-limitations-and-tips",
       "slug": "common-pdf-editing-limitations-and-tips",
       "url": "/guides/common-pdf-editing-limitations-and-tips/",
       "title": "Understanding PDF Editing Limitations and Practical Workarounds",
@@ -1881,9 +2062,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 859,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-sign-a-pdf-online-without-printing",
       "slug": "how-to-sign-a-pdf-online-without-printing",
       "url": "/guides/how-to-sign-a-pdf-online-without-printing/",
       "title": "How to Sign a PDF Document Online Without Printing or Scanning",
@@ -1898,9 +2081,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 739,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-draw-or-upload-a-clean-signature",
       "slug": "how-to-draw-or-upload-a-clean-signature",
       "url": "/guides/how-to-draw-or-upload-a-clean-signature/",
       "title": "How to Create a Clean Drawn or Uploaded Signature for PDFs",
@@ -1915,9 +2100,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 782,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-sign-contracts-on-phone-or-tablet",
       "slug": "how-to-sign-contracts-on-phone-or-tablet",
       "url": "/guides/how-to-sign-contracts-on-phone-or-tablet/",
       "title": "How to Sign PDF Contracts Quickly on iPhone, Android, or iPad",
@@ -1932,9 +2119,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 766,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-electronic-signature-best-practices-pdf",
       "slug": "electronic-signature-best-practices-pdf",
       "url": "/guides/electronic-signature-best-practices-pdf/",
       "title": "Practical Checklist Before Sending a Signed PDF Contract",
@@ -1949,9 +2138,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 775,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-add-watermark-to-pdf-online",
       "slug": "how-to-add-watermark-to-pdf-online",
       "url": "/guides/how-to-add-watermark-to-pdf-online/",
       "title": "How to Add a Custom Text Watermark to PDF Documents",
@@ -1966,9 +2157,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 720,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-add-page-numbers-to-pdf-documents",
       "slug": "how-to-add-page-numbers-to-pdf-documents",
       "url": "/guides/how-to-add-page-numbers-to-pdf-documents/",
       "title": "How to Add Clean Page Numbers to Multi-Page PDFs",
@@ -1983,9 +2176,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 635,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-watermarking-drafts-and-confidential-pdfs",
       "slug": "watermarking-drafts-and-confidential-pdfs",
       "url": "/guides/watermarking-drafts-and-confidential-pdfs/",
       "title": "Best Practices for Watermarking Drafts, Proposals, and Proof Copies",
@@ -2000,9 +2195,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 747,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-formatting-page-numbers-for-reports-and-theses",
       "slug": "formatting-page-numbers-for-reports-and-theses",
       "url": "/guides/formatting-page-numbers-for-reports-and-theses/",
       "title": "Formatting Page Numbers for Business Reports, Manuals, and Theses",
@@ -2017,9 +2214,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 752,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-fill-out-pdf-forms-online",
       "slug": "how-to-fill-out-pdf-forms-online",
       "url": "/guides/how-to-fill-out-pdf-forms-online/",
       "title": "How to Fill Out Interactive PDF Forms Online Without Printing",
@@ -2034,9 +2233,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 723,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-save-filled-pdf-forms-properly",
       "slug": "how-to-save-filled-pdf-forms-properly",
       "url": "/guides/how-to-save-filled-pdf-forms-properly/",
       "title": "How to Save Filled PDF Forms So Your Answers Never Disappear",
@@ -2051,9 +2252,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 755,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-repair-corrupted-or-broken-pdf",
       "slug": "how-to-repair-corrupted-or-broken-pdf",
       "url": "/guides/how-to-repair-corrupted-or-broken-pdf/",
       "title": "How to Repair a Damaged or Unreadable PDF File Online",
@@ -2068,9 +2271,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 821,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-why-pdfs-become-corrupted-and-how-to-prevent-it",
       "slug": "why-pdfs-become-corrupted-and-how-to-prevent-it",
       "url": "/guides/why-pdfs-become-corrupted-and-how-to-prevent-it/",
       "title": "Why PDF Files Become Corrupted and How to Prevent Data Loss",
@@ -2085,9 +2290,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 832,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-run-ocr-on-scanned-pdf-files",
       "slug": "how-to-run-ocr-on-scanned-pdf-files",
       "url": "/guides/how-to-run-ocr-on-scanned-pdf-files/",
       "title": "How to Run OCR on Scanned PDFs to Extract Searchable Text",
@@ -2102,9 +2309,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 725,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-make-image-only-pdfs-searchable",
       "slug": "how-to-make-image-only-pdfs-searchable",
       "url": "/guides/how-to-make-image-only-pdfs-searchable/",
       "title": "How to Turn Image-Only PDF Scans into Copyable Text",
@@ -2119,9 +2328,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 733,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-improving-ocr-accuracy-on-multi-page-pdfs",
       "slug": "improving-ocr-accuracy-on-multi-page-pdfs",
       "url": "/guides/improving-ocr-accuracy-on-multi-page-pdfs/",
       "title": "How to Improve OCR Accuracy on Skewed or Low-Contrast PDFs",
@@ -2136,9 +2347,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 800,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-pdf-ocr-errors-and-fixes",
       "slug": "common-pdf-ocr-errors-and-fixes",
       "url": "/guides/common-pdf-ocr-errors-and-fixes/",
       "title": "Common PDF OCR Recognition Errors and How to Fix Them",
@@ -2153,9 +2366,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 791,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-summarize-long-pdf-documents",
       "slug": "how-to-summarize-long-pdf-documents",
       "url": "/guides/how-to-summarize-long-pdf-documents/",
       "title": "How to Summarize Long PDF Reports and Research Papers Quickly",
@@ -2170,9 +2385,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 741,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-translate-pdf-documents-online",
       "slug": "how-to-translate-pdf-documents-online",
       "url": "/guides/how-to-translate-pdf-documents-online/",
       "title": "How to Translate PDF Documents While Keeping Context Clear",
@@ -2187,9 +2404,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 683,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-using-pdf-summaries-for-meetings-and-study",
       "slug": "using-pdf-summaries-for-meetings-and-study",
       "url": "/guides/using-pdf-summaries-for-meetings-and-study/",
       "title": "Using PDF Summaries to Prepare for Meetings, Reviews, and Exams",
@@ -2204,9 +2423,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 789,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-verifying-ai-pdf-summaries-and-translations",
       "slug": "verifying-ai-pdf-summaries-and-translations",
       "url": "/guides/verifying-ai-pdf-summaries-and-translations/",
       "title": "How to Review and Verify Automated PDF Summaries and Translations",
@@ -2221,9 +2442,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 795,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-extract-text-from-images-using-ocr",
       "slug": "how-to-extract-text-from-images-using-ocr",
       "url": "/guides/how-to-extract-text-from-images-using-ocr/",
       "title": "How to Extract Text from Images Using Online AI OCR",
@@ -2238,9 +2461,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 919,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-convert-scanned-documents-to-text",
       "slug": "how-to-convert-scanned-documents-to-text",
       "url": "/guides/how-to-convert-scanned-documents-to-text/",
       "title": "How to Convert Scanned Documents and Receipts into Editable Text",
@@ -2255,9 +2480,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 847,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-ocr-technology-works-enhanced-vs-private",
       "slug": "how-ocr-technology-works-enhanced-vs-private",
       "url": "/guides/how-ocr-technology-works-enhanced-vs-private/",
       "title": "How OCR Works: Choosing Between Enhanced and Private In-Browser Engines",
@@ -2272,9 +2499,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 808,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-extract-text-from-multilingual-documents",
       "slug": "how-to-extract-text-from-multilingual-documents",
       "url": "/guides/how-to-extract-text-from-multilingual-documents/",
       "title": "How to Extract Text from Arabic, Hindi, CJK, and European Documents",
@@ -2289,9 +2518,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 836,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-ocr-errors-and-how-to-improve-accuracy",
       "slug": "common-ocr-errors-and-how-to-improve-accuracy",
       "url": "/guides/common-ocr-errors-and-how-to-improve-accuracy/",
       "title": "Common OCR Errors and Practical Ways to Improve Text Recognition",
@@ -2306,9 +2537,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 829,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-generate-barcodes-online-in-bulk",
       "slug": "how-to-generate-barcodes-online-in-bulk",
       "url": "/guides/how-to-generate-barcodes-online-in-bulk/",
       "title": "How to Generate Barcodes and QR Codes Online in Bulk",
@@ -2323,9 +2556,11 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 784,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-understanding-different-barcode-formats",
       "slug": "understanding-different-barcode-formats",
       "url": "/guides/understanding-different-barcode-formats/",
       "title": "Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix",
@@ -2340,9 +2575,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 843,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-create-barcodes-for-product-labels",
       "slug": "how-to-create-barcodes-for-product-labels",
       "url": "/guides/how-to-create-barcodes-for-product-labels/",
       "title": "How to Create Printable Barcodes for Retail Product Labels",
@@ -2357,9 +2594,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 836,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-barcode-vs-qr-code-whats-the-difference",
       "slug": "barcode-vs-qr-code-whats-the-difference",
       "url": "/guides/barcode-vs-qr-code-whats-the-difference/",
       "title": "Barcode vs QR Code: Key Differences and Which One to Choose",
@@ -2374,9 +2613,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 849,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-common-barcode-generation-and-scanning-problems",
       "slug": "common-barcode-generation-and-scanning-problems",
       "url": "/guides/common-barcode-generation-and-scanning-problems/",
       "title": "Common Barcode Generation and Scanning Problems and How to Fix Them",
@@ -2391,9 +2632,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 920,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-getting-started-with-aidc-barcode-studio",
       "slug": "getting-started-with-aidc-barcode-studio",
       "url": "/guides/getting-started-with-aidc-barcode-studio/",
       "title": "Getting Started with PIXNIVO AIDC Studio for Industrial Barcodes",
@@ -2408,9 +2651,11 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 731,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-validate-and-fix-gtin-check-digits",
       "slug": "how-to-validate-and-fix-gtin-check-digits",
       "url": "/guides/how-to-validate-and-fix-gtin-check-digits/",
       "title": "How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits",
@@ -2425,9 +2670,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 801,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-export-vector-svg-and-pdf-barcodes",
       "slug": "how-to-export-vector-svg-and-pdf-barcodes",
       "url": "/guides/how-to-export-vector-svg-and-pdf-barcodes/",
       "title": "Why Vector SVG and PDF Barcodes Scan Better Than Raster Images",
@@ -2442,9 +2689,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 823,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-how-to-generate-gs1-digital-links-and-uuids",
       "slug": "how-to-generate-gs1-digital-links-and-uuids",
       "url": "/guides/how-to-generate-gs1-digital-links-and-uuids/",
       "title": "How to Generate GS1 Digital Links and Unique Identifiers for Inventory",
@@ -2459,9 +2708,11 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 830,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
     },
     {
+      "id": "guide-batch-csv-barcode-workflows-for-warehouses",
       "slug": "batch-csv-barcode-workflows-for-warehouses",
       "url": "/guides/batch-csv-barcode-workflows-for-warehouses/",
       "title": "Setting Up Batch CSV Barcode Workflows for Warehouses and Logistics",
@@ -2476,7 +2727,255 @@
       "popular": false,
       "readTime": "4 min read",
       "words": 832,
-      "updatedDate": "2026-12-17"
+      "updatedDate": "2026-12-17",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "legacy-upscale-image-without-blur",
+      "slug": "upscale-image-without-blur",
+      "url": "/upscale-image-without-blur",
+      "title": "How to Upscale an Image Without It Looking Blurry",
+      "metaTitle": "How to Upscale an Image Without It Looking Blurry",
+      "excerpt": "Discover what enlarging an image can and cannot recover, how to choose a realistic upscale factor, and how to sharpen cleanly without halos.",
+      "toolId": "image-upscaler",
+      "toolName": "Image Upscaler & Enhancer",
+      "toolUrl": "/image-upscaler",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "6 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-image-quality-checklist",
+      "slug": "image-quality-checklist",
+      "url": "/image-quality-checklist",
+      "title": "The Image Quality Checklist: 7 Steps That Fix Most Problems",
+      "metaTitle": "The Image Quality Checklist: 7 Steps That Fix Most Problems",
+      "excerpt": "Learn the right order to crop, edit, resize, and compress — plus simple habits that stop images from being rejected, blurry, or needlessly huge.",
+      "toolId": "quick-photo-editor",
+      "toolName": "Quick Photo Editor",
+      "toolUrl": "/?tab=edit",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-convert-photos-to-pdf",
+      "slug": "convert-photos-to-pdf",
+      "url": "/convert-photos-to-pdf",
+      "title": "How to Convert Photos to PDF on Your Phone",
+      "metaTitle": "How to Convert Photos to PDF on Your Phone",
+      "excerpt": "Turn document photos into a clean, properly ordered PDF directly in your mobile or desktop browser — no app to install and nothing uploaded.",
+      "toolId": "jpg-to-pdf",
+      "toolName": "JPG & Images to PDF",
+      "toolUrl": "/pdf-tools#jpg2pdf",
+      "category": "PDF Converters",
+      "categoryId": "pdf-converters",
+      "featured": false,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-merge-pdf-files-privately",
+      "slug": "merge-pdf-files-privately",
+      "url": "/merge-pdf-files-privately",
+      "title": "How to Merge PDF Files Without Uploading Them Anywhere",
+      "metaTitle": "How to Merge PDF Files Without Uploading Them Anywhere",
+      "excerpt": "Combine multiple PDFs into one document directly in your browser — essential when handling sensitive passports, bank statements, or contracts.",
+      "toolId": "pdf-merge",
+      "toolName": "Merge PDF",
+      "toolUrl": "/pdf-tools#merge",
+      "category": "PDF Organize & Security",
+      "categoryId": "pdf-organize-security",
+      "featured": true,
+      "popular": true,
+      "readTime": "4 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-compress-pdf-too-large",
+      "slug": "compress-pdf-too-large",
+      "url": "/compress-pdf-too-large",
+      "title": "How to Compress a PDF That's Too Large to Email",
+      "metaTitle": "How to Compress a PDF That's Too Large to Email",
+      "excerpt": "Learn why some PDFs shrink by 90% while others barely change, and how to optimize large PDF document sizes cleanly without losing readability.",
+      "toolId": "pdf-compress",
+      "toolName": "Compress PDF",
+      "toolUrl": "/pdf-tools#compress",
+      "category": "PDF Organize & Security",
+      "categoryId": "pdf-organize-security",
+      "featured": false,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-compress-images-for-whatsapp",
+      "slug": "compress-images-for-whatsapp",
+      "url": "/compress-images-for-whatsapp",
+      "title": "How to Compress Images for WhatsApp Without Losing Quality",
+      "metaTitle": "How to Compress Images for WhatsApp Without Losing Quality",
+      "excerpt": "WhatsApp crushes your photos before sending. Learn what happens during upload and discover 3 proven ways to send razor-sharp images every time.",
+      "toolId": "image-compressor",
+      "toolName": "Image Compressor",
+      "toolUrl": "/?tab=compress",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-jpg-vs-png-vs-webp",
+      "slug": "jpg-vs-png-vs-webp",
+      "url": "/jpg-vs-png-vs-webp",
+      "title": "JPG vs PNG vs WebP: Which Format Should You Actually Use?",
+      "metaTitle": "JPG vs PNG vs WebP: Which Format Should You Actually Use?",
+      "excerpt": "Compare JPG, PNG, and WebP side by side. Understand which image format fits photos, graphics, and web pages — and avoid common quality mistakes.",
+      "toolId": "image-compressor",
+      "toolName": "Image Compressor",
+      "toolUrl": "/?tab=compress",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-reduce-photo-size-for-online-forms",
+      "slug": "reduce-photo-size-for-online-forms",
+      "url": "/reduce-photo-size-for-online-forms",
+      "title": "How to Reduce Photo Size for Online Forms (20 KB, 50 KB, 100 KB Limits)",
+      "metaTitle": "How to Reduce Photo Size for Online Forms (20 KB, 50 KB, 100 KB Limits)",
+      "excerpt": "Meet strict 20 KB, 50 KB, or 100 KB upload limits for government, bank, and university portals without your photo getting rejected for blur.",
+      "toolId": "image-compressor",
+      "toolName": "Image Compressor",
+      "toolUrl": "/?tab=compress",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-how-ai-background-removal-works",
+      "slug": "how-ai-background-removal-works",
+      "url": "/how-ai-background-removal-works",
+      "title": "How AI Background Removal Works Behind the Scenes",
+      "metaTitle": "How AI Background Removal Works Behind the Scenes",
+      "excerpt": "A clear look at segmentation networks, alpha matting, edge boundary refinement, and how WebAssembly enables fast on-device neural processing.",
+      "toolId": "background-remover",
+      "toolName": "AI Background Remover",
+      "toolUrl": "/?tab=bg",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-white-background-product-photos",
+      "slug": "white-background-product-photos",
+      "url": "/white-background-product-photos",
+      "title": "How to Create Clean White Background Product Photos for E-Commerce",
+      "metaTitle": "How to Create Clean White Background Product Photos for E-Commerce",
+      "excerpt": "Meet Amazon, eBay, Shopify, and Google Shopping image rules with crisp, seamless white backdrops created in seconds right in your browser.",
+      "toolId": "background-remover",
+      "toolName": "AI Background Remover",
+      "toolUrl": "/?tab=bg",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "6 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-photos-too-large-for-email",
+      "slug": "photos-too-large-for-email",
+      "url": "/photos-too-large-for-email",
+      "title": "Photos Too Large for Email: Why It Happens & How to Fix It in Seconds",
+      "metaTitle": "Photos Too Large for Email: Why It Happens & How to Fix It in Seconds",
+      "excerpt": "Learn why modern smartphone photos easily exceed email attachment limits, and use the exact compression settings that fix it without graininess.",
+      "toolId": "image-compressor",
+      "toolName": "Image Compressor",
+      "toolUrl": "/?tab=compress",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-passport-size-photo-at-home",
+      "slug": "passport-size-photo-at-home",
+      "url": "/passport-size-photo-at-home",
+      "title": "How to Make a Passport Size Photo at Home (Official Dimensions & Guidelines)",
+      "metaTitle": "How to Make a Passport Size Photo at Home (Official Dimensions & Guidelines)",
+      "excerpt": "Official passport photo dimensions (US 2x2 in, UK/EU 35x45mm, India), lighting rules, aspect ratios, and how to format a ready-to-print grid.",
+      "toolId": "quick-photo-editor",
+      "toolName": "Quick Photo Editor",
+      "toolUrl": "/?tab=edit",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "6 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
+    },
+    {
+      "id": "legacy-resolution-dpi-file-size-explained",
+      "slug": "resolution-dpi-file-size-explained",
+      "url": "/resolution-dpi-file-size-explained",
+      "title": "Resolution, DPI & File Size Explained in Plain English",
+      "metaTitle": "Resolution, DPI & File Size Explained in Plain English",
+      "excerpt": "Learn what megapixels, DPI, PPI, and megabytes actually mean, why 300 DPI does not apply to screens, and how the math connects them all.",
+      "toolId": "quick-photo-editor",
+      "toolName": "Quick Photo Editor",
+      "toolUrl": "/?tab=edit",
+      "category": "Image Tools",
+      "categoryId": "image-tools",
+      "featured": false,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 900,
+      "updatedDate": "2026-10-23",
+      "isLegacyRoot": true
     }
   ]
 }

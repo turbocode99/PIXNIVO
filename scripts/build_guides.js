@@ -344,10 +344,11 @@ ${guide.faqs.map(f => `        <details class="faq-item">
     <section class="related-guides-section" aria-label="Related guides">
       <h2>Related Guides</h2>
       <div class="related-guides-grid">
-${relatedGuides.map(rg => `        <a class="guide-card" href="/guides/${rg.slug}/">
+${relatedGuides.map(rg => `        <a class="guide-card" href="${esc(rg.url)}">
           <span class="card-tag">${esc(rg.toolName)}</span>
           <h3>${esc(rg.title)}</h3>
           <p>${esc(rg.metaDescription)}</p>
+          <div class="meta"><span>Read guide &rarr;</span><span>${esc(rg.readTime || '5 min read')}</span></div>
         </a>`).join('\n')}
       </div>
     </section>` : '';
@@ -461,9 +462,9 @@ function renderHubHtml(allGuides, canonicalUrl) {
   const hubLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'PIXNIVO Guides & Knowledge Center — 120+ Tutorials',
+    name: `PIXNIVO Guides & Best Practices — ${allGuides.length} Guides`,
     url: canonicalUrl,
-    description: 'Browse 120+ practical, jargon-free guides covering PIXNIVO image, PDF, AI OCR, and barcode tools. Step-by-step tutorials, tips, and FAQs.',
+    description: `Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool.`,
     isPartOf: {
       '@type': 'WebSite',
       name: 'PIXNIVO',
@@ -476,16 +477,16 @@ function renderHubHtml(allGuides, canonicalUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guides &amp; Knowledge Center — 120+ Tutorials | PIXNIVO</title>
-  <meta name="description" content="Browse 120+ practical, step-by-step guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, tool, or workflow." />
+  <title>Guides &amp; Best Practices — ${allGuides.length} Tutorials | PIXNIVO</title>
+  <meta name="description" content="Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool." />
   <link rel="canonical" href="${canonicalUrl}" />
   <meta name="theme-color" content="#fafafa" />
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:title" content="Guides &amp; Knowledge Center — 120+ Tutorials | PIXNIVO" />
-  <meta property="og:description" content="Browse 120+ practical, step-by-step guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, tool, or workflow." />
+  <meta property="og:title" content="Guides &amp; Best Practices — ${allGuides.length} Tutorials | PIXNIVO" />
+  <meta property="og:description" content="Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool." />
 
 ${renderHeadScripts()}
 
@@ -541,9 +542,9 @@ ${Object.values(registry.tools).map(t => `            <button type="button" clas
       <div class="guides-grid" id="guidesGrid">
 ${allGuides.slice(0, 24).map(g => `        <a class="guide-card" href="${esc(g.url)}">
           <span class="card-tag">${esc(g.toolName)}</span>
-          <h2>${esc(g.title)}</h2>
+          <h3>${esc(g.title)}</h3>
           <p>${esc(g.excerpt)}</p>
-          <div class="meta"><span>${esc(g.category)}</span><span>${esc(g.readTime)}</span></div>
+          <div class="meta"><span>Read guide &rarr;</span><span>${esc(g.readTime)}</span></div>
         </a>`).join('\n')}
       </div>
 
@@ -563,7 +564,7 @@ ${featured.map(g => `        <a class="guide-card" href="${esc(g.url)}">
           <span class="card-tag">${esc(g.toolName)}</span>
           <h3>${esc(g.title)}</h3>
           <p>${esc(g.excerpt)}</p>
-          <div class="meta"><span>${esc(g.category)}</span><span>${esc(g.readTime)}</span></div>
+          <div class="meta"><span>Read guide &rarr;</span><span>${esc(g.readTime)}</span></div>
         </a>`).join('\n')}
       </div>
     </section>
@@ -579,7 +580,7 @@ ${popular.map(g => `        <a class="guide-card" href="${esc(g.url)}">
           <span class="card-tag">${esc(g.toolName)}</span>
           <h3>${esc(g.title)}</h3>
           <p>${esc(g.excerpt)}</p>
-          <div class="meta"><span>${esc(g.category)}</span><span>${esc(g.readTime)}</span></div>
+          <div class="meta"><span>Read guide &rarr;</span><span>${esc(g.readTime)}</span></div>
         </a>`).join('\n')}
       </div>
     </section>
@@ -681,9 +682,9 @@ ${renderFooter()}
       grid.innerHTML = shown.map(g =>
         '<a class="guide-card" href="' + esc(g.url) + '">' +
           '<span class="card-tag">' + esc(g.toolName || g.category) + '</span>' +
-          '<h2>' + esc(g.title) + '</h2>' +
+          '<h3>' + esc(g.title) + '</h3>' +
           '<p>' + esc(g.excerpt) + '</p>' +
-          '<div class="meta"><span>' + esc(g.category) + '</span><span>' + esc(g.readTime) + '</span></div>' +
+          '<div class="meta"><span>Read guide &rarr;</span><span>' + esc(g.readTime) + '</span></div>' +
         '</a>'
       ).join('');
 
@@ -795,12 +796,40 @@ function main() {
   fs.mkdirSync(GUIDES_OUT_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(DATA_OUT_PATH), { recursive: true });
 
-  // Build index items
-  const indexGuides = rawGuides.map(g => {
+  // Build unified deduplicated index (13 original root guides + 126 generated guides)
+  const legacyPath = path.join(CONTENT_DIR, 'legacy-guides.js');
+  const legacyRaw = fs.existsSync(legacyPath) ? require(legacyPath) : [];
+
+  const legacyIndexed = legacyRaw.map(lg => {
+    const tool = registry.tools[lg.toolId];
+    if (!tool) throw new Error(`Unknown toolId "${lg.toolId}" in legacy guide ${lg.slug}`);
+    return {
+      id: lg.id || `legacy-${lg.slug}`,
+      slug: lg.slug,
+      url: lg.url,
+      title: lg.title,
+      metaTitle: lg.title,
+      excerpt: lg.excerpt,
+      toolId: lg.toolId,
+      toolName: tool.name,
+      toolUrl: tool.url,
+      category: tool.category,
+      categoryId: tool.categoryId,
+      featured: Boolean(lg.featured),
+      popular: Boolean(lg.popular),
+      readTime: lg.readTime || '5 min read',
+      words: 900,
+      updatedDate: lg.updatedDate || '2026-10-23',
+      isLegacyRoot: true
+    };
+  });
+
+  const generatedIndexed = rawGuides.map(g => {
     const tool = registry.tools[g.toolId];
     const words = countWords(g);
     const readMins = Math.max(3, Math.round(words / 210));
     return {
+      id: `guide-${g.slug}`,
       slug: g.slug,
       url: `/guides/${g.slug}/`,
       title: g.title,
@@ -815,9 +844,20 @@ function main() {
       popular: Boolean(g.popular),
       readTime: `${readMins} min read`,
       words,
-      updatedDate: g.updatedDate || '2026-12-17'
+      updatedDate: g.updatedDate || '2026-12-17',
+      isLegacyRoot: false
     };
   });
+
+  // Deduplicate strictly by normalized URL so every unique guide is counted once
+  const seenUrls = new Set();
+  const indexGuides = [];
+  for (const item of [...generatedIndexed, ...legacyIndexed]) {
+    const normUrl = item.url.replace(/\/+$/, '').toLowerCase();
+    if (seenUrls.has(normUrl)) continue;
+    seenUrls.add(normUrl);
+    indexGuides.push(item);
+  }
 
   // Render every static article page
   for (let i = 0; i < rawGuides.length; i++) {
@@ -831,14 +871,16 @@ function main() {
     fs.mkdirSync(outDir, { recursive: true });
     const html = renderArticleHtml(g, tool, related.map(r => ({
       slug: r.slug,
+      url: r.url,
       title: r.title,
       toolName: r.toolName,
+      readTime: r.readTime,
       metaDescription: r.excerpt
     })));
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
   }
 
-  // Write guides-index.json
+  // Write unified central guides-index.json
   fs.writeFileSync(
     DATA_OUT_PATH,
     JSON.stringify({
@@ -851,15 +893,26 @@ function main() {
     'utf8'
   );
 
-  // Render Guides Hub at guides/index.html and blog.html
+  // Render unified Guides Hub at guides/index.html and blog.html
   fs.writeFileSync(path.join(GUIDES_OUT_DIR, 'index.html'), renderHubHtml(indexGuides, `${SITE_ORIGIN}/guides/`), 'utf8');
   fs.writeFileSync(path.join(ROOT, 'blog.html'), renderHubHtml(indexGuides, `${SITE_ORIGIN}/blog`), 'utf8');
+
+  // Keep dynamic count placeholder in index.html synchronized at build time too
+  const indexPath = path.join(ROOT, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    let idxHtml = fs.readFileSync(indexPath, 'utf8');
+    idxHtml = idxHtml.replace(
+      /(<span\s+data-total-guides-count>)\d+(<\/span>)/g,
+      `$1${indexGuides.length}$2`
+    );
+    fs.writeFileSync(indexPath, idxHtml, 'utf8');
+  }
 
   // Update sitemap.xml
   updateSitemap(rawGuides.map(g => g.slug));
 
-  const avgWords = Math.round(indexGuides.reduce((s, g) => s + g.words, 0) / indexGuides.length);
-  console.log(`BUILD COMPLETE: ${rawGuides.length} guides generated (avg ${avgWords} words/guide).`);
+  const avgWords = Math.round(generatedIndexed.reduce((s, g) => s + g.words, 0) / generatedIndexed.length);
+  console.log(`BUILD COMPLETE: ${indexGuides.length} total unique guides (${rawGuides.length} generated, avg ${avgWords} words + ${legacyIndexed.length} preserved root guides).`);
 }
 
 main();

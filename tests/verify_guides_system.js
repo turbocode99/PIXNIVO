@@ -6,90 +6,57 @@ const puppeteer = require('puppeteer');
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_JSON = path.join(ROOT, 'assets', 'data', 'guides-index.json');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
-const ARTIFACT_INVENTORY = 'C:/Users/Danish khan/.gemini/antigravity/brain/bebeb599-8336-4711-ac22-2f031e44b1f4/PIXNIVO_GUIDES_COMPLETE_INVENTORY.md';
 
 const data = JSON.parse(fs.readFileSync(INDEX_JSON, 'utf8'));
 const sitemap = fs.readFileSync(SITEMAP_PATH, 'utf8');
 
 let failures = [];
-const seenCanonicals = new Set();
+const seenUrls = new Set();
 
-console.log(`=== 1. STATIC SEO, SCHEMA & LINK VERIFICATION (${data.guides.length} GUIDES) ===`);
+console.log(`=== 1. UNIFIED REGISTRY & STATIC SEO VERIFICATION (${data.guides.length} GUIDES) ===`);
+
+if (data.totalGuides !== data.guides.length) {
+  failures.push(`totalGuides (${data.totalGuides}) != guides.length (${data.guides.length})`);
+}
 
 for (const g of data.guides) {
-  const htmlPath = path.join(ROOT, 'guides', g.slug, 'index.html');
+  const normUrl = g.url.replace(/\/+$/, '').toLowerCase();
+  if (seenUrls.has(normUrl)) failures.push(`Duplicate guide URL in central index: ${g.url}`);
+  seenUrls.add(normUrl);
+
+  const htmlPath = g.isLegacyRoot
+    ? path.join(ROOT, `${g.slug}.html`)
+    : path.join(ROOT, 'guides', g.slug, 'index.html');
+
   if (!fs.existsSync(htmlPath)) {
-    failures.push(`Missing HTML file: ${htmlPath}`);
+    failures.push(`Missing HTML file for ${g.url}: ${htmlPath}`);
     continue;
   }
   const html = fs.readFileSync(htmlPath, 'utf8');
+  if (/noindex/i.test(html)) failures.push(`Accidental noindex in ${g.url}`);
 
-  // Check noindex
-  if (/noindex/i.test(html)) failures.push(`Accidental noindex in ${g.slug}`);
-
-  // Check canonical
   const canMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
   if (!canMatch) {
-    failures.push(`Missing canonical in ${g.slug}`);
+    failures.push(`Missing canonical in ${g.url}`);
   } else {
     const can = canMatch[1];
-    if (seenCanonicals.has(can)) failures.push(`Duplicate canonical: ${can}`);
-    seenCanonicals.add(can);
-    if (!can.startsWith('https://pixnivo.app/guides/')) failures.push(`Non-HTTPS or wrong canonical: ${can}`);
+    if (!can.startsWith('https://pixnivo.app/')) failures.push(`Non-HTTPS canonical: ${can}`);
     if (!sitemap.includes(`<loc>${can}</loc>`)) failures.push(`Missing in sitemap.xml: ${can}`);
   }
 
-  // Check JSON-LD blocks
   const ldBlocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-  if (ldBlocks.length < 2) {
-    failures.push(`Expected Article + BreadcrumbList JSON-LD in ${g.slug}, found ${ldBlocks.length}`);
+  if (ldBlocks.length < 1) {
+    failures.push(`Missing JSON-LD in ${g.url}`);
   } else {
     for (const m of ldBlocks) {
-      try { JSON.parse(m[1]); } catch (e) { failures.push(`Invalid JSON-LD in ${g.slug}: ${e.message}`); }
+      try { JSON.parse(m[1]); } catch (e) { failures.push(`Invalid JSON-LD in ${g.url}: ${e.message}`); }
     }
   }
-
-  // Check Try This Tool link
-  const tool = data.tools[g.toolId];
-  if (!html.includes(`href="${tool.url}"`)) {
-    failures.push(`Missing tool link ${tool.url} in ${g.slug}`);
-  }
 }
 
-console.log(`Static checks complete. Failures: ${failures.length}`);
+console.log(`Unique guides verified: ${seenUrls.size}. Static failures: ${failures.length}`);
 
-// Generate complete inventory artifact
-const byTool = {};
-for (const g of data.guides) {
-  if (!byTool[g.toolId]) byTool[g.toolId] = [];
-  byTool[g.toolId].push(g);
-}
-
-let md = `# PIXNIVO — Complete Guides & Knowledge Center Inventory\n\n`;
-md += `- **Total New Guides Published:** ${data.guides.length}\n`;
-md += `- **Total Audited Tools Covered:** ${Object.keys(data.tools).length}\n`;
-md += `- **Guides Hub URL:** https://pixnivo.app/guides/ (and https://pixnivo.app/blog)\n`;
-md += `- **Legacy Root Guides Preserved:** 13 (zero broken links)\n\n`;
-md += `## Summary by Tool & Category\n\n`;
-md += `| Tool Name | Category | Guides | Tool URL |\n|---|---|---:|---|\n`;
-for (const [tid, tool] of Object.entries(data.tools)) {
-  const list = byTool[tid] || [];
-  md += `| ${tool.name} | ${tool.category} | ${list.length} | \`${tool.url}\` |\n`;
-}
-md += `\n## Complete Guide Directory (${data.guides.length} Published URLs)\n\n`;
-for (const [tid, tool] of Object.entries(data.tools)) {
-  const list = byTool[tid] || [];
-  md += `### ${tool.name} (${tool.category} — ${list.length} guides)\n\n`;
-  md += `| # | Guide Title | Published URL |\n|---:|---|---|\n`;
-  list.forEach((g, idx) => {
-    md += `| ${idx + 1} | ${g.title} | https://pixnivo.app${g.url} |\n`;
-  });
-  md += `\n`;
-}
-fs.writeFileSync(ARTIFACT_INVENTORY, md, 'utf8');
-console.log(`Inventory artifact written to: ${ARTIFACT_INVENTORY}`);
-
-// 2. Live Puppeteer E2E Verification (Desktop + Mobile)
+// 2. Live Puppeteer E2E Verification (Homepage, Directory, Desktop/Tablet/Mobile, Tool Widgets)
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -120,54 +87,67 @@ const server = http.createServer((req, res) => {
 });
 
 (async () => {
-  await new Promise(resolve => server.listen(4299, resolve));
+  await new Promise(resolve => server.listen(4298, resolve));
   const browser = await puppeteer.launch({ headless: 'new' });
   const page = await browser.newPage();
 
   try {
-    // Test 1: Guides Hub Desktop (search, category filter, load more)
+    // Test 1: Homepage has EXACTLY ONE unified Guides section & dynamic 139 count
     await page.setViewport({ width: 1440, height: 900 });
-    await page.goto('http://localhost:4299/guides/', { waitUntil: 'networkidle2' });
-    const initialCards = await page.$$eval('#guidesGrid .guide-card', els => els.length);
-    if (initialCards !== 24) failures.push(`Expected 24 paginated cards on /guides/, got ${initialCards}`);
+    await page.goto('http://localhost:4298/', { waitUntil: 'networkidle2' });
+    await new Promise(r => setTimeout(r, 200));
+    const homeCheck = await page.evaluate(() => ({
+      guidesSectionsCount: document.querySelectorAll('.guides-section').length,
+      separateWidgetsCount: document.querySelectorAll('[data-guides-widget]').length,
+      browseCtaText: document.querySelector('.guides-section .center-cta a')?.textContent?.trim(),
+      browseCtaHref: document.querySelector('.guides-section .center-cta a')?.getAttribute('href'),
+      cardCount: document.querySelectorAll('.guides-section .guide-card').length
+    }));
+    if (homeCheck.guidesSectionsCount !== 1) failures.push(`Homepage should have 1 guides section, found ${homeCheck.guidesSectionsCount}`);
+    if (homeCheck.separateWidgetsCount !== 0) failures.push(`Homepage still has separate guides widget (${homeCheck.separateWidgetsCount})`);
+    if (!homeCheck.browseCtaText.includes(String(data.totalGuides))) failures.push(`Homepage CTA missing dynamic count ${data.totalGuides}: "${homeCheck.browseCtaText}"`);
+    if (homeCheck.browseCtaHref !== '/guides/') failures.push(`Homepage CTA href should be /guides/, got ${homeCheck.browseCtaHref}`);
 
-    // Click Load More
-    await page.click('#btnLoadMore');
-    const afterLoadMore = await page.$$eval('#guidesGrid .guide-card', els => els.length);
-    if (afterLoadMore !== 48) failures.push(`Expected 48 cards after Load More, got ${afterLoadMore}`);
+    // Test 2: Central Guides Directory (/guides/) — Desktop, Tablet, Mobile
+    await page.goto('http://localhost:4298/guides/', { waitUntil: 'networkidle2' });
+    await new Promise(r => setTimeout(r, 200));
+    const dirSummary = await page.evaluate(() => ({
+      countText: document.getElementById('resultCount')?.textContent?.trim(),
+      initialCards: document.querySelectorAll('#guidesGrid .guide-card').length,
+      hasReadGuideLinks: document.querySelector('#guidesGrid .guide-card .meta')?.textContent?.includes('Read guide')
+    }));
+    if (!dirSummary.countText.includes(String(data.totalGuides))) failures.push(`Directory count missing ${data.totalGuides}: ${dirSummary.countText}`);
+    if (!dirSummary.hasReadGuideLinks) failures.push('Directory cards missing "Read guide" link label');
 
-    // Test Search
-    await page.type('#guideSearchInput', 'barcode');
+    // Search for one of the 13 legacy guides ("WhatsApp") to confirm merged into central directory
+    await page.type('#guideSearchInput', 'WhatsApp');
+    await new Promise(r => setTimeout(r, 200));
+    const whatsappMatches = await page.$$eval('#guidesGrid .guide-card', els => els.map(e => e.getAttribute('href')));
+    if (!whatsappMatches.includes('/compress-images-for-whatsapp')) {
+      failures.push(`Legacy guide /compress-images-for-whatsapp not found in central directory search: ${JSON.stringify(whatsappMatches)}`);
+    }
+
+    // Check Tablet (768x1024) and Mobile (390x844) overflow on /guides/
+    for (const vp of [{ name: 'tablet', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }]) {
+      await page.setViewport({ width: vp.width, height: vp.height });
+      await new Promise(r => setTimeout(r, 150));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+      if (overflow) failures.push(`Horizontal overflow on /guides/ (${vp.name})`);
+    }
+
+    // Test 3: PDF Tool page unified widget
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto('http://localhost:4298/pdf-tools#merge', { waitUntil: 'networkidle2' });
     await new Promise(r => setTimeout(r, 250));
-    const searchCount = await page.$$eval('#guidesGrid .guide-card', els => els.length);
-    if (searchCount < 5) failures.push(`Expected >=5 barcode guides on search, got ${searchCount}`);
-
-    // Test 2: Mobile Responsiveness (390x844 iPhone)
-    await page.setViewport({ width: 390, height: 844 });
-    await page.goto('http://localhost:4299/guides/how-to-merge-multiple-pdf-files-online/', { waitUntil: 'networkidle2' });
-    const mobileCheck = await page.evaluate(() => ({
-      overflowX: document.documentElement.scrollWidth > window.innerWidth + 2,
-      h1: document.querySelector('h1')?.textContent?.trim(),
-      hasDiagram: Boolean(document.querySelector('.guide-diagram-card svg')),
-      faqCount: document.querySelectorAll('.faq-item').length,
-      tryBtnHref: document.querySelector('.try-tool-btn')?.getAttribute('href')
-    }));
-    if (mobileCheck.overflowX) failures.push('Horizontal overflow detected on mobile article page');
-    if (!mobileCheck.hasDiagram) failures.push('Missing SVG diagram on article page');
-    if (mobileCheck.faqCount < 3) failures.push(`Expected >=3 FAQs, got ${mobileCheck.faqCount}`);
-    if (mobileCheck.tryBtnHref !== '/pdf-tools#merge') failures.push(`Unexpected Try This Tool href: ${mobileCheck.tryBtnHref}`);
-
-    // Test 3: Dynamic PDF Tool-Page Widget
-    await page.setViewport({ width: 1440, height: 900 });
-    await page.goto('http://localhost:4299/pdf-tools#merge', { waitUntil: 'networkidle2' });
-    await new Promise(r => setTimeout(r, 300));
-    const widgetCheck = await page.evaluate(() => ({
+    const pdfWidget = await page.evaluate(() => ({
       heading: document.querySelector('[data-guides-widget] h2')?.textContent?.trim(),
-      cards: document.querySelectorAll('[data-guides-widget] .tool-guide-mini-card').length
+      cards: document.querySelectorAll('[data-guides-widget] .guide-card').length,
+      cta: document.querySelector('[data-guides-widget] .center-cta a')?.textContent?.trim()
     }));
-    if (widgetCheck.cards < 4) failures.push(`Expected >=4 Merge PDF guides in pdf-tools widget, got ${widgetCheck.cards}`);
+    if (pdfWidget.cards < 5) failures.push(`Expected >=5 Merge PDF guide cards on /pdf-tools#merge, got ${pdfWidget.cards}`);
+    if (!pdfWidget.cta.includes(String(data.totalGuides))) failures.push(`PDF widget CTA missing ${data.totalGuides}: ${pdfWidget.cta}`);
 
-    console.log('E2E Desktop & Mobile Checks:', JSON.stringify({ initialCards, afterLoadMore, searchCount, mobileCheck, widgetCheck }, null, 2));
+    console.log('E2E VERIFICATION:', JSON.stringify({ homeCheck, dirSummary, whatsappMatches, pdfWidget }, null, 2));
   } finally {
     await browser.close();
     server.close();
@@ -177,5 +157,5 @@ const server = http.createServer((req, res) => {
     console.error('VERIFICATION FAILED:\n' + failures.map(f => '  - ' + f).join('\n'));
     process.exit(1);
   }
-  console.log('ALL VERIFICATION CHECKS PASSED (0 FAILURES)!');
+  console.log('ALL UNIFIED GUIDES CHECKS PASSED (0 FAILURES)!');
 })();

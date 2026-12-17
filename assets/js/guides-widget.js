@@ -1,7 +1,8 @@
 /**
- * PIXNIVO Tool-Page Guides Widget
- * Lightweight vanilla JS — renders related guides on each tool page
- * without touching or slowing down existing tool functionality.
+ * PIXNIVO Unified Guides Runtime Helper
+ * 1. Dynamically updates [data-total-guides-count] with the exact count of unique guides.
+ * 2. Renders tool-specific guides sections on tool pages using the exact unified
+ *    `.guides-section` / `.guides-grid` / `.guide-card` design language.
  */
 (function () {
   'use strict';
@@ -53,34 +54,49 @@
     return map[h] || null;
   }
 
-  function renderWidget(container, guides, toolIds, headingOverride) {
+  function countUniqueGuides(guides) {
+    const seen = new Set();
+    for (const g of guides) {
+      if (g && g.url) seen.add(g.url.replace(/\/+$/, '').toLowerCase());
+    }
+    return seen.size;
+  }
+
+  function renderUnifiedToolGuides(container, guides, totalUnique, toolIds, headingOverride) {
     let matches = guides.filter(g => toolIds.includes(g.toolId));
     if (!matches.length) matches = guides.slice(0, 6);
     const limit = parseInt(container.getAttribute('data-guides-limit') || '6', 10);
     const shown = matches.slice(0, limit);
-    const title = headingOverride || container.getAttribute('data-guides-title') || 'Helpful Guides & Tutorials';
+    const title = headingOverride || container.getAttribute('data-guides-title') || 'Guides & best practices';
     const filterParam = toolIds.length === 1 ? `?tool=${encodeURIComponent(toolIds[0])}` : '';
 
+    container.className = 'guides-section';
     container.innerHTML = `
-      <div class="tool-guides-widget-head">
+      <div class="guides-head">
+        <span class="section-eyebrow">Guides</span>
         <h2>${esc(title)}</h2>
-        <a href="/guides/${filterParam}">Browse all ${guides.length}+ guides &rarr;</a>
+        <p>Step-by-step tutorials, tips, and troubleshooting for this tool.</p>
       </div>
-      <div class="tool-guides-widget-grid">
+      <div class="guides-grid">
         ${shown.map(g => `
-          <a class="tool-guide-mini-card" href="${esc(g.url)}">
-            <span class="tg-cat">${esc(g.toolName || g.category)}</span>
+          <a class="guide-card" href="${esc(g.url)}">
+            <span class="card-tag">${esc(g.toolName || g.category)}</span>
             <h3>${esc(g.title)}</h3>
             <p>${esc(g.excerpt)}</p>
+            <div class="meta"><span>Read guide &rarr;</span><span>${esc(g.readTime || '5 min read')}</span></div>
           </a>
         `).join('')}
+      </div>
+      <div class="center-cta">
+        <a class="btn btn-ghost" href="/guides/${filterParam}">Browse all ${totalUnique} guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     `;
   }
 
   async function init() {
+    const countEls = document.querySelectorAll('[data-total-guides-count]');
     const containers = document.querySelectorAll('[data-guides-widget]');
-    if (!containers.length) return;
+    if (!countEls.length && !containers.length) return;
 
     let data;
     try {
@@ -94,6 +110,14 @@
     const guides = Array.isArray(data.guides) ? data.guides : [];
     if (!guides.length) return;
 
+    const totalUnique = countUniqueGuides(guides);
+
+    // 1. Dynamically sync all total guide count badges across the page
+    countEls.forEach(el => {
+      el.textContent = String(totalUnique);
+    });
+
+    // 2. Render tool-specific guides on tool pages using unified .guides-section design
     containers.forEach(container => {
       const rawTools = (container.getAttribute('data-guides-tools') || '').split(',').map(s => s.trim()).filter(Boolean);
       const isPdfHub = container.getAttribute('data-guides-dynamic-pdf') === 'true';
@@ -103,11 +127,11 @@
           const activeToolId = mapPdfHashToToolId(window.location.hash);
           if (activeToolId) {
             const toolMeta = (data.tools || {})[activeToolId];
-            renderWidget(container, guides, [activeToolId], toolMeta ? `Guides for ${toolMeta.name}` : 'Guides for This Tool');
+            renderUnifiedToolGuides(container, guides, totalUnique, [activeToolId], toolMeta ? `Guides for ${toolMeta.name}` : 'Guides & best practices');
             return;
           }
         }
-        renderWidget(container, guides, rawTools);
+        renderUnifiedToolGuides(container, guides, totalUnique, rawTools);
       }
 
       update();
