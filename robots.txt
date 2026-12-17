@@ -3,6 +3,12 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /post
+Disallow: /post.html
+Disallow: /*?q=
+Disallow: /*?category=
+Disallow: /*?tool=
+Disallow: /*?tab=
 
 # Google Search Crawler
 User-agent: Googlebot
@@ -10,6 +16,12 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /post
+Disallow: /post.html
+Disallow: /*?q=
+Disallow: /*?category=
+Disallow: /*?tool=
+Disallow: /*?tab=
 
 # Bing Search Crawler
 User-agent: Bingbot
@@ -17,6 +29,12 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /post
+Disallow: /post.html
+Disallow: /*?q=
+Disallow: /*?category=
+Disallow: /*?tool=
+Disallow: /*?tab=
 
 # Google AdSense Crawler
 User-agent: Mediapartners-Google
