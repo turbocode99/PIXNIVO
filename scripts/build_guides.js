@@ -750,6 +750,60 @@ function updateSitemap(guideSlugs) {
   fs.writeFileSync(SITEMAP_PATH, xml, 'utf8');
 }
 
+function generateLlmsTxt(indexGuides) {
+  const lines = [];
+  lines.push('# PIXNIVO');
+  lines.push('');
+  lines.push('> PIXNIVO (https://pixnivo.app/) is a free, privacy-first browser platform offering image optimization, online photo editing, 32 PDF tools, 12-language AI OCR, and bulk barcode/QR/GS1 AIDC tools with no sign-up and no watermarks.');
+  lines.push('');
+  lines.push('Most PIXNIVO tools run directly inside the user\'s web browser so files stay on the user\'s device. Server-assisted capabilities (such as Enhanced OCR, Office document conversion, PDF/A archival conversion, and permanent PDF redaction) process files transiently without permanent file storage.');
+  lines.push('');
+
+  lines.push('## Core Platform & Public Pages');
+  lines.push('');
+  lines.push(`- [PIXNIVO Home — Image Studio](${SITE_ORIGIN}/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.`);
+  lines.push(`- [PDF Tools Suite Hub](${SITE_ORIGIN}/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).`);
+  lines.push(`- [Guides & Best Practices Directory](${SITE_ORIGIN}/guides/): Unified knowledge center with ${indexGuides.length} practical guides, search, category filters, and tool collections.`);
+  lines.push(`- [PIXNIVO Blog](${SITE_ORIGIN}/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.`);
+  lines.push(`- [About PIXNIVO](${SITE_ORIGIN}/about): Overview of PIXNIVO's privacy-first architecture and tool processing model.`);
+  lines.push(`- [Contact & Support](${SITE_ORIGIN}/contact): Technical support, bug reports, advertising inquiries, and data privacy contacts.`);
+  lines.push(`- [Privacy Policy](${SITE_ORIGIN}/privacy): How PIXNIVO handles browser-side and server-assisted file processing.`);
+  lines.push(`- [Cookie Policy](${SITE_ORIGIN}/cookie-policy): Essential cookies, analytics, and Google AdSense consent disclosures.`);
+  lines.push(`- [Terms & Conditions](${SITE_ORIGIN}/terms): Permitted use, intellectual property, and service terms.`);
+  lines.push(`- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Complete machine-readable XML sitemap of all public pages and guides.`);
+  lines.push('');
+
+  lines.push('## Tools by Category');
+  lines.push('');
+  for (const cat of registry.categories) {
+    const catTools = Object.values(registry.tools).filter(t => t.categoryId === cat.id);
+    if (!catTools.length) continue;
+    lines.push(`### ${cat.name}`);
+    lines.push('');
+    for (const t of catTools) {
+      lines.push(`- [${t.name}](${SITE_ORIGIN}${t.url}): ${t.summary}`);
+    }
+    lines.push('');
+  }
+
+  lines.push(`## Published Guides (${indexGuides.length} Unique Guides)`);
+  lines.push('');
+  for (const cat of registry.categories) {
+    const catGuides = indexGuides.filter(g => g.categoryId === cat.id);
+    if (!catGuides.length) continue;
+    lines.push(`### ${cat.name} (${catGuides.length} guides)`);
+    lines.push('');
+    for (const g of catGuides) {
+      lines.push(`- [${g.title}](${SITE_ORIGIN}${g.url}): ${g.excerpt}`);
+    }
+    lines.push('');
+  }
+
+  const outPath = path.join(ROOT, 'llms.txt');
+  fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
+  return outPath;
+}
+
 function main() {
   const batchFiles = fs.readdirSync(CONTENT_DIR)
     .filter(f => f.startsWith('batch-') && f.endsWith('.js'))
@@ -916,8 +970,9 @@ function main() {
     fs.writeFileSync(indexPath, idxHtml, 'utf8');
   }
 
-  // Update sitemap.xml
+  // Update sitemap.xml and llms.txt automatically from central registry
   updateSitemap(rawGuides.map(g => g.slug));
+  generateLlmsTxt(indexGuides);
 
   const avgWords = Math.round(generatedIndexed.reduce((s, g) => s + g.words, 0) / generatedIndexed.length);
   console.log(`BUILD COMPLETE: ${indexGuides.length} total unique guides (${rawGuides.length} generated, avg ${avgWords} words + ${legacyIndexed.length} preserved root guides).`);

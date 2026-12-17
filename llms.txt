@@ -1,0 +1,225 @@
+# PIXNIVO
+
+> PIXNIVO (https://pixnivo.app/) is a free, privacy-first browser platform offering image optimization, online photo editing, 32 PDF tools, 12-language AI OCR, and bulk barcode/QR/GS1 AIDC tools with no sign-up and no watermarks.
+
+Most PIXNIVO tools run directly inside the user's web browser so files stay on the user's device. Server-assisted capabilities (such as Enhanced OCR, Office document conversion, PDF/A archival conversion, and permanent PDF redaction) process files transiently without permanent file storage.
+
+## Core Platform & Public Pages
+
+- [PIXNIVO Home — Image Studio](https://pixnivo.app/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.
+- [PDF Tools Suite Hub](https://pixnivo.app/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).
+- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 139 practical guides, search, category filters, and tool collections.
+- [PIXNIVO Blog](https://pixnivo.app/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.
+- [About PIXNIVO](https://pixnivo.app/about): Overview of PIXNIVO's privacy-first architecture and tool processing model.
+- [Contact & Support](https://pixnivo.app/contact): Technical support, bug reports, advertising inquiries, and data privacy contacts.
+- [Privacy Policy](https://pixnivo.app/privacy): How PIXNIVO handles browser-side and server-assisted file processing.
+- [Cookie Policy](https://pixnivo.app/cookie-policy): Essential cookies, analytics, and Google AdSense consent disclosures.
+- [Terms & Conditions](https://pixnivo.app/terms): Permitted use, intellectual property, and service terms.
+- [XML Sitemap](https://pixnivo.app/sitemap.xml): Complete machine-readable XML sitemap of all public pages and guides.
+
+## Tools by Category
+
+### Image Tools
+
+- [Image Compressor](https://pixnivo.app/?tab=compress): Compress JPG, PNG, and WebP images privately in your browser with quality and format controls.
+- [Quick Photo Editor](https://pixnivo.app/?tab=edit): Crop, resize, rotate, flip, and adjust brightness, contrast, and saturation directly in your browser.
+- [AI Background Remover](https://pixnivo.app/?tab=bg): Remove image backgrounds on your device with AI segmentation and apply transparent or solid backdrops.
+- [Image Upscaler & Enhancer](https://pixnivo.app/image-upscaler): Enlarge images 1x, 2x, 3x, or 4x with clean resampling, edge sharpening, and live before/after slider.
+- [Photo Studio Pro](https://pixnivo.app/photo-editor): Full multi-layer browser photo editor with masks, selections, brushes, retouching, filters, and typography.
+
+### PDF Organize & Security
+
+- [Merge PDF](https://pixnivo.app/pdf-tools#merge): Combine multiple PDF documents into a single ordered file privately in your browser.
+- [Split PDF](https://pixnivo.app/pdf-tools#split): Extract specific page ranges or split a PDF into individual single-page documents.
+- [Organize, Rotate, Crop & Compare PDF](https://pixnivo.app/pdf-tools#organize): Reorder, delete, rotate, crop margins, or visually compare pages across PDF documents.
+- [Compress PDF](https://pixnivo.app/pdf-tools#compress): Shrink large PDF file sizes for email, portals, and archiving while keeping text readable.
+- [Protect & Unlock PDF](https://pixnivo.app/pdf-tools#protect): Add password encryption to sensitive PDFs or unlock authorized password-protected files.
+- [Redact PDF](https://pixnivo.app/pdf-tools#redact): Permanently black out and strip confidential text or regions from PDF pages.
+- [PDF to PDF/A Converter](https://pixnivo.app/pdf-tools#pdfa): Convert standard PDFs into ISO-standardized PDF/A format for long-term archival compliance.
+
+### PDF Converters
+
+- [PDF to Word, Excel & PowerPoint](https://pixnivo.app/pdf-tools#pdf2word): Convert PDF documents into editable Word (.docx), Excel (.xlsx), or PowerPoint (.pptx) files.
+- [Word, Excel & PowerPoint to PDF](https://pixnivo.app/pdf-tools#word2pdf): Turn Word documents, Excel spreadsheets, and PowerPoint decks into clean, portable PDFs.
+- [PDF to JPG](https://pixnivo.app/pdf-tools#pdf2jpg): Render PDF pages as crisp high-resolution JPG images for presentations, web, or sharing.
+- [JPG & Images to PDF](https://pixnivo.app/pdf-tools#jpg2pdf): Combine JPG, PNG, and WebP photos into a properly sized, ordered multi-page PDF.
+- [HTML to PDF](https://pixnivo.app/pdf-tools#html2pdf): Convert HTML markup and styled web layouts into clean printable PDF documents.
+- [Scan to PDF](https://pixnivo.app/pdf-tools#scan2pdf): Turn phone camera captures and paper scans into crisp, deskewed PDF documents.
+- [PDF to Markdown](https://pixnivo.app/pdf-tools#pdf2md): Extract structured Markdown text from PDFs for docs, wikis, Git repositories, and AI workflows.
+
+### PDF Edit, Sign & AI
+
+- [Edit PDF](https://pixnivo.app/pdf-tools#edit): Add text annotations, drawings, shapes, and highlights directly onto PDF pages.
+- [Sign PDF](https://pixnivo.app/pdf-tools#sign): Draw, type, or upload your signature and place it accurately onto contracts and forms.
+- [Watermark & Page Numbers PDF](https://pixnivo.app/pdf-tools#watermark): Stamp text watermarks and automatic page numbering across multi-page PDF documents.
+- [Fill Forms & Repair PDF](https://pixnivo.app/pdf-tools#forms): Complete interactive PDF form fields or rebuild damaged and unreadable PDF structures.
+- [OCR PDF](https://pixnivo.app/pdf-tools#ocr): Run optical character recognition on scanned PDFs to extract selectable, searchable text.
+- [AI Summarize & Translate PDF](https://pixnivo.app/pdf-tools#summarize): Generate concise summaries or translate PDF content into other languages directly in PIXNIVO.
+
+### AI OCR
+
+- [AI OCR Studio](https://pixnivo.app/ai-ocr): Extract text from images and PDFs in 12 languages using Enhanced or fully private in-browser OCR.
+
+### Barcode & QR Tools
+
+- [Bulk Barcode & QR Generator](https://pixnivo.app/barcode-tools): Generate QR codes, Code 128, EAN-13, UPC-A, and Data Matrix labels in bulk with PDF, PNG, Word, and Excel export.
+- [AIDC Barcode & GTIN Studio](https://pixnivo.app/aidc-studio): Industrial 25+ symbology barcode generator with GTIN check-digit validation, UUIDs, GS1 Digital Links, and vector exports.
+
+## Published Guides (139 Unique Guides)
+
+### Image Tools (35 guides)
+
+- [How to Compress Images Online Without Installing Software](https://pixnivo.app/guides/how-to-compress-images-online/): Shrink JPG, PNG, and WebP photos right in your browser with PIXNIVO Image Compressor. Adjust quality, convert formats, and keep every file private.
+- [How to Reduce Image Size for Faster Website Loading](https://pixnivo.app/guides/how-to-reduce-image-size-for-websites/): Cut page weight and improve Core Web Vitals by compressing hero banners, product shots, and blog images to WebP or JPG in PIXNIVO.
+- [How to Compress JPG Images Without Noticeable Quality Loss](https://pixnivo.app/guides/how-to-compress-jpg-without-quality-loss/): Learn the sweet-spot quality range to shrink JPG photos cleanly in PIXNIVO without introducing blockiness, halos, or muddy skin tones.
+- [How to Optimize PNG and WebP Images for Web Performance](https://pixnivo.app/guides/how-to-optimize-png-and-webp-images/): Learn when to keep PNG and when to convert to WebP in PIXNIVO Image Compressor to shrink screenshots, UI icons, and transparent graphics.
+- [Common Image Compression Mistakes and How to Avoid Them](https://pixnivo.app/guides/image-compression-mistakes-and-fixes/): Avoid blurry text, bloated PNGs, lost transparency, and double-compression artifacts with these practical image compression fixes.
+- [How to Crop and Resize Photos Online in Seconds](https://pixnivo.app/guides/how-to-crop-and-resize-photos-online/): Crop distracting edges and resize photos to exact pixel dimensions in your browser using PIXNIVO Quick Photo Editor with instant export.
+- [How to Fix Dark or Washed-Out Photos Using Tone Controls](https://pixnivo.app/guides/how-to-fix-dark-or-washed-out-photos/): Rescue underexposed indoor shots and flat hazy photos with brightness, contrast, and saturation controls in PIXNIVO Quick Photo Editor.
+- [How to Rotate, Flip, and Straighten Photos Without Quality Loss](https://pixnivo.app/guides/how-to-rotate-and-straighten-photos/): Fix sideways phone photos, mirror selfies, and level crooked horizons cleanly in your browser using PIXNIVO Quick Photo Editor.
+- [How to Resize and Frame Photos for Social Media Platforms](https://pixnivo.app/guides/how-to-prepare-photos-for-social-media/): Crop and resize photos to clean aspect ratios for Instagram, LinkedIn, YouTube, and X in PIXNIVO Quick Photo Editor so feeds never chop your subject.
+- [Common Photo Editing Mistakes and How to Fix Them](https://pixnivo.app/guides/quick-photo-editing-mistakes-to-avoid/): Spot and fix stretched crops, neon oversaturation, crushed shadows, and awkward framing in PIXNIVO Quick Photo Editor for cleaner results.
+- [How to Remove an Image Background Online Privately](https://pixnivo.app/guides/how-to-remove-image-background-online/): Remove photo backgrounds right on your device with PIXNIVO AI Background Remover. Get transparent PNGs or solid backdrops with zero uploads.
+- [How to Create Clean Transparent PNG Cutouts for Logos and Products](https://pixnivo.app/guides/how-to-create-transparent-png-cutouts/): Turn product photos and flat logos into crisp transparent PNG cutouts with PIXNIVO AI Background Remover for web, slides, and e-commerce.
+- [How to Replace a Photo Background with Solid White or Custom Colors](https://pixnivo.app/guides/how-to-change-photo-background-color/): Swap distracting photo backgrounds for pure white, studio gray, or brand colors in seconds using PIXNIVO AI Background Remover.
+- [How to Get Cleaner Hair and Edge Cutouts with AI Background Removal](https://pixnivo.app/guides/how-to-get-clean-hair-and-edge-cutouts/): Get sharper hair strands, fur, and smooth edges with PIXNIVO AI Background Remover using practical shooting, lighting, and mask tips.
+- [Common Background Removal Problems and Practical Fixes](https://pixnivo.app/guides/common-background-removal-problems/): Troubleshoot missing limbs, trapped interior gaps, edge fringes, and low-contrast cutouts with practical fixes in PIXNIVO.
+- [How to Upscale Low-Resolution Images 2x or 4x Online](https://pixnivo.app/guides/how-to-upscale-low-resolution-images/): Enlarge small photos 2x, 3x, or 4x cleanly in your browser with PIXNIVO Image Upscaler using sharpening, tone tuning, and a live before/after slider.
+- [How to Sharpen Slightly Soft Photos Without Enlarging Them](https://pixnivo.app/guides/how-to-sharpen-soft-photos-at-1x/): Use 1x mode in PIXNIVO Image Upscaler to sharpen soft portraits, product shots, and scans without inflating file dimensions.
+- [How to Enlarge Logos, UI Screenshots, and Graphics Cleanly](https://pixnivo.app/guides/how-to-upscale-logos-and-screenshots/): Upscale small logos, dashboard screenshots, and flat UI graphics 2x–4x in PIXNIVO Image Upscaler while keeping lines and text crisp.
+- [How to Upscale Photos for Sharp Prints Without Halo Artifacts](https://pixnivo.app/guides/how-to-prepare-upscaled-images-for-print/): Calculate print pixel targets and upscale photos cleanly in PIXNIVO Image Upscaler so prints look sharp on paper without harsh edge halos.
+- [Image Upscaling Mistakes, Limits, and How to Get Better Results](https://pixnivo.app/guides/image-upscaling-limits-and-best-practices/): Understand what browser upscaling can and cannot do, avoid halo artifacts and amplified noise, and get cleaner enlargements in PIXNIVO.
+- [Getting Started with Layers and Masks in Photo Studio Pro](https://pixnivo.app/guides/getting-started-with-photo-studio-pro/): Learn non-destructive multi-layer editing, blend modes, and layer masks in PIXNIVO Photo Studio Pro right inside your browser.
+- [How to Make Precise Freehand Lasso and Marquee Selections](https://pixnivo.app/guides/how-to-use-lasso-and-marquee-selections/): Isolate specific objects, skies, or geometric areas using Marquee and Freehand Lasso selection tools in PIXNIVO Photo Studio Pro.
+- [How to Retouch Portraits Using Spot Healing and Frequency Separation](https://pixnivo.app/guides/how-to-retouch-portraits-with-healing-tools/): Remove blemishes cleanly and even out skin tones while preserving natural pore texture using Spot Healing and Frequency Separation in PIXNIVO.
+- [How to Apply Selective Filters and Non-Destructive Color Adjustments](https://pixnivo.app/guides/how-to-apply-filters-and-color-adjustments/): Grade colors, add depth-of-field blur, and apply localized filters non-destructively using layers and masks in PIXNIVO Photo Studio Pro.
+- [How to Use Brushes, Vector Shapes, and Typography in Photo Studio Pro](https://pixnivo.app/guides/how-to-use-brushes-shapes-and-typography/): Design YouTube thumbnails, callout graphics, and social banners with brushes, vector shapes, and crisp typography in PIXNIVO Photo Studio Pro.
+- [How to Upscale an Image Without It Looking Blurry](https://pixnivo.app/upscale-image-without-blur): Discover what enlarging an image can and cannot recover, how to choose a realistic upscale factor, and how to sharpen cleanly without halos.
+- [The Image Quality Checklist: 7 Steps That Fix Most Problems](https://pixnivo.app/image-quality-checklist): Learn the right order to crop, edit, resize, and compress — plus simple habits that stop images from being rejected, blurry, or needlessly huge.
+- [How to Compress Images for WhatsApp Without Losing Quality](https://pixnivo.app/compress-images-for-whatsapp): WhatsApp crushes your photos before sending. Learn what happens during upload and discover 3 proven ways to send razor-sharp images every time.
+- [JPG vs PNG vs WebP: Which Format Should You Actually Use?](https://pixnivo.app/jpg-vs-png-vs-webp): Compare JPG, PNG, and WebP side by side. Understand which image format fits photos, graphics, and web pages — and avoid common quality mistakes.
+- [How to Reduce Photo Size for Online Forms (20 KB, 50 KB, 100 KB Limits)](https://pixnivo.app/reduce-photo-size-for-online-forms): Meet strict 20 KB, 50 KB, or 100 KB upload limits for government, bank, and university portals without your photo getting rejected for blur.
+- [How AI Background Removal Works Behind the Scenes](https://pixnivo.app/how-ai-background-removal-works): A clear look at segmentation networks, alpha matting, edge boundary refinement, and how WebAssembly enables fast on-device neural processing.
+- [How to Create Clean White Background Product Photos for E-Commerce](https://pixnivo.app/white-background-product-photos): Meet Amazon, eBay, Shopify, and Google Shopping image rules with crisp, seamless white backdrops created in seconds right in your browser.
+- [Photos Too Large for Email: Why It Happens & How to Fix It in Seconds](https://pixnivo.app/photos-too-large-for-email): Learn why modern smartphone photos easily exceed email attachment limits, and use the exact compression settings that fix it without graininess.
+- [How to Make a Passport Size Photo at Home (Official Dimensions & Guidelines)](https://pixnivo.app/passport-size-photo-at-home): Official passport photo dimensions (US 2x2 in, UK/EU 35x45mm, India), lighting rules, aspect ratios, and how to format a ready-to-print grid.
+- [Resolution, DPI & File Size Explained in Plain English](https://pixnivo.app/resolution-dpi-file-size-explained): Learn what megapixels, DPI, PPI, and megabytes actually mean, why 300 DPI does not apply to screens, and how the math connects them all.
+
+### PDF Organize & Security (34 guides)
+
+- [How to Merge Multiple PDF Files Online](https://pixnivo.app/guides/how-to-merge-multiple-pdf-files-online/): Combine multiple PDF documents into one ordered file right in your browser with PIXNIVO Merge PDF. Private on-device processing with lossless page quality.
+- [How to Combine PDF Documents Without Installing Software](https://pixnivo.app/guides/how-to-combine-pdf-without-installing-software/): Learn how to combine PDF documents in your browser without downloading desktop apps or plugins. Fast, private, on-device merging with PIXNIVO.
+- [How to Merge PDF Files on Mobile and Desktop Browsers](https://pixnivo.app/guides/how-to-merge-pdf-on-mobile-and-desktop/): Step-by-step guide to merging PDF files on iPhone, Android, Windows, and Mac using your browser—no app downloads or cloud uploads required.
+- [How to Combine PDF Files While Maintaining Original Page Quality](https://pixnivo.app/guides/how-to-combine-pdfs-maintaining-page-quality/): Learn how lossless PDF merging preserves sharp vector text, high-DPI charts, and original page layouts when combining documents in PIXNIVO.
+- [Common PDF Merging Problems and How to Solve Them](https://pixnivo.app/guides/common-pdf-merging-problems-and-solutions/): Troubleshoot password-locked files, corrupted PDFs, mixed orientations, and oversized outputs when merging PDFs—practical fixes using PIXNIVO.
+- [How to Split a PDF into Separate Files Online](https://pixnivo.app/guides/how-to-split-pdf-pages-online/): Split any multi-page PDF into individual pages or custom page ranges privately in your browser with PIXNIVO Split PDF. No uploads or sign-up needed.
+- [How to Extract Specific Page Ranges from a Large PDF](https://pixnivo.app/guides/how-to-extract-specific-pages-from-pdf/): Pull exact chapters, exhibits, or signature pages from a large PDF using custom page ranges in PIXNIVO Split PDF. Fast, lossless, and private.
+- [How to Separate Multi-Page Invoices and Receipts into Single PDFs](https://pixnivo.app/guides/how-to-separate-invoices-and-receipts-pdf/): Turn a batch-scanned PDF of invoices or receipts into individual single-page PDFs for accounting software using PIXNIVO Split PDF.
+- [How to Split Oversized PDFs to Meet Portal Upload Limits](https://pixnivo.app/guides/how-to-split-large-pdfs-for-portal-uploads/): Bypass strict 5 MB or 10 MB portal upload limits by splitting large PDFs into clean, logically named parts with PIXNIVO Split PDF.
+- [Common PDF Splitting Mistakes and How to Avoid Them](https://pixnivo.app/guides/common-pdf-splitting-mistakes-and-fixes/): Avoid off-by-one page ranges, blank duplex pages, broken form links, and misnamed exports when splitting PDFs with PIXNIVO Split PDF.
+- [How to Reorder and Delete Unwanted Pages in a PDF](https://pixnivo.app/guides/how-to-reorder-and-delete-pdf-pages/): Drag and drop PDF pages into the right order, rotate strays, and delete blank or unwanted pages privately in your browser with PIXNIVO Organize PDF.
+- [How to Rotate Sideways or Upside-Down PDF Pages Permanently](https://pixnivo.app/guides/how-to-rotate-sideways-pdf-pages-permanently/): Fix sideways or upside-down scanned PDF pages permanently by rotating 90°, 180°, or 270° clockwise on-device with PIXNIVO Rotate PDF.
+- [How to Crop White Margins and Extra Space from PDF Pages](https://pixnivo.app/guides/how-to-crop-pdf-margins-online/): Trim oversized white borders, scanner edges, and unwanted headers or footers from PDF pages cleanly on-device with PIXNIVO Crop PDF.
+- [How to Compare Two Versions of a PDF Document Side by Side](https://pixnivo.app/guides/how-to-compare-two-pdf-documents/): Spot subtle edits, changed figures, and revised clauses between two PDF versions using side-by-side visual red-diff highlighting in PIXNIVO Compare PDF.
+- [Best Practices for Organizing Multi-Page Reports and Applications](https://pixnivo.app/guides/organizing-multi-page-pdfs-best-practices/): Practical workflow for building clean, submission-ready multi-page PDF reports and applications using PIXNIVO Merge, Organize, Rotate, Crop, and Compress.
+- [How to Compress PDF Files Online Quickly and Safely](https://pixnivo.app/guides/how-to-compress-pdf-files-online/): Shrink large PDF files privately in your browser with PIXNIVO Compress PDF. Choose Light, Balanced, or Strong compression while keeping text clear.
+- [How to Reduce PDF File Size Without Losing Text Readability](https://pixnivo.app/guides/how-to-reduce-pdf-size-without-losing-readability/): Keep small fonts, tables, and diagrams sharp while shrinking PDF file size. Practical tips on choosing presets and inspecting clarity in PIXNIVO.
+- [How to Compress PDF Files for Email Attachment Limits](https://pixnivo.app/guides/how-to-compress-pdf-for-email-attachments/): Beat Gmail, Outlook, and corporate email attachment limits by shrinking heavy PDFs safely in your browser with PIXNIVO Compress PDF.
+- [How to Make Large Scanned PDF Files Much Smaller](https://pixnivo.app/guides/how-to-make-large-scanned-pdfs-smaller/): Turn bloated 30 MB–100 MB scanned PDFs into compact, shareable files using PIXNIVO Compress PDF, Organize PDF, and smart scanning habits.
+- [Common PDF Compression Problems and Practical Solutions](https://pixnivo.app/guides/common-pdf-compression-problems-and-solutions/): Troubleshoot PDFs that barely shrink, blurry scanned text, encrypted file errors, and stubborn upload caps with practical fixes in PIXNIVO.
+- [How to Password-Protect a Sensitive PDF Online](https://pixnivo.app/guides/how-to-password-protect-a-pdf-online/): Encrypt confidential PDFs with a strong password right in your browser using PIXNIVO Protect PDF. Private on-device encryption with zero uploads.
+- [How to Unlock an Authorized Password-Protected PDF](https://pixnivo.app/guides/how-to-unlock-password-protected-pdf/): Remove password prompts and restrictions from authorized PDFs using your known password—private on-device unlocking with PIXNIVO Unlock PDF.
+- [When and How to Encrypt PDFs Before Emailing or Sharing](https://pixnivo.app/guides/when-to-encrypt-pdfs-before-sharing/): Learn which documents should always be password-encrypted before emailing, when encryption is overkill, and how to share locked PDFs safely with PIXNIVO.
+- [Common PDF Password Protection Mistakes and Best Practices](https://pixnivo.app/guides/pdf-password-security-mistakes-to-avoid/): Avoid the top PDF password mistakes—weak passwords, emailing file and key together, and confusing permissions with encryption—using PIXNIVO Protect PDF.
+- [How to Permanently Redact Sensitive Information in a PDF](https://pixnivo.app/guides/how-to-redact-sensitive-information-in-pdf/): Permanently expunge confidential text, account numbers, and metadata from PDF pages using PIXNIVO Redact PDF—real stream removal, not cosmetic black boxes.
+- [Why Drawing Black Boxes Is Not Real PDF Redaction](https://pixnivo.app/guides/why-black-rectangles-fail-real-pdf-redaction/): Understand how fake black-box redactions leak hidden text, searchable strings, and metadata—and how PIXNIVO Redact PDF permanently expunges data.
+- [How to Safely Redact Contracts, IDs, and Bank Statements](https://pixnivo.app/guides/how-to-redact-contracts-and-bank-statements/): Practical guide to redacting bank statements, ID copies, and client contracts without invalidating them—using PIXNIVO Redact PDF.
+- [PDF Redaction Verification Checklist and Common Mistakes](https://pixnivo.app/guides/pdf-redaction-checklist-and-common-errors/): Use this practical pre-send PDF redaction verification checklist to catch missed headers, hidden text, metadata leaks, and filename giveaways.
+- [How to Convert Standard PDFs to Archival PDF/A Format](https://pixnivo.app/guides/how-to-convert-pdf-to-pdfa-online/): Convert everyday PDFs into ISO 19005-1 (PDF/A-1b) archival format with embedded color profiles and schemas using PIXNIVO PDF to PDF/A Converter.
+- [PDF vs PDF/A: Key Differences and When Archival Format Matters](https://pixnivo.app/guides/pdf-vs-pdfa-what-is-the-difference/): Compare standard PDF vs ISO archival PDF/A—covering fonts, color profiles, encryption, file size, and exactly when you need PIXNIVO PDF to PDF/A.
+- [Preparing Legal, Tax, and Compliance Records for PDF/A Archiving](https://pixnivo.app/guides/preparing-legal-and-tax-records-for-pdfa/): Step-by-step workflow to clean, unlock, redact, order, and convert legal, tax, and compliance PDFs into ISO 19005-1 (PDF/A-1b) archives with PIXNIVO.
+- [Common PDF/A Conversion Issues and How to Resolve Them](https://pixnivo.app/guides/common-pdfa-conversion-issues-and-fixes/): Fix encrypted-file blocks, transparency flattening quirks, oversized outputs, and broken source PDFs when converting to ISO 19005-1 (PDF/A-1b) in PIXNIVO.
+- [How to Merge PDF Files Without Uploading Them Anywhere](https://pixnivo.app/merge-pdf-files-privately): Combine multiple PDFs into one document directly in your browser — essential when handling sensitive passports, bank statements, or contracts.
+- [How to Compress a PDF That's Too Large to Email](https://pixnivo.app/compress-pdf-too-large): Learn why some PDFs shrink by 90% while others barely change, and how to optimize large PDF document sizes cleanly without losing readability.
+
+### PDF Converters (31 guides)
+
+- [How to Convert a PDF to an Editable Word Document Online](https://pixnivo.app/guides/how-to-convert-pdf-to-word-online/): Turn any digital PDF into an editable Word (.docx) file in seconds. Follow our step-by-step guide to keep headings, lists, and paragraphs intact.
+- [How to Convert PDF Tables and Financial Statements to Excel](https://pixnivo.app/guides/how-to-convert-pdf-tables-to-excel/): Extract tables, invoices, and financial statements from PDF into structured Excel (.xlsx) spreadsheets without manual retyping or copy-paste errors.
+- [How to Convert a PDF Presentation into Editable PowerPoint Slides](https://pixnivo.app/guides/how-to-convert-pdf-to-powerpoint-slides/): Turn a PDF slide deck or handout back into an editable PowerPoint (.pptx) presentation. Learn how to map pages to slides and polish your deck.
+- [How to Preserve Layout and Formatting When Converting PDF to Office](https://pixnivo.app/guides/how-to-preserve-formatting-pdf-to-office/): Learn practical techniques to preserve headings, tables, lists, and clean structure when converting PDFs into Word, Excel, or PowerPoint files.
+- [Common PDF to Word and Excel Conversion Problems and Fixes](https://pixnivo.app/guides/common-pdf-to-word-conversion-issues/): Troubleshoot blank outputs, merged Excel columns, broken line breaks, and password errors when converting PDFs to Word or Excel online.
+- [How to Convert Word (.docx) Documents to PDF Without Layout Shifts](https://pixnivo.app/guides/how-to-convert-word-to-pdf-online/): Turn Microsoft Word (.docx) files into clean, portable PDFs with consistent margins, headings, and tables. No software install or watermark required.
+- [How to Convert Excel Spreadsheets to Clean Printable PDFs](https://pixnivo.app/guides/how-to-convert-excel-spreadsheets-to-pdf/): Turn Excel (.xlsx) workbooks into landscape printable PDFs with clear sheet titles, bold headers, and gridded rows ready for sharing or archiving.
+- [How to Convert PowerPoint Presentations to Shareable PDFs](https://pixnivo.app/guides/how-to-convert-powerpoint-to-pdf-handouts/): Turn PowerPoint (.pptx) slide decks into lightweight landscape PDFs for email, conference handouts, and client follow-ups without PowerPoint installed.
+- [Why You Should Convert Resumes and Proposals to PDF Before Sending](https://pixnivo.app/guides/why-convert-office-files-to-pdf-before-sending/): Learn why sending resumes, client proposals, and financial reports as PDF instead of raw Word or Excel files protects formatting, privacy, and credibility.
+- [How to Fix Cut-Off Columns and Awkward Page Breaks in Office-to-PDF](https://pixnivo.app/guides/fixing-page-breaks-in-office-to-pdf/): Solve clipped Excel columns, orphaned Word headings, and awkward page splits when converting Word, Excel, or PowerPoint files to PDF.
+- [How to Convert PDF Pages into High-Quality JPG Images](https://pixnivo.app/guides/how-to-convert-pdf-pages-to-jpg-images/): Render any PDF page as a crisp, high-resolution JPG image right in your browser. Single pages download directly; multi-page PDFs export as a ZIP.
+- [How to Turn PDF Flyers and Brochures into Social Media Images](https://pixnivo.app/guides/how-to-turn-pdf-flyers-into-social-posts/): Convert print-ready PDF flyers, event posters, and brochures into crisp JPG posts sized cleanly for Instagram, LinkedIn, Facebook, and WhatsApp.
+- [Choosing the Right Resolution When Exporting PDF Pages to JPG](https://pixnivo.app/guides/choosing-resolution-for-pdf-to-jpg/): Understand how PDF rendering scale, DPI, and pixel dimensions affect JPG sharpness and file size—and how to scale exports for web, slides, or print.
+- [Why PDF to JPG Exports Look Blurry and How to Fix Them](https://pixnivo.app/guides/common-pdf-to-jpg-quality-problems/): Diagnose and fix blurry text, compression halos, dark backgrounds, and low-res scans when converting PDF pages to JPG images.
+- [How to Convert JPG Images to a Single PDF Online](https://pixnivo.app/guides/how-to-convert-jpg-to-pdf-online/): Combine one or more JPG and PNG images into a clean, multi-page PDF privately in your browser. Zero uploads, zero watermarks, instant download.
+- [How to Combine Multiple Photos and Receipts into One PDF](https://pixnivo.app/guides/how-to-combine-multiple-photos-into-one-pdf/): Bundle expense receipts, inspection photos, or multi-page paperwork into one neat, lightweight PDF ready for accounting, landlords, or claims.
+- [How to Keep Consistent Page Orientation When Converting Images to PDF](https://pixnivo.app/guides/how-to-order-and-size-images-in-a-pdf/): Avoid mixed portrait and landscape pages or jarring size jumps when converting multiple images into a single PDF. Learn a simple prep workflow.
+- [Common Mistakes When Converting Images to PDF and How to Fix Them](https://pixnivo.app/guides/jpg-to-pdf-common-mistakes-and-solutions/): Avoid rejected uploads, sideways pages, huge file sizes, and unsupported image formats when converting JPG and PNG photos to PDF online.
+- [How to Convert HTML Code into a Clean Printable PDF](https://pixnivo.app/guides/how-to-convert-html-to-pdf-online/): Paste semantic HTML markup and generate a clean, vector-text US Letter PDF in seconds. Learn which HTML tags render best for printable documents.
+- [How to Style HTML Invoices and Reports for Reliable PDF Output](https://pixnivo.app/guides/how-to-style-html-invoices-for-pdf/): Structure HTML invoices, receipts, and client reports with semantic headings, lists, and dividers so they convert cleanly into printable PDFs.
+- [Handling CSS Layouts, Tables, and Fonts in HTML to PDF Conversion](https://pixnivo.app/guides/handling-css-and-fonts-in-html-to-pdf/): Understand how PIXNIVO HTML to PDF handles CSS styles, web fonts, and HTML tables—and how to adapt your markup for crisp, reliable PDF pages.
+- [Troubleshooting Clipped Content and Layout Breaks in HTML to PDF](https://pixnivo.app/guides/troubleshooting-html-to-pdf-rendering/): Solve missing sections, plain-text fallbacks, broken tags, and awkward formatting when converting HTML markup into PDF documents.
+- [How to Turn Paper Documents and Phone Captures into Clean PDFs](https://pixnivo.app/guides/how-to-scan-paper-documents-to-pdf/): Use your phone or laptop camera in PIXNIVO Scan to PDF to capture multi-page paper documents into a single clean PDF privately—no app install needed.
+- [Lighting, Framing, and Perspective Tips for Crisp PDF Scans](https://pixnivo.app/guides/lighting-and-framing-tips-for-scan-to-pdf/): Learn simple lighting, camera angle, and flat-surface techniques to capture sharp, glare-free, readable paper scans with your phone camera.
+- [How to Digitize Receipts, Forms, and ID Cards into Readable PDFs](https://pixnivo.app/guides/how-to-digitize-receipts-and-id-cards/): Capture fading thermal receipts, multi-page forms, and front-and-back ID cards into clean, readable, privacy-safe PDFs right in your browser.
+- [How to Fix Dark Shadows, Skewed Edges, and Low Contrast in Scans](https://pixnivo.app/guides/fixing-dark-shadows-in-scanned-pdfs/): Rescue dark, shadowed, crooked, or low-contrast phone scans using simple PIXNIVO brightness, contrast, rotation, and crop adjustments.
+- [How to Convert PDF Documents into Clean Markdown (.md) Files](https://pixnivo.app/guides/how-to-convert-pdf-to-markdown-online/): Extract structured Markdown (.md) with page headings, subheadings, bullet lists, and clean paragraphs from any digital PDF in seconds.
+- [Using PDF to Markdown for Technical Docs, Git Repos, and Wikis](https://pixnivo.app/guides/using-pdf-to-markdown-for-docs-and-wikis/): Migrate legacy PDF manuals, SOPs, and API specs into version-controlled Markdown for GitHub, Docusaurus, MkDocs, Confluence, and Notion.
+- [Why Converting PDFs to Markdown Improves AI and Knowledge Workflows](https://pixnivo.app/guides/preparing-pdfs-for-ai-and-llm-workflows/): Learn why converting PDFs into clean Markdown (.md) reduces token waste, improves RAG chunking, and gives sharper AI answers than raw PDF uploads.
+- [How to Clean Up Headings, Lists, and Tables After PDF to Markdown](https://pixnivo.app/guides/cleaning-up-markdown-converted-from-pdf/): A fast 3-minute editing checklist to polish headings, join broken lines, fix nested lists, and rebuild clean tables after converting a PDF to Markdown.
+- [How to Convert Photos to PDF on Your Phone](https://pixnivo.app/convert-photos-to-pdf): Turn document photos into a clean, properly ordered PDF directly in your mobile or desktop browser — no app to install and nothing uploaded.
+
+### PDF Edit, Sign & AI (24 guides)
+
+- [How to Edit and Annotate PDF Files Online for Free](https://pixnivo.app/guides/how-to-edit-pdf-files-online-free/): Learn how to add text annotations, notes, and remarks to PDF pages right in your browser using PIXNIVO Edit PDF—processed on-device with no sign-up.
+- [How to Add Text Notes, Labels, and Callouts to Existing PDFs](https://pixnivo.app/guides/how-to-add-text-and-callouts-to-pdf/): Add concise text notes, document labels, and clear reviewer callouts to existing PDFs in your browser with PIXNIVO Edit PDF—fast and private.
+- [How to Highlight and Mark Up Study Notes and Contracts in PDF](https://pixnivo.app/guides/how-to-highlight-and-markup-study-pdfs/): Organize study readings and contract reviews with clear PDF markup workflows, structured margin notes, and browser-based annotation in PIXNIVO.
+- [Understanding PDF Editing Limitations and Practical Workarounds](https://pixnivo.app/guides/common-pdf-editing-limitations-and-tips/): Learn why PDFs resist direct text reflow, what browser PDF editors can and cannot change, and the cleanest PIXNIVO workarounds for every edit.
+- [How to Sign a PDF Document Online Without Printing or Scanning](https://pixnivo.app/guides/how-to-sign-a-pdf-online-without-printing/): Sign contracts, leases, and permission slips online in seconds. Draw your signature and stamp it onto any PDF privately on-device with PIXNIVO Sign PDF.
+- [How to Create a Clean Drawn or Uploaded Signature for PDFs](https://pixnivo.app/guides/how-to-draw-or-upload-a-clean-signature/): Tips for drawing a natural, legible digital signature for PDF contracts using a mouse, trackpad, finger, or stylus in PIXNIVO Sign PDF.
+- [How to Sign PDF Contracts Quickly on iPhone, Android, or iPad](https://pixnivo.app/guides/how-to-sign-contracts-on-phone-or-tablet/): Sign urgent PDF contracts on your phone or tablet browser without installing an app. Draw with your finger or stylus using PIXNIVO Sign PDF.
+- [Practical Checklist Before Sending a Signed PDF Contract](https://pixnivo.app/guides/electronic-signature-best-practices-pdf/): Avoid costly contract mistakes with this practical pre-send checklist for signed PDFs—covering fields, file naming, privacy, and verification.
+- [How to Add a Custom Text Watermark to PDF Documents](https://pixnivo.app/guides/how-to-add-watermark-to-pdf-online/): Stamp custom text watermarks like DRAFT or CONFIDENTIAL onto PDF pages in seconds with opacity presets (15%, 30%, 60%) on-device in PIXNIVO.
+- [How to Add Clean Page Numbers to Multi-Page PDFs](https://pixnivo.app/guides/how-to-add-page-numbers-to-pdf-documents/): Automatically number multi-page PDFs online with Page 1 of 10, Page 1, or clean numeric formats—processed locally on-device with PIXNIVO.
+- [Best Practices for Watermarking Drafts, Proposals, and Proof Copies](https://pixnivo.app/guides/watermarking-drafts-and-confidential-pdfs/): Learn practical wording, opacity, and workflow habits for watermarking draft PDFs, client proposals, and confidential proofs in PIXNIVO.
+- [Formatting Page Numbers for Business Reports, Manuals, and Theses](https://pixnivo.app/guides/formatting-page-numbers-for-reports-and-theses/): Choose the right PDF page numbering style for business reports, SOP manuals, and academic theses—including how to skip cover pages cleanly.
+- [How to Fill Out Interactive PDF Forms Online Without Printing](https://pixnivo.app/guides/how-to-fill-out-pdf-forms-online/): Complete tax packets, HR onboarding forms, and applications directly in your browser using PIXNIVO Fill PDF Forms—processed privately on-device.
+- [How to Save Filled PDF Forms So Your Answers Never Disappear](https://pixnivo.app/guides/how-to-save-filled-pdf-forms-properly/): Stop sending blank PDF forms by mistake. Learn why filled answers disappear in some viewers and how to save and verify PDF forms cleanly in PIXNIVO.
+- [How to Repair a Damaged or Unreadable PDF File Online](https://pixnivo.app/guides/how-to-repair-corrupted-or-broken-pdf/): Fix unreadable PDFs with broken cross-reference tables or damaged headers. Recover intact pages quickly using PIXNIVO Repair PDF.
+- [Why PDF Files Become Corrupted and How to Prevent Data Loss](https://pixnivo.app/guides/why-pdfs-become-corrupted-and-how-to-prevent-it/): Discover the top causes of corrupted PDF files—from interrupted downloads to bad USB ejects—and simple habits that protect important documents.
+- [How to Run OCR on Scanned PDFs to Extract Searchable Text](https://pixnivo.app/guides/how-to-run-ocr-on-scanned-pdf-files/): Extract selectable, copyable text from scanned PDF pages right in your browser using PIXNIVO OCR PDF—processed privately on-device.
+- [How to Turn Image-Only PDF Scans into Copyable Text](https://pixnivo.app/guides/how-to-make-image-only-pdfs-searchable/): Convert flat, image-only PDF scans into copyable, reusable text on-device with PIXNIVO OCR PDF—ideal for quotes, research, and archiving.
+- [How to Improve OCR Accuracy on Skewed or Low-Contrast PDFs](https://pixnivo.app/guides/improving-ocr-accuracy-on-multi-page-pdfs/): Get cleaner OCR text from crooked, faded, or multi-page scanned PDFs with practical prep steps—rotation, cropping, contrast, and splitting.
+- [Common PDF OCR Recognition Errors and How to Fix Them](https://pixnivo.app/guides/common-pdf-ocr-errors-and-fixes/): Spot and fix the most common PDF OCR mistakes—like 0/O swaps, broken columns, and garbled symbols—quickly after extracting text in PIXNIVO.
+- [How to Summarize Long PDF Reports and Research Papers Quickly](https://pixnivo.app/guides/how-to-summarize-long-pdf-documents/): Turn dense PDF reports and research papers into an executive summary and 3, 5, or 8 key takeaways in seconds with PIXNIVO AI Summarizer.
+- [How to Translate PDF Documents While Keeping Context Clear](https://pixnivo.app/guides/how-to-translate-pdf-documents-online/): Translate PDF manuals, brochures, and reports into Spanish, French, German, Arabic, Chinese, Hindi, and more using PIXNIVO Translate PDF.
+- [Using PDF Summaries to Prepare for Meetings, Reviews, and Exams](https://pixnivo.app/guides/using-pdf-summaries-for-meetings-and-study/): Turn bulky pre-read packets, vendor proposals, and textbook chapters into sharp meeting briefs and study guides with PIXNIVO AI Summarizer.
+- [How to Review and Verify Automated PDF Summaries and Translations](https://pixnivo.app/guides/verifying-ai-pdf-summaries-and-translations/): A practical QA checklist for verifying automated PDF summaries and translations—catching dropped caveats, number shifts, and mistranslated terms.
+
+### AI OCR (5 guides)
+
+- [How to Extract Text from Images Using Online AI OCR](https://pixnivo.app/guides/how-to-extract-text-from-images-using-ocr/): Learn how to extract editable text from screenshots, photos, and scans with PIXNIVO AI OCR Studio. Compare engines, pick languages, and export TXT or Word.
+- [How to Convert Scanned Documents and Receipts into Editable Text](https://pixnivo.app/guides/how-to-convert-scanned-documents-to-text/): Turn paper scans, invoices, and thermal receipts into editable TXT or Word files using PIXNIVO AI OCR Studio. Practical prep and accuracy tips included.
+- [How OCR Works: Choosing Between Enhanced and Private In-Browser Engines](https://pixnivo.app/guides/how-ocr-technology-works-enhanced-vs-private/): Understand how OCR turns pixels into text and learn when to pick PIXNIVO Enhanced PaddleOCR versus Private in-browser Tesseract for your files.
+- [How to Extract Text from Arabic, Hindi, CJK, and European Documents](https://pixnivo.app/guides/how-to-extract-text-from-multilingual-documents/): Extract text from Arabic, Hindi, Chinese, Japanese, Korean, Russian, and European scans in PIXNIVO AI OCR Studio. Script-specific accuracy tips inside.
+- [Common OCR Errors and Practical Ways to Improve Text Recognition](https://pixnivo.app/guides/common-ocr-errors-and-how-to-improve-accuracy/): Troubleshoot garbled characters, merged lines, and missed words in OCR. Practical preprocessing and engine tips for PIXNIVO AI OCR Studio.
+
+### Barcode & QR Tools (10 guides)
+
+- [How to Generate Barcodes and QR Codes Online in Bulk](https://pixnivo.app/guides/how-to-generate-barcodes-online-in-bulk/): Create hundreds of QR codes, Code 128, EAN-13, UPC-A, and Data Matrix barcodes from CSV or lists in PIXNIVO. Export to PDF, PNG zip, Word, or Excel.
+- [Understanding Barcode Formats: Code 128, EAN-13, UPC-A, and Data Matrix](https://pixnivo.app/guides/understanding-different-barcode-formats/): Compare Code 128, EAN-13, UPC-A, Data Matrix, QR Code, and GS1 formats. Learn which symbology fits retail, shipping, and small-part labels.
+- [How to Create Printable Barcodes for Retail Product Labels](https://pixnivo.app/guides/how-to-create-barcodes-for-product-labels/): Design and export scan-ready retail product barcodes (UPC-A, EAN-13, Code 128) in PIXNIVO. Learn sizing, quiet zones, contrast, and label printing tips.
+- [Barcode vs QR Code: Key Differences and Which One to Choose](https://pixnivo.app/guides/barcode-vs-qr-code-whats-the-difference/): Compare 1D barcodes and 2D QR codes across data capacity, scanner support, damage tolerance, and label space so you choose the right format in PIXNIVO.
+- [Common Barcode Generation and Scanning Problems and How to Fix Them](https://pixnivo.app/guides/common-barcode-generation-and-scanning-problems/): Troubleshoot unscannable barcodes, check-digit errors, quiet-zone clipping, and blurry thermal prints. Practical diagnostic fixes for PIXNIVO users.
+- [Getting Started with PIXNIVO AIDC Studio for Industrial Barcodes](https://pixnivo.app/guides/getting-started-with-aidc-barcode-studio/): Explore PIXNIVO AIDC Studio for industrial barcodes: 25+ symbologies, GTIN check-digit Auto-Fix, templates, library, CSV batches, and SVG/PDF exports.
+- [How to Validate and Auto-Fix GTIN, EAN, and UPC Check Digits](https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/): Learn how Modulo-10 GTIN check digits work and how to validate or Auto-Fix GTIN-8, UPC-A, EAN-13, and GTIN-14 codes in PIXNIVO AIDC Studio.
+- [Why Vector SVG and PDF Barcodes Scan Better Than Raster Images](https://pixnivo.app/guides/how-to-export-vector-svg-and-pdf-barcodes/): Learn why SVG and Vector PDF barcodes from PIXNIVO AIDC Studio outperform PNG/JPG in print and packaging, and when to choose each export format.
+- [How to Generate GS1 Digital Links and Unique Identifiers for Inventory](https://pixnivo.app/guides/how-to-generate-gs1-digital-links-and-uuids/): Create standards-compliant GS1 Digital Link URLs and unique UUID/GTIN identifiers for smart packaging and inventory tracking in PIXNIVO AIDC Studio.
+- [Setting Up Batch CSV Barcode Workflows for Warehouses and Logistics](https://pixnivo.app/guides/batch-csv-barcode-workflows-for-warehouses/): Build repeatable batch CSV barcode workflows for warehouse bins, pallets, and logistics labels in PIXNIVO AIDC Studio using templates and vector exports.
