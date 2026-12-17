@@ -20,6 +20,7 @@
       this.visible = true;
       this.locked = false;
       this.opacity = 1.0;
+      this.fill = 1.0;
       this.blendMode = 'normal';
       this.clippingMask = false;
 
@@ -81,6 +82,7 @@
       copy.visible = this.visible;
       copy.locked = this.locked;
       copy.opacity = this.opacity;
+      copy.fill = this.fill !== undefined ? this.fill : 1.0;
       copy.blendMode = this.blendMode;
       copy.clippingMask = this.clippingMask;
       copy.x = this.x;
@@ -164,6 +166,7 @@
       this.width = Math.max(1, Math.round(width));
       this.height = Math.max(1, Math.round(height));
       this.name = name;
+      this.dpi = 72;
       this.layers = [];
       this.activeLayerId = null;
       this.guides = { horizontal: [], vertical: [] };
@@ -179,8 +182,10 @@
 
       // Create Initial Background Layer
       const bg = new Layer('Background', this.width, this.height, 'raster');
-      bg.ctx.fillStyle = bgFill;
-      bg.ctx.fillRect(0, 0, this.width, this.height);
+      if (bgFill && bgFill !== 'transparent') {
+        bg.ctx.fillStyle = bgFill;
+        bg.ctx.fillRect(0, 0, this.width, this.height);
+      }
       this.addLayer(bg);
     }
 
@@ -478,7 +483,8 @@
         if (!layer.visible) continue;
 
         this.ctx.save();
-        this.ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+        const fillAlpha = layer.fill !== undefined ? layer.fill : 1.0;
+        this.ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity * fillAlpha));
 
         // Map Photoshop 27 Blend Modes
         let compOp = 'source-over';

@@ -44,6 +44,8 @@
 
     init() {
       // 1. Initialize Default Document (1920x1080)
+      this.transformController = P.TransformController ? new P.TransformController(this) : null;
+      this.straightenState = { dragging: false, start: null, end: null, snapshot: null, angle: 0 };
       this.newDocument(1920, 1080, 'Untitled-1', '#ffffff');
 
       // 2. Wire Menus & UI Panels
@@ -275,6 +277,44 @@
 
         this.overlayCtx.restore();
       }
+
+      // 5. Draw Active Free Transform / Perspective / Skew / Warp Handles
+      if (this.transformController && this.transformController.active) {
+        this.transformController.renderOverlay(this.overlayCtx);
+      }
+
+      // 6. Draw Straighten Horizon / Building Level Guide Line
+      if (this.straightenState && this.straightenState.dragging && this.straightenState.start && this.straightenState.end) {
+        const s = this.straightenState.start;
+        const e = this.straightenState.end;
+        const invZ = 1 / Math.max(0.25, this.zoom);
+        const angle = P.StraightenEngine ? P.StraightenEngine.computeStraightenAngle(s, e) : 0;
+        this.overlayCtx.save();
+        this.overlayCtx.strokeStyle = '#0f172a';
+        this.overlayCtx.lineWidth = 4 * invZ;
+        this.overlayCtx.beginPath();
+        this.overlayCtx.moveTo(s.x, s.y);
+        this.overlayCtx.lineTo(e.x, e.y);
+        this.overlayCtx.stroke();
+
+        this.overlayCtx.strokeStyle = '#38bdf8';
+        this.overlayCtx.lineWidth = 2 * invZ;
+        this.overlayCtx.beginPath();
+        this.overlayCtx.moveTo(s.x, s.y);
+        this.overlayCtx.lineTo(e.x, e.y);
+        this.overlayCtx.stroke();
+
+        // Angle readout badge
+        const mx = (s.x + e.x) / 2;
+        const my = (s.y + e.y) / 2 - 14 * invZ;
+        this.overlayCtx.font = `bold ${Math.round(13 * invZ)}px JetBrains Mono, monospace`;
+        this.overlayCtx.fillStyle = '#0f172a';
+        this.overlayCtx.fillRect(mx - 32 * invZ, my - 14 * invZ, 64 * invZ, 20 * invZ);
+        this.overlayCtx.fillStyle = '#38bdf8';
+        this.overlayCtx.textAlign = 'center';
+        this.overlayCtx.fillText(`${angle.toFixed(1)}°`, mx, my);
+        this.overlayCtx.restore();
+      }
     }
 
     // ------------------------------------------------------------------------
@@ -376,6 +416,31 @@
         if (e.button === 0) {
           const pt = toArtboardCoords(e);
           this.cursorPoint = pt;
+
+          // Active Transform handles intercept pointer
+          if (this.transformController && this.transformController.active) {
+            this.transformController.onPointerDown(pt);
+            return;
+          }
+
+          // Zoom tool click
+          if (this.toolManager.activeTool === 'zoom') {
+            const factor = e.altKey ? 0.8 : 1.25;
+            this.zoom = Math.max(0.05, Math.min(32.0, this.zoom * factor));
+            this.applyViewportTransform();
+            return;
+          }
+
+          // Straighten tool: start dragging horizon or building wall line
+          if (this.toolManager.activeTool === 'straighten') {
+            this.ensureStraightenSnapshot();
+            this.straightenState.dragging = true;
+            this.straightenState.start = { ...pt };
+            this.straightenState.end = { ...pt };
+            this.renderOverlay();
+            return;
+          }
+
           this.renderOverlay();
           this.toolManager.onPointerDown(e, pt);
         }
@@ -391,6 +456,20 @@
 
         const pt = toArtboardCoords(e);
         this.cursorPoint = pt;
+
+        if (this.transformController && this.transformController.active && this.transformController.draggingHandle) {
+          this.transformController.onPointerMove(pt);
+          this.updateCursorCoords(pt);
+          return;
+        }
+
+        if (this.straightenState && this.straightenState.dragging) {
+          this.straightenState.end = { ...pt };
+          this.renderOverlay();
+          this.updateCursorCoords(pt);
+          return;
+        }
+
         this.renderOverlay();
         this.toolManager.onPointerMove(e, pt);
         this.updateCursorCoords(pt);
@@ -404,6 +483,26 @@
         }
         const pt = toArtboardCoords(e);
         this.cursorPoint = pt;
+
+        if (this.transformController && this.transformController.active && this.transformController.draggingHandle) {
+          this.transformController.onPointerUp();
+          return;
+        }
+
+        if (this.straightenState && this.straightenState.dragging) {
+          this.straightenState.dragging = false;
+          this.straightenState.end = { ...pt };
+          if (P.StraightenEngine) {
+            const angle = P.StraightenEngine.computeStraightenAngle(this.straightenState.start, this.straightenState.end);
+            if (Math.abs(angle) > 0.05) {
+              this.previewStraightenAngle(angle);
+              this.toast(`Auto-leveled by ${angle > 0 ? '+' : ''}${angle}° — Click Apply to commit.`);
+            }
+          }
+          this.renderOverlay();
+          return;
+        }
+
         this.renderOverlay();
         this.toolManager.onPointerUp(e, pt);
       });
@@ -560,6 +659,15 @@
           this.render();
         }
       });
+
+      $('layerFillInput')?.addEventListener('input', e => {
+        const active = this.document.getActiveLayer();
+        if (active) {
+          const val = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 100));
+          active.fill = val / 100;
+          this.render();
+        }
+      });
     }
 
     updateLayersUI() {
@@ -574,14 +682,18 @@
         const item = document.createElement('div');
         item.className = 'layer-item' + (isActive ? ' active' : '');
         item.innerHTML = `
-          <button class="layer-vis-btn ${layer.visible ? '' : 'hidden-layer'}" title="Toggle Visibility">
+          <button class="layer-vis-btn ${layer.visible ? '' : 'hidden-layer'}" title="Toggle Visibility" type="button">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
           <div class="layer-thumb">
             <canvas width="32" height="32"></canvas>
           </div>
-          <span class="layer-name" title="${layer.name}">${layer.name}</span>
+          <span class="layer-name" title="Double-click to rename">${layer.name}</span>
           ${layer.mask ? '<span class="layer-fx-badge">Mask</span>' : ''}
+          <div class="layer-reorder-btns" style="display:inline-flex; gap:2px; margin-left:auto;">
+            <button type="button" class="layer-move-up" title="Move Layer Up" style="background:none;border:none;color:var(--studio-text-3);cursor:pointer;padding:2px 4px;font-size:0.7rem;" ${i === this.document.layers.length - 1 ? 'disabled' : ''}>&#9650;</button>
+            <button type="button" class="layer-move-down" title="Move Layer Down" style="background:none;border:none;color:var(--studio-text-3);cursor:pointer;padding:2px 4px;font-size:0.7rem;" ${i === 0 ? 'disabled' : ''}>&#9660;</button>
+          </div>
         `;
 
         const thumbCanvas = item.querySelector('.layer-thumb canvas');
@@ -601,6 +713,40 @@
           this.updateLayersUI();
         });
 
+        // Double-click inline rename
+        item.querySelector('.layer-name')?.addEventListener('dblclick', e => {
+          e.stopPropagation();
+          const newName = window.prompt('Rename Layer:', layer.name);
+          if (newName && newName.trim()) {
+            layer.name = newName.trim();
+            this.history.pushState('Rename Layer', this.document);
+            this.updateLayersUI();
+            this.updateHistoryUI();
+          }
+        });
+
+        item.querySelector('.layer-move-up')?.addEventListener('click', e => {
+          e.stopPropagation();
+          if (i < this.document.layers.length - 1) {
+            this.document.moveLayer(i, i + 1);
+            this.history.pushState('Reorder Layer', this.document);
+            this.render();
+            this.updateLayersUI();
+            this.updateHistoryUI();
+          }
+        });
+
+        item.querySelector('.layer-move-down')?.addEventListener('click', e => {
+          e.stopPropagation();
+          if (i > 0) {
+            this.document.moveLayer(i, i - 1);
+            this.history.pushState('Reorder Layer', this.document);
+            this.render();
+            this.updateLayersUI();
+            this.updateHistoryUI();
+          }
+        });
+
         listEl.appendChild(item);
       }
 
@@ -608,7 +754,9 @@
       if (active) {
         if ($('layerBlendSelect')) $('layerBlendSelect').value = active.blendMode;
         if ($('layerOpacityInput')) $('layerOpacityInput').value = Math.round(active.opacity * 100);
+        if ($('layerFillInput')) $('layerFillInput').value = Math.round((active.fill !== undefined ? active.fill : 1) * 100);
       }
+      this.updateStatusBar();
     }
 
     // ------------------------------------------------------------------------
@@ -884,11 +1032,143 @@
       $('btnInvertSel')?.addEventListener('click', () => {
         this.toolManager.invertSelection(this.document);
       });
+
+      // 7. Straighten Controls (Angle Slider -45..+45 + Auto-Crop + Apply/Reset)
+      const syncStraighten = val => {
+        const deg = Math.max(-45, Math.min(45, parseFloat(val) || 0));
+        this.previewStraightenAngle(deg);
+      };
+      $('straightenAngleSlider')?.addEventListener('input', e => syncStraighten(e.target.value));
+      $('straightenAngleInput')?.addEventListener('input', e => syncStraighten(e.target.value));
+      $('straightenAutoCrop')?.addEventListener('change', () => {
+        if (this.straightenState && this.straightenState.snapshot) {
+          this.previewStraightenAngle(this.straightenState.angle);
+        }
+      });
+      $('btnApplyStraighten')?.addEventListener('click', () => this.commitStraighten());
+      $('btnResetStraighten')?.addEventListener('click', () => this.resetStraighten());
+
+      // 8. Transform / Perspective / Keystone Controls
+      $('transformModeSelect')?.addEventListener('change', e => {
+        if (this.transformController) this.transformController.setMode(e.target.value);
+      });
+      $('transformLockAspect')?.addEventListener('change', e => {
+        if (this.transformController) this.transformController.lockAspect = e.target.checked;
+      });
+      $('transformAngleInput')?.addEventListener('input', e => {
+        if (this.transformController) this.transformController.updateFromParams({ angle: parseFloat(e.target.value) || 0 });
+      });
+      $('transformKeystoneV')?.addEventListener('input', e => {
+        if (this.transformController) this.transformController.updateFromParams({ keystoneV: parseFloat(e.target.value) || 0 });
+      });
+      $('transformKeystoneH')?.addEventListener('input', e => {
+        if (this.transformController) this.transformController.updateFromParams({ keystoneH: parseFloat(e.target.value) || 0 });
+      });
+      $('transformWarpSlider')?.addEventListener('input', e => {
+        if (this.transformController) this.transformController.updateFromParams({ warp: parseFloat(e.target.value) || 0 });
+      });
+      $('btnTransformFlipH')?.addEventListener('click', () => this.transformController?.flip('h'));
+      $('btnTransformFlipV')?.addEventListener('click', () => this.transformController?.flip('v'));
+      $('btnCommitTransform')?.addEventListener('click', () => this.transformController?.commit());
+      $('btnCancelTransform')?.addEventListener('click', () => this.transformController?.cancel());
+
+      // 9. Text, Shape & Zoom Options Bar Controls
+      $('textFontSelect')?.addEventListener('change', e => { this.toolManager.text.fontFamily = e.target.value; });
+      $('textSizeInput')?.addEventListener('input', e => { this.toolManager.text.fontSize = Math.max(8, parseInt(e.target.value, 10) || 48); });
+      $('shapeTypeSelect')?.addEventListener('change', e => { this.toolManager.shape.type = e.target.value; });
+      $('btnOptZoomIn')?.addEventListener('click', () => { this.zoom = Math.min(32, this.zoom * 1.25); this.applyViewportTransform(); });
+      $('btnOptZoomOut')?.addEventListener('click', () => { this.zoom = Math.max(0.05, this.zoom * 0.8); this.applyViewportTransform(); });
+      $('btnOptZoom100')?.addEventListener('click', () => { this.zoom = 1.0; this.applyViewportTransform(); });
+      $('btnOptZoomFit')?.addEventListener('click', () => this.fitToScreen());
+    }
+
+    ensureStraightenSnapshot() {
+      const layer = this.document.getActiveLayer();
+      if (!layer) return null;
+      if (!this.straightenState.snapshot) {
+        const snap = document.createElement('canvas');
+        snap.width = layer.canvas.width;
+        snap.height = layer.canvas.height;
+        snap.getContext('2d').drawImage(layer.canvas, 0, 0);
+        this.straightenState.snapshot = snap;
+      }
+      return this.straightenState.snapshot;
+    }
+
+    previewStraightenAngle(deg) {
+      const layer = this.document.getActiveLayer();
+      if (!layer || !P.StraightenEngine) return;
+      const snap = this.ensureStraightenSnapshot();
+      this.straightenState.angle = deg;
+      if ($('straightenAngleSlider')) $('straightenAngleSlider').value = deg;
+      if ($('straightenAngleInput')) $('straightenAngleInput').value = deg;
+      const autoCrop = $('straightenAutoCrop') ? $('straightenAutoCrop').checked : true;
+      P.StraightenEngine.renderStraightenedLayer(snap, layer.ctx, deg, autoCrop);
+      this.render();
+    }
+
+    commitStraighten() {
+      if (!this.straightenState.snapshot) return;
+      const deg = this.straightenState.angle;
+      this.straightenState = { dragging: false, start: null, end: null, snapshot: null, angle: 0 };
+      if ($('straightenAngleSlider')) $('straightenAngleSlider').value = 0;
+      if ($('straightenAngleInput')) $('straightenAngleInput').value = 0;
+      this.history.pushState(`Straighten (${deg.toFixed(1)}°)`, this.document);
+      this.render();
+      this.renderOverlay();
+      this.updateLayersUI();
+      this.updateHistoryUI();
+      this.toast(`Straightened by ${deg.toFixed(1)}°!`);
+    }
+
+    resetStraighten() {
+      const layer = this.document.getActiveLayer();
+      if (layer && this.straightenState.snapshot) {
+        layer.ctx.clearRect(0, 0, layer.canvas.width, layer.canvas.height);
+        layer.ctx.drawImage(this.straightenState.snapshot, 0, 0);
+      }
+      this.straightenState = { dragging: false, start: null, end: null, snapshot: null, angle: 0 };
+      if ($('straightenAngleSlider')) $('straightenAngleSlider').value = 0;
+      if ($('straightenAngleInput')) $('straightenAngleInput').value = 0;
+      this.render();
+      this.renderOverlay();
     }
 
     updateOptionsBar(toolName) {
       const title = $('activeToolTitle');
       if (title) title.textContent = toolName.toUpperCase().replace(/_/g, ' ');
+
+      // Auto-launch TransformController if user clicks the transform toolbar button
+      if (toolName === 'transform' && this.transformController && !this.transformController.active) {
+        this.transformController.start('free');
+      }
+
+      // Show only relevant contextual option groups
+      const brushTools = ['brush', 'pencil', 'mixer_brush', 'color_replace', 'eraser', 'bg_eraser', 'clone', 'heal', 'blemish_removal'];
+      const selTools = ['marquee_rect', 'marquee_ellipse', 'marquee_single_row', 'marquee_single_col', 'lasso', 'polygonal_lasso', 'magic_wand', 'object_selection', 'subject_select'];
+      const activeGroup =
+        toolName === 'transform' ? 'transform' :
+        (toolName === 'straighten' || toolName === 'crop') ? 'straighten' :
+        toolName === 'text' ? 'text' :
+        (toolName === 'shape' || toolName.startsWith('shape_')) ? 'shape' :
+        (toolName === 'zoom' || toolName === 'hand') ? 'zoom' :
+        selTools.includes(toolName) ? 'selection' :
+        'brush';
+
+      document.querySelectorAll('[data-opt-group]').forEach(el => {
+        const grp = el.getAttribute('data-opt-group');
+        const show = grp === activeGroup || (grp === 'selection' && (brushTools.includes(toolName) || selTools.includes(toolName)));
+        el.style.display = show ? 'inline-flex' : 'none';
+      });
+
+      // Sync Transform bar state
+      if (activeGroup === 'transform' && this.transformController) {
+        if ($('transformModeSelect')) $('transformModeSelect').value = this.transformController.mode;
+        if ($('transformAngleInput')) $('transformAngleInput').value = this.transformController.params.angle || 0;
+        if ($('transformKeystoneV')) $('transformKeystoneV').value = this.transformController.params.keystoneV || 0;
+        if ($('transformKeystoneH')) $('transformKeystoneH').value = this.transformController.params.keystoneH || 0;
+        if ($('transformWarpSlider')) $('transformWarpSlider').value = this.transformController.params.warp || 0;
+      }
 
       // Sync active tool values to options bar inputs
       if ($('brushSizeInput')) $('brushSizeInput').value = this.toolManager.brush.size;
@@ -949,8 +1229,37 @@
         fileIn.click();
       });
 
-      $('menuFileExport')?.addEventListener('click', () => $('modalExport').hidden = false);
-      $('btnQuickExport')?.addEventListener('click', () => $('modalExport').hidden = false);
+      $('menuFilePlace')?.addEventListener('click', () => {
+        const fileIn = document.createElement('input');
+        fileIn.type = 'file';
+        fileIn.accept = 'image/*';
+        fileIn.onchange = () => {
+          if (fileIn.files && fileIn.files[0]) this.placeImageAsLayer(fileIn.files[0]);
+        };
+        fileIn.click();
+      });
+
+      $('menuFileOpenProject')?.addEventListener('click', () => {
+        const fileIn = document.createElement('input');
+        fileIn.type = 'file';
+        fileIn.accept = '.pixnivo,.json,application/json';
+        fileIn.onchange = async () => {
+          if (fileIn.files && fileIn.files[0]) {
+            await this.openProjectFile(fileIn.files[0]);
+          }
+        };
+        fileIn.click();
+      });
+
+      $('menuFileSaveProject')?.addEventListener('click', () => this.saveProjectFile());
+
+      const openExportModal = () => {
+        this.syncExportModalDefaults();
+        $('modalExport').hidden = false;
+        this.updateExportSizeEstimate();
+      };
+      $('menuFileExport')?.addEventListener('click', openExportModal);
+      $('btnQuickExport')?.addEventListener('click', openExportModal);
 
       $('menuEditUndo')?.addEventListener('click', () => {
         if (this.history.undo(this.document)) {
@@ -967,10 +1276,20 @@
         }
       });
 
-      $('menuEditTransform')?.addEventListener('click', () => {
-        this.toolManager.setTool('move');
-        this.toast('Free Transform active (Drag to move/transform)');
+      $('menuEditTransform')?.addEventListener('click', () => this.transformController?.start('free'));
+      $('menuEditPerspective')?.addEventListener('click', () => this.transformController?.start('perspective'));
+      $('menuEditDistort')?.addEventListener('click', () => this.transformController?.start('distort'));
+      $('menuEditSkew')?.addEventListener('click', () => this.transformController?.start('skew'));
+      $('menuEditWarp')?.addEventListener('click', () => this.transformController?.start('warp'));
+      $('menuEditStraighten')?.addEventListener('click', () => {
+        this.toolManager.setTool('straighten');
+        this.toast('Straighten Tool: Drag along a tilted horizon or building wall to auto-level.');
       });
+      $('menuImgStraighten')?.addEventListener('click', () => {
+        this.toolManager.setTool('straighten');
+        this.toast('Straighten Tool: Drag along a tilted horizon or building wall to auto-level.');
+      });
+      $('menuImgPerspective')?.addEventListener('click', () => this.transformController?.start('perspective'));
 
       $('menuEditFreqSep')?.addEventListener('click', () => {
         const active = this.document.getActiveLayer();
@@ -1175,22 +1494,75 @@
         });
       });
 
-      $('btnConfirmExport')?.addEventListener('click', () => {
-        const fmt = $('exportFormatSelect').value;
-        const quality = parseFloat($('exportQualitySelect').value);
-        const name = `${this.document.name.replace(/\.[^/.]+$/, '')}-edited.${fmt}`;
+      $('btnCreateNewDoc')?.addEventListener('click', () => {
+        const w = Math.max(1, parseInt($('newDocWidth')?.value, 10) || 1920);
+        const h = Math.max(1, parseInt($('newDocHeight')?.value, 10) || 1080);
+        const dpi = parseInt($('newDocDpi')?.value, 10) || 72;
+        const bgSel = $('newDocBgType')?.value || '#ffffff';
+        const bgFill = bgSel === 'custom' ? ($('newDocBgColor')?.value || '#ffffff') : bgSel;
+        this.newDocument(w, h, `Untitled-${w}x${h}`, bgFill);
+        this.document.dpi = dpi;
+        $('modalNewDoc').hidden = true;
+        this.toast(`Created ${w} × ${h} px (${dpi} DPI)`);
+      });
 
-        const mime = fmt === 'png' ? 'image/png' : fmt === 'webp' ? 'image/webp' : 'image/jpeg';
-        this.document.compositeCanvas.toBlob(blob => {
-          if (!blob) return;
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = name;
-          a.click();
-          URL.revokeObjectURL(a.href);
-          $('modalExport').hidden = true;
-          this.toast(`Exported: ${name}`);
-        }, mime, quality);
+      // Full Export Modal Controls & Live File Size Estimation
+      const refreshEst = () => this.updateExportSizeEstimate();
+      $('exportFormatSelect')?.addEventListener('change', refreshEst);
+      $('exportDpiSelect')?.addEventListener('change', refreshEst);
+      $('exportMatteColor')?.addEventListener('input', refreshEst);
+      $('exportWebpLossless')?.addEventListener('change', refreshEst);
+      $('exportQualitySlider')?.addEventListener('input', e => {
+        const q = Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 92));
+        if ($('exportQualityLabel')) $('exportQualityLabel').textContent = `${q}%`;
+        refreshEst();
+      });
+      $('exportQualitySelect')?.addEventListener('change', e => {
+        const qPct = Math.round(parseFloat(e.target.value) * 100);
+        if ($('exportQualitySlider')) $('exportQualitySlider').value = qPct;
+        if ($('exportQualityLabel')) $('exportQualityLabel').textContent = `${qPct}%`;
+        refreshEst();
+      });
+      $('exportScaleSelect')?.addEventListener('change', e => {
+        const sc = e.target.value;
+        if (sc !== 'custom' && this.document) {
+          const mult = parseFloat(sc) || 1;
+          if ($('exportWidthInput')) $('exportWidthInput').value = Math.max(1, Math.round(this.document.width * mult));
+          if ($('exportHeightInput')) $('exportHeightInput').value = Math.max(1, Math.round(this.document.height * mult));
+        }
+        refreshEst();
+      });
+      $('exportWidthInput')?.addEventListener('input', () => {
+        if ($('exportScaleSelect')) $('exportScaleSelect').value = 'custom';
+        refreshEst();
+      });
+      $('exportHeightInput')?.addEventListener('input', () => {
+        if ($('exportScaleSelect')) $('exportScaleSelect').value = 'custom';
+        refreshEst();
+      });
+
+      $('btnConfirmExport')?.addEventListener('click', async () => {
+        const opts = this.getExportOptions();
+        const baseName = ($('exportFileNameInput')?.value || this.document.name.replace(/\.[^/.]+$/, '') || 'pixnivo-design').trim();
+        const fileName = `${baseName}.${opts.format}`;
+        this.document.composite();
+
+        let blob;
+        if (P.ExportEngine) {
+          blob = await P.ExportEngine.renderExportBlob(this.document.compositeCanvas, opts);
+        } else {
+          const mime = opts.format === 'png' ? 'image/png' : opts.format === 'webp' ? 'image/webp' : 'image/jpeg';
+          blob = await new Promise(res => this.document.compositeCanvas.toBlob(res, mime, opts.quality));
+        }
+        if (!blob) return;
+
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        $('modalExport').hidden = true;
+        this.toast(`Exported: ${fileName} (${Math.max(1, Math.round(blob.size / 1024))} KB)`);
       });
 
       // Canvas Size Dialog
@@ -1284,11 +1656,37 @@
           if ($('brushSizeInput')) $('brushSizeInput').value = newSize;
           if ($('brushSizeSlider')) $('brushSizeSlider').value = Math.min(250, newSize);
         }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          this.saveProjectFile();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 't') {
+          e.preventDefault();
+          this.transformController?.start('free');
+        }
+        if (e.key === 'Enter' && document.activeElement.tagName !== 'INPUT') {
+          if (this.transformController && this.transformController.active) {
+            e.preventDefault();
+            this.transformController.commit();
+          } else if (this.straightenState && this.straightenState.snapshot) {
+            e.preventDefault();
+            this.commitStraighten();
+          }
+        }
+        if (e.key === 'Escape') {
+          if (this.transformController && this.transformController.active) {
+            this.transformController.cancel();
+          } else if (this.straightenState && this.straightenState.snapshot) {
+            this.resetStraighten();
+          }
+        }
         if (!e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement.tagName !== 'INPUT') {
           switch (e.key.toLowerCase()) {
             case 'v': this.toolManager.setTool('move'); break;
             case 'm': this.toolManager.setTool('marquee_rect'); break;
             case 'l': this.toolManager.setTool('lasso'); break;
+            case 'w': this.toolManager.setTool('magic_wand'); break;
+            case 'c': this.toolManager.setTool('crop'); break;
             case 'b': this.toolManager.setTool('brush'); break;
             case 'e': this.toolManager.setTool('eraser'); break;
             case 's': this.toolManager.setTool('clone'); break;
@@ -1297,9 +1695,118 @@
             case 'i': this.toolManager.setTool('eyedropper'); break;
             case 't': this.toolManager.setTool('text'); break;
             case 'u': this.toolManager.setTool('shape'); break;
+            case 'h': this.toolManager.setTool('hand'); break;
+            case 'z': this.toolManager.setTool('zoom'); break;
           }
         }
       });
+    }
+
+    // ------------------------------------------------------------------------
+    // PLACE IMAGE, SAVE/OPEN .PIXNIVO PROJECT & EXPORT HELPERS
+    // ------------------------------------------------------------------------
+    placeImageAsLayer(file) {
+      if (!file) return;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const layer = new P.Layer(file.name, this.document.width, this.document.height, 'image');
+        const scale = Math.min(this.document.width / img.naturalWidth, this.document.height / img.naturalHeight, 1);
+        const dw = Math.round(img.naturalWidth * scale);
+        const dh = Math.round(img.naturalHeight * scale);
+        const dx = Math.round((this.document.width - dw) / 2);
+        const dy = Math.round((this.document.height - dh) / 2);
+        layer.ctx.drawImage(img, dx, dy, dw, dh);
+        this.document.addLayer(layer);
+        this.history.pushState(`Place ${file.name}`, this.document);
+        this.render();
+        this.updateLayersUI();
+        this.updateHistoryUI();
+        this.toast(`Placed ${file.name} as new layer!`);
+      };
+      img.src = url;
+    }
+
+    saveProjectFile() {
+      if (!P.ProjectIO || !this.document) return;
+      const json = P.ProjectIO.serialize(this.document);
+      const blob = new Blob([json], { type: 'application/json' });
+      const fileName = `${(this.document.name || 'pixnivo-project').replace(/\.[^/.]+$/, '')}.pixnivo`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      this.toast(`Project saved: ${fileName}`);
+    }
+
+    async openProjectFile(file) {
+      if (!P.ProjectIO || !file) return;
+      try {
+        const text = await file.text();
+        const doc = await P.ProjectIO.deserialize(text);
+        this.document = doc;
+        this.mainCanvas.width = doc.width;
+        this.mainCanvas.height = doc.height;
+        this.overlayCanvas.width = doc.width;
+        this.overlayCanvas.height = doc.height;
+        this.artboard.style.width = doc.width + 'px';
+        this.artboard.style.height = doc.height + 'px';
+        this.history = new P.HistoryManager(60);
+        this.history.pushState('Open Project', this.document);
+        this.fitToScreen();
+        this.render();
+        this.updateLayersUI();
+        this.updateHistoryUI();
+        this.updateStatusBar();
+        this.toast(`Opened project: ${doc.name} (${doc.layers.length} layers)`);
+      } catch (err) {
+        this.toast('Failed to open project file: ' + err.message, { type: 'error' });
+      }
+    }
+
+    syncExportModalDefaults() {
+      if (!this.document) return;
+      if ($('exportFileNameInput')) $('exportFileNameInput').value = (this.document.name || 'pixnivo-design').replace(/\.[^/.]+$/, '');
+      if ($('exportWidthInput')) $('exportWidthInput').value = this.document.width;
+      if ($('exportHeightInput')) $('exportHeightInput').value = this.document.height;
+      if ($('exportScaleSelect')) $('exportScaleSelect').value = '1';
+      if ($('exportDpiSelect')) $('exportDpiSelect').value = String(this.document.dpi || 72);
+    }
+
+    getExportOptions() {
+      const format = $('exportFormatSelect')?.value || 'png';
+      const sliderVal = $('exportQualitySlider') ? parseInt($('exportQualitySlider').value, 10) / 100 : null;
+      const selectVal = $('exportQualitySelect') ? parseFloat($('exportQualitySelect').value) : 0.92;
+      const quality = sliderVal || selectVal || 0.92;
+      const width = Math.max(1, parseInt($('exportWidthInput')?.value, 10) || this.document.width);
+      const height = Math.max(1, parseInt($('exportHeightInput')?.value, 10) || this.document.height);
+      const matte = $('exportMatteColor')?.value || '#ffffff';
+      const lossless = Boolean($('exportWebpLossless')?.checked);
+      const dpi = parseInt($('exportDpiSelect')?.value, 10) || 72;
+      return { format, quality, width, height, matte, lossless, dpi };
+    }
+
+    updateExportSizeEstimate() {
+      const estEl = $('exportEstSize');
+      if (!estEl || !this.document || !P.ExportEngine) return;
+      const opts = this.getExportOptions();
+      if ($('exportMatteWrap')) $('exportMatteWrap').style.opacity = (opts.format === 'jpg' || opts.format === 'pdf') ? '1' : '0.45';
+      if ($('exportLosslessWrap')) $('exportLosslessWrap').style.opacity = (opts.format === 'webp') ? '1' : '0.45';
+      estEl.textContent = 'Estimating…';
+      clearTimeout(this._estTimer);
+      this._estTimer = setTimeout(async () => {
+        try {
+          this.document.composite();
+          const blob = await P.ExportEngine.renderExportBlob(this.document.compositeCanvas, opts);
+          if (!blob) return;
+          const kb = blob.size / 1024;
+          estEl.textContent = kb >= 1024 ? `~${(kb / 1024).toFixed(2)} MB` : `~${Math.max(1, Math.round(kb))} KB`;
+        } catch {
+          estEl.textContent = 'Ready';
+        }
+      }, 120);
     }
 
     updateStatusBar() {
