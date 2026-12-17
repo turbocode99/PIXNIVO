@@ -1051,18 +1051,35 @@
     }
 
     initOptionsBar() {
-      // 1. Brush Tip Shape
-      $('brushShapeSelect')?.addEventListener('change', e => {
-        this.toolManager.brush.shape = e.target.value;
-        this.toast(`Brush Shape: ${e.target.value.replace(/_/g, ' ')}`);
+      const isEraserActive = () => ['eraser', 'bg_eraser', 'magic_eraser'].includes(this.toolManager.activeTool);
+      const getActiveBrushCfg = () => isEraserActive() ? this.toolManager.eraser : this.toolManager.brush;
+
+      // 0. Quick Paint / Eraser / Magic Eraser Mode Toggle
+      $('btnModeBrush')?.addEventListener('click', () => {
+        this.toolManager.setTool('brush');
+        this.toast('Brush Tool Active (B)');
+      });
+      $('btnModeEraser')?.addEventListener('click', () => {
+        this.toolManager.setTool('eraser');
+        this.toast('Eraser Brush Active (E) — Drag to erase');
+      });
+      $('btnModeMagicEraser')?.addEventListener('click', () => {
+        this.toolManager.setTool('magic_eraser');
+        this.toast('Magic Eraser Active — Click any color region to erase it');
       });
 
-      // 2. Brush Size (Slider & Number Input Synced)
+      // 1. Brush / Eraser Tip Shape
+      $('brushShapeSelect')?.addEventListener('change', e => {
+        getActiveBrushCfg().shape = e.target.value;
+        this.toast(`${isEraserActive() ? 'Eraser' : 'Brush'} Shape: ${e.target.value.replace(/_/g, ' ')}`);
+      });
+
+      // 2. Brush / Eraser Size (Slider & Number Input Synced)
       const sizeSlider = $('brushSizeSlider');
       const sizeInput = $('brushSizeInput');
       const updateSize = val => {
         const s = Math.max(1, Math.min(500, parseInt(val, 10) || 35));
-        this.toolManager.brush.size = s;
+        getActiveBrushCfg().size = s;
         if (sizeSlider && sizeSlider.value != s) sizeSlider.value = Math.min(250, s);
         if (sizeInput && sizeInput.value != s) sizeInput.value = s;
         document.querySelectorAll('.opt-pill-btn[data-brush-preset]').forEach(pill => {
@@ -1080,24 +1097,25 @@
         });
       });
 
-      // 4. Brush Hardness (Slider & Input Synced)
+      // 4. Brush / Eraser Hardness (Slider & Input Synced)
       const hardnessSlider = $('brushHardnessSlider');
       const hardnessInput = $('brushHardnessInput');
       const updateHardness = val => {
-        const h = Math.max(0, Math.min(100, parseInt(val, 10) || 80));
-        this.toolManager.brush.hardness = h / 100;
+        const parsed = parseInt(val, 10);
+        const h = Math.max(0, Math.min(100, Number.isNaN(parsed) ? 80 : parsed));
+        getActiveBrushCfg().hardness = h / 100;
         if (hardnessSlider && hardnessSlider.value != h) hardnessSlider.value = h;
         if (hardnessInput && hardnessInput.value != h) hardnessInput.value = h;
       };
       hardnessSlider?.addEventListener('input', e => updateHardness(e.target.value));
       hardnessInput?.addEventListener('input', e => updateHardness(e.target.value));
 
-      // 5. Brush Opacity (Slider & Input Synced)
+      // 5. Brush / Eraser Opacity (Slider & Input Synced)
       const opacitySlider = $('brushOpacitySlider');
       const opacityInput = $('brushOpacityInput');
       const updateOpacity = val => {
         const op = Math.max(1, Math.min(100, parseInt(val, 10) || 100));
-        this.toolManager.brush.opacity = op / 100;
+        getActiveBrushCfg().opacity = op / 100;
         if (opacitySlider && opacitySlider.value != op) opacitySlider.value = op;
         if (opacityInput && opacityInput.value != op) opacityInput.value = op;
       };
@@ -1224,8 +1242,19 @@
         this.transformController.start('free');
       }
 
+      // Sync left toolbar active button
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+        const dt = btn.dataset.tool;
+        btn.classList.toggle('active', dt === toolName || (dt === 'eraser' && (toolName === 'bg_eraser' || toolName === 'magic_eraser')));
+      });
+
+      // Sync Paint / Eraser / Magic Eraser pills
+      $('btnModeBrush')?.classList.toggle('active', toolName === 'brush' || toolName === 'pencil');
+      $('btnModeEraser')?.classList.toggle('active', toolName === 'eraser' || toolName === 'bg_eraser');
+      $('btnModeMagicEraser')?.classList.toggle('active', toolName === 'magic_eraser');
+
       // Show only relevant contextual option groups
-      const brushTools = ['brush', 'pencil', 'mixer_brush', 'color_replace', 'eraser', 'bg_eraser', 'clone', 'heal', 'blemish_removal'];
+      const brushTools = ['brush', 'pencil', 'mixer_brush', 'color_replace', 'eraser', 'bg_eraser', 'magic_eraser', 'clone', 'heal', 'blemish_removal'];
       const selTools = ['marquee_rect', 'marquee_ellipse', 'marquee_single_row', 'marquee_single_col', 'lasso', 'polygonal_lasso', 'magic_wand', 'object_selection', 'subject_select'];
       const activeGroup =
         toolName === 'transform' ? 'transform' :
@@ -1251,14 +1280,20 @@
         if ($('transformWarpSlider')) $('transformWarpSlider').value = this.transformController.params.warp || 0;
       }
 
-      // Sync active tool values to options bar inputs
-      if ($('brushSizeInput')) $('brushSizeInput').value = this.toolManager.brush.size;
-      if ($('brushSizeSlider')) $('brushSizeSlider').value = Math.min(250, this.toolManager.brush.size);
-      if ($('brushHardnessInput')) $('brushHardnessInput').value = Math.round(this.toolManager.brush.hardness * 100);
-      if ($('brushHardnessSlider')) $('brushHardnessSlider').value = Math.round(this.toolManager.brush.hardness * 100);
-      if ($('brushOpacityInput')) $('brushOpacityInput').value = Math.round(this.toolManager.brush.opacity * 100);
-      if ($('brushOpacitySlider')) $('brushOpacitySlider').value = Math.round(this.toolManager.brush.opacity * 100);
-      if ($('brushShapeSelect')) $('brushShapeSelect').value = this.toolManager.brush.shape || 'round_soft';
+      // Sync active tool values to options bar inputs (brush vs eraser)
+      const activeCfg = ['eraser', 'bg_eraser', 'magic_eraser'].includes(toolName)
+        ? this.toolManager.eraser
+        : this.toolManager.brush;
+      if ($('brushSizeInput')) $('brushSizeInput').value = activeCfg.size;
+      if ($('brushSizeSlider')) $('brushSizeSlider').value = Math.min(250, activeCfg.size);
+      document.querySelectorAll('.opt-pill-btn[data-brush-preset]').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.brushPreset == activeCfg.size);
+      });
+      if ($('brushHardnessInput')) $('brushHardnessInput').value = Math.round(activeCfg.hardness * 100);
+      if ($('brushHardnessSlider')) $('brushHardnessSlider').value = Math.round(activeCfg.hardness * 100);
+      if ($('brushOpacityInput')) $('brushOpacityInput').value = Math.round(activeCfg.opacity * 100);
+      if ($('brushOpacitySlider')) $('brushOpacitySlider').value = Math.round(activeCfg.opacity * 100);
+      if ($('brushShapeSelect')) $('brushShapeSelect').value = activeCfg.shape || 'round_soft';
     }
 
     updateCursor() {
@@ -1845,6 +1880,20 @@
             case 'u': this.toolManager.setTool('shape'); break;
             case 'h': this.toolManager.setTool('hand'); break;
             case 'z': this.toolManager.setTool('zoom'); break;
+            case '[': {
+              const cfg = ['eraser', 'bg_eraser'].includes(this.toolManager.activeTool) ? this.toolManager.eraser : this.toolManager.brush;
+              cfg.size = Math.max(1, cfg.size - 5);
+              this.updateOptionsBar(this.toolManager.activeTool);
+              this.renderOverlay();
+              break;
+            }
+            case ']': {
+              const cfg = ['eraser', 'bg_eraser'].includes(this.toolManager.activeTool) ? this.toolManager.eraser : this.toolManager.brush;
+              cfg.size = Math.min(500, cfg.size + 5);
+              this.updateOptionsBar(this.toolManager.activeTool);
+              this.renderOverlay();
+              break;
+            }
           }
         }
       });

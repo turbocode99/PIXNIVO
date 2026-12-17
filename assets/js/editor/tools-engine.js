@@ -34,10 +34,12 @@
       };
 
       this.eraser = {
-        size: 40,
-        hardness: 1.0,
+        size: 35,
+        hardness: 0.8,
         opacity: 1.0,
-        flow: 1.0
+        flow: 1.0,
+        shape: 'round_soft',
+        tolerance: 32
       };
 
       // 2. Gradient Settings
@@ -501,10 +503,12 @@
         case 'brush':
         case 'pencil':
         case 'eraser':
+        case 'bg_eraser':
+        case 'magic_eraser':
         case 'clone':
         case 'heal':
         case 'bucket':
-          this.editor.history.pushState(this.activeTool.toUpperCase(), doc);
+          this.editor.history.pushState(this.activeTool.toUpperCase().replace(/_/g, ' '), doc);
           break;
       }
 
@@ -585,15 +589,34 @@
       ctx.save();
       ctx.globalCompositeOperation = 'destination-out';
       ctx.globalAlpha = this.eraser.opacity;
-      const radius = Math.max(1, this.eraser.size / 2);
-      const radGrad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, radius);
-      radGrad.addColorStop(0, 'rgba(0,0,0,1)');
-      radGrad.addColorStop(this.eraser.hardness, 'rgba(0,0,0,1)');
-      radGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = radGrad;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
-      ctx.fill();
+      const size = Math.max(1, this.eraser.size);
+      const radius = Math.max(1, size / 2);
+      const shape = this.eraser.shape || 'round_soft';
+
+      if (shape === 'square') {
+        ctx.fillStyle = 'rgba(0,0,0,1)';
+        ctx.fillRect(pt.x - radius, pt.y - radius, size, size);
+      } else if (shape === 'chisel') {
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(-Math.PI / 4);
+        ctx.fillStyle = 'rgba(0,0,0,1)';
+        ctx.fillRect(-radius, -radius * 0.35, size, size * 0.7);
+      } else if (shape === 'round_hard' || this.eraser.hardness >= 0.99) {
+        ctx.fillStyle = 'rgba(0,0,0,1)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const innerStop = Math.max(0, Math.min(0.99, this.eraser.hardness));
+        const radGrad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, radius);
+        radGrad.addColorStop(0, 'rgba(0,0,0,1)');
+        radGrad.addColorStop(innerStop, 'rgba(0,0,0,1)');
+        radGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = radGrad;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -612,15 +635,31 @@
     floodErase(ctx, startX, startY, tolerance = 32) {
       const w = ctx.canvas.width;
       const h = ctx.canvas.height;
+      const sx = Math.round(startX);
+      const sy = Math.round(startY);
+      if (sx < 0 || sy < 0 || sx >= w || sy >= h) return;
+
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
-      const sIdx = (Math.round(startY) * w + Math.round(startX)) * 4;
+      const sIdx = (sy * w + sx) * 4;
       const tr = d[sIdx], tg = d[sIdx + 1], tb = d[sIdx + 2], ta = d[sIdx + 3];
+      if (ta === 0) return;
 
-      for (let i = 0; i < d.length; i += 4) {
-        const diff = Math.abs(d[i] - tr) + Math.abs(d[i + 1] - tg) + Math.abs(d[i + 2] - tb) + Math.abs(d[i + 3] - ta);
-        if (diff / 4 <= tolerance) {
-          d[i + 3] = 0;
+      const visited = new Uint8Array(w * h);
+      const stack = [sx, sy];
+      visited[sy * w + sx] = 1;
+
+      while (stack.length > 0) {
+        const cy = stack.pop();
+        const cx = stack.pop();
+        const idx = (cy * w + cx) * 4;
+        const diff = (Math.abs(d[idx] - tr) + Math.abs(d[idx + 1] - tg) + Math.abs(d[idx + 2] - tb) + Math.abs(d[idx + 3] - ta)) / 4;
+        if (diff <= tolerance) {
+          d[idx + 3] = 0;
+          if (cx > 0 && !visited[cy * w + cx - 1]) { visited[cy * w + cx - 1] = 1; stack.push(cx - 1, cy); }
+          if (cx < w - 1 && !visited[cy * w + cx + 1]) { visited[cy * w + cx + 1] = 1; stack.push(cx + 1, cy); }
+          if (cy > 0 && !visited[(cy - 1) * w + cx]) { visited[(cy - 1) * w + cx] = 1; stack.push(cx, cy - 1); }
+          if (cy < h - 1 && !visited[(cy + 1) * w + cx]) { visited[(cy + 1) * w + cx] = 1; stack.push(cx, cy + 1); }
         }
       }
       ctx.putImageData(imgData, 0, 0);

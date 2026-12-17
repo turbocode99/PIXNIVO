@@ -400,6 +400,44 @@ const server = http.createServer((req, res) => {
         detail: `picked=${picked}, brush=${brushPx.slice(0,3)}, erasedA=${erasedAlpha}, zoom=${zoomBefore.toFixed(2)}->${zoomAfter.toFixed(2)}`
       };
 
+      // ========================================================
+      // 14. ERASER BRUSH MODE TOGGLE, OPTIONS SYNC & MAGIC ERASER
+      // ========================================================
+      app.newDocument(400, 300, '#ffffff');
+      const erL = app.document.getActiveLayer();
+      erL.ctx.fillStyle = '#cc2222';
+      erL.ctx.fillRect(40, 40, 80, 80);   // Island 1
+      erL.ctx.fillRect(240, 40, 80, 80);  // Island 2
+      app.render();
+
+      // Switch to Eraser via top Brush Options Bar toggle
+      document.getElementById('btnModeEraser').click();
+      const eraserBtnActive = document.getElementById('btnModeEraser').classList.contains('active');
+      const szIn = document.getElementById('brushSizeInput');
+      szIn.value = '60'; szIn.dispatchEvent(new Event('input'));
+      const shSel = document.getElementById('brushShapeSelect');
+      shSel.value = 'square'; shSel.dispatchEvent(new Event('change'));
+      const eraserSynced = app.toolManager.eraser.size === 60 && app.toolManager.eraser.shape === 'square';
+
+      // Erase a square patch at (280, 80) on Island 2
+      app.toolManager.onPointerDown(ev(), { x: 280, y: 80 });
+      app.toolManager.onPointerUp(ev(), { x: 280, y: 80 });
+      const erasedSquareAlpha = getLayerPx(erL, 280, 80)[3];
+
+      // Magic Eraser on Island 1 -> erases Island 1 only, NOT remaining corner of Island 2
+      const histBeforeMagic = app.history.stack.length;
+      document.getElementById('btnModeMagicEraser').click();
+      app.toolManager.onPointerDown(ev(), { x: 80, y: 80 });
+      app.toolManager.onPointerUp(ev(), { x: 80, y: 80 });
+      const island1ErasedA = getLayerPx(erL, 80, 80)[3];
+      const island2CornerA = getLayerPx(erL, 245, 45)[3];
+      const magicHistAdded = app.history.stack.length === histBeforeMagic + 1;
+
+      out.eraserSuite = {
+        ok: eraserBtnActive && eraserSynced && erasedSquareAlpha === 0 && island1ErasedA === 0 && island2CornerA === 255 && magicHistAdded,
+        detail: `btn=${eraserBtnActive}, sync=${eraserSynced}, sqA=${erasedSquareAlpha}, m1A=${island1ErasedA}, m2CornerA=${island2CornerA}, hist=${magicHistAdded}`
+      };
+
       return out;
     });
 

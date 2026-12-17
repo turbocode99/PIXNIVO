@@ -212,8 +212,14 @@
       <span class="opt-label" id="activeToolTitle" style="font-weight:700; color:var(--studio-active-tool);">BRUSH</span>
     </div>
     <div class="opt-divider"></div>
-    <!-- Brush / Painting Contextual Controls -->
+    <!-- Brush / Eraser / Painting Contextual Controls -->
     <div class="opt-group" data-opt-group="brush" style="display:inline-flex; align-items:center; gap:8px;">
+      <div class="opt-preset-pills" style="display:inline-flex; gap:3px;" role="group" aria-label="Brush or Eraser Mode">
+        <button type="button" class="opt-pill-btn active" id="btnModeBrush" title="Paint with Brush (B)">Paint</button>
+        <button type="button" class="opt-pill-btn" id="btnModeEraser" title="Erase with Brush Eraser (E)">Eraser</button>
+        <button type="button" class="opt-pill-btn" id="btnModeMagicEraser" title="Click to erase matching area">Magic Eraser</button>
+      </div>
+      <div class="opt-divider"></div>
       <span class="opt-label">Shape:</span>
       <select class="opt-select" id="brushShapeSelect" title="Brush Tip Shape">
         <option value="round_soft">Round Soft</option>
@@ -932,13 +938,13 @@
   </div>
 
   <!-- Core Studio Scripts -->
-  <script src="/assets/js/site.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/core-engine.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/tools-engine.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/filters-engine.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/ai-engine.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/transform-export-engine.js?v=20261217_v14"></script>
-  <script src="/assets/js/editor/editor-studio.js?v=20261217_v14"></script>
+  <script src="/assets/js/site.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/core-engine.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/tools-engine.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/filters-engine.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/ai-engine.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/transform-export-engine.js?v=20261217_v15"></script>
+  <script src="/assets/js/editor/editor-studio.js?v=20261217_v15"></script>
 </body>
 </html>
 
