@@ -136,8 +136,10 @@
       this.initSearch();
       this.initTools();
 
-      // Check URL hash for direct tool deep link e.g. #split, #pdf2word, #sign
-      const hash = window.location.hash.replace('#', '').trim();
+      // Check URL hash (#merge) or legacy query param (?tab=merge) for direct tool deep link
+      const params = new URLSearchParams(window.location.search);
+      const queryTab = (params.get('tab') || '').trim();
+      const hash = window.location.hash.replace('#', '').trim() || queryTab;
       if (hash && $(`stage-${hash}`)) {
         this.openTool(hash);
       } else {

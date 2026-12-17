@@ -55,6 +55,8 @@ class IdentifierService:
         serial: Optional[str] = None
     ) -> IdentifierGenResponse:
         t = id_type.lower().strip()
+        aliases = {"ean8": "gtin8", "upca": "gtin12", "upc-a": "gtin12", "ean13": "gtin13", "ean-13": "gtin13", "itf14": "gtin14", "itf-14": "gtin14"}
+        t = aliases.get(t, t)
         items: List[IdentifierItem] = []
 
         if t in ["uuid", "uuidv4"]:
