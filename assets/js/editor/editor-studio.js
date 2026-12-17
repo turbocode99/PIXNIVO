@@ -87,6 +87,7 @@
       }
 
       this.history = new P.HistoryManager(60);
+      this.history.onChange = () => this.updateHistoryUI();
       this.history.pushState('New Document', this.document);
 
       this.fitToScreen();
@@ -115,6 +116,7 @@
         bgLayer.ctx.drawImage(img, 0, 0);
 
         this.history = new P.HistoryManager(60);
+        this.history.onChange = () => this.updateHistoryUI();
         this.history.pushState('Open Image', this.document);
 
         this.fitToScreen();
@@ -182,14 +184,93 @@
       if (!this.overlayCtx || !this.overlayCanvas) return;
       this.overlayCtx.clearRect(0, 0, this.overlayCanvas.width, this.overlayCanvas.height);
 
-      // 1. Draw Selection Bounds (Marching Ants)
+      // 0. Draw Optional Pixel Grid Overlay (View -> Show Grid)
+      if (this.showGrid && this.document) {
+        const step = this.document.gridSize || 40;
+        this.overlayCtx.save();
+        this.overlayCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        this.overlayCtx.lineWidth = 1 / Math.max(0.25, this.zoom);
+        this.overlayCtx.beginPath();
+        for (let x = step; x < this.overlayCanvas.width; x += step) {
+          this.overlayCtx.moveTo(x, 0);
+          this.overlayCtx.lineTo(x, this.overlayCanvas.height);
+        }
+        for (let y = step; y < this.overlayCanvas.height; y += step) {
+          this.overlayCtx.moveTo(0, y);
+          this.overlayCtx.lineTo(this.overlayCanvas.width, y);
+        }
+        this.overlayCtx.stroke();
+        this.overlayCtx.restore();
+      }
+
+      // 1. Draw Selection Bounds (Marching Ants — Rect or Ellipse!)
       if (this.toolManager.selectionBounds) {
         const { x, y, width, height } = this.toolManager.selectionBounds;
         this.overlayCtx.save();
         this.overlayCtx.setLineDash([5, 5]);
         this.overlayCtx.strokeStyle = '#f97316';
         this.overlayCtx.lineWidth = 1.5;
-        this.overlayCtx.strokeRect(x, y, width, height);
+        if (this.toolManager.selectionShape === 'ellipse') {
+          this.overlayCtx.beginPath();
+          this.overlayCtx.ellipse(x + width / 2, y + height / 2, Math.abs(width / 2), Math.abs(height / 2), 0, 0, Math.PI * 2);
+          this.overlayCtx.stroke();
+        } else {
+          this.overlayCtx.strokeRect(x, y, width, height);
+        }
+        this.overlayCtx.restore();
+      }
+
+      // 1b. Draw Pen Tool Vector Path & Anchor Nodes
+      if (this.toolManager.pen && this.toolManager.pen.points && this.toolManager.pen.points.length > 0) {
+        const pts = this.toolManager.pen.points;
+        const invZ = 1 / Math.max(0.25, this.zoom);
+        this.overlayCtx.save();
+        this.overlayCtx.strokeStyle = '#38bdf8';
+        this.overlayCtx.lineWidth = 2 * invZ;
+        this.overlayCtx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) this.overlayCtx.moveTo(p.x, p.y);
+          else this.overlayCtx.lineTo(p.x, p.y);
+        });
+        this.overlayCtx.stroke();
+        pts.forEach(p => {
+          this.overlayCtx.fillStyle = '#ffffff';
+          this.overlayCtx.strokeStyle = '#0f172a';
+          this.overlayCtx.lineWidth = 1.5 * invZ;
+          this.overlayCtx.fillRect(p.x - 4 * invZ, p.y - 4 * invZ, 8 * invZ, 8 * invZ);
+          this.overlayCtx.strokeRect(p.x - 4 * invZ, p.y - 4 * invZ, 8 * invZ, 8 * invZ);
+        });
+        this.overlayCtx.restore();
+      }
+
+      // 1c. Draw Live Shape or Gradient Drag Preview
+      if (this.toolManager.dragPreview) {
+        const dp = this.toolManager.dragPreview;
+        this.overlayCtx.save();
+        this.overlayCtx.setLineDash([4, 4]);
+        this.overlayCtx.strokeStyle = '#f97316';
+        this.overlayCtx.lineWidth = 2 / Math.max(0.25, this.zoom);
+        if (dp.type === 'gradient') {
+          this.overlayCtx.beginPath();
+          this.overlayCtx.moveTo(dp.p1.x, dp.p1.y);
+          this.overlayCtx.lineTo(dp.p2.x, dp.p2.y);
+          this.overlayCtx.stroke();
+        } else if (dp.type === 'shape') {
+          const rx = Math.min(dp.p1.x, dp.p2.x), ry = Math.min(dp.p1.y, dp.p2.y);
+          const aw = Math.abs(dp.p2.x - dp.p1.x), ah = Math.abs(dp.p2.y - dp.p1.y);
+          if (dp.shapeType === 'ellipse') {
+            this.overlayCtx.beginPath();
+            this.overlayCtx.ellipse(rx + aw / 2, ry + ah / 2, Math.max(1, aw / 2), Math.max(1, ah / 2), 0, 0, Math.PI * 2);
+            this.overlayCtx.stroke();
+          } else if (dp.shapeType === 'line') {
+            this.overlayCtx.beginPath();
+            this.overlayCtx.moveTo(dp.p1.x, dp.p1.y);
+            this.overlayCtx.lineTo(dp.p2.x, dp.p2.y);
+            this.overlayCtx.stroke();
+          } else {
+            this.overlayCtx.strokeRect(rx, ry, aw, ah);
+          }
+        }
         this.overlayCtx.restore();
       }
 
@@ -1311,6 +1392,29 @@
         this.toast('Frequency Separation Layers Generated!');
       });
 
+      // Edit Menu AI Actions
+      $('menuEditCutout')?.addEventListener('click', () => $('btnAiCutout')?.click());
+      $('menuEditInpaint')?.addEventListener('click', () => $('btnAiInpaint')?.click());
+
+      // Image Menu Quick Adjustments & AI
+      $('menuImgAutoEnhance')?.addEventListener('click', () => $('btnAiAutoEnhance')?.click());
+      $('menuImgPortrait')?.addEventListener('click', () => $('btnAiPortraitPolish')?.click());
+      $('menuImgBW')?.addEventListener('click', () => $('adjBWBtn')?.click());
+      $('menuImgInvert')?.addEventListener('click', () => $('adjInvertBtn')?.click());
+
+      // Layer Menu Core Operations
+      $('menuLayerNew')?.addEventListener('click', () => $('btnAddLayer')?.click());
+      $('menuLayerDup')?.addEventListener('click', () => $('btnDuplicateLayer')?.click());
+      $('menuLayerDelete')?.addEventListener('click', () => $('btnDeleteLayer')?.click());
+      $('menuLayerMerge')?.addEventListener('click', () => $('btnMergeDown')?.click());
+      $('menuLayerFlatten')?.addEventListener('click', () => {
+        this.document.flattenImage();
+        this.history.pushState('Flatten Image', this.document);
+        this.render();
+        this.updateLayersUI();
+        this.toast('Image Flattened');
+      });
+
       // Image Menu Geometry & Rotations
       $('menuImgRotate90CW')?.addEventListener('click', () => {
         this.document.rotateCanvas(90);
@@ -1379,6 +1483,24 @@
         this.zoom = 1.0;
         this.applyViewportTransform();
       });
+      $('menuViewRulers')?.addEventListener('click', () => {
+        const hidden = document.querySelector('.ruler-top')?.style.display === 'none';
+        document.querySelectorAll('.ruler-top, .ruler-left, .ruler-corner').forEach(el => {
+          el.style.display = hidden ? '' : 'none';
+        });
+        this.toast(hidden ? 'Rulers Shown' : 'Rulers Hidden');
+      });
+      $('menuViewGrid')?.addEventListener('click', () => {
+        this.showGrid = !this.showGrid;
+        this.renderOverlay();
+        this.toast(this.showGrid ? 'Grid Overlay Shown' : 'Grid Overlay Hidden');
+      });
+      $('menuViewSnap')?.addEventListener('click', () => {
+        if (this.document) {
+          this.document.snapToGrid = !this.document.snapToGrid;
+          this.toast(this.document.snapToGrid ? 'Snap to Grid Enabled' : 'Snap to Grid Disabled');
+        }
+      });
 
       // Filters Panel Buttons (Selective Masking Aware)
       const filterActions = {
@@ -1406,14 +1528,18 @@
       $('menuFilterBlur')?.addEventListener('click', () => {
         this.applySelectiveOperation(ctx => P.Filters.gaussianBlur(ctx, 6), 'Gaussian Blur');
       });
-
+      $('menuFilterMotion')?.addEventListener('click', () => $('btnFilterMotion')?.click());
+      $('menuFilterRadial')?.addEventListener('click', () => $('btnFilterRadial')?.click());
       $('menuFilterSharpen')?.addEventListener('click', () => {
         this.applySelectiveOperation(ctx => P.Filters.sharpen(ctx), 'Sharpen');
       });
-
+      $('menuFilterNoise')?.addEventListener('click', () => $('btnFilterNoise')?.click());
+      $('menuFilterDenoise')?.addEventListener('click', () => $('btnFilterDenoise')?.click());
       $('menuFilterOilPaint')?.addEventListener('click', () => {
         this.applySelectiveOperation(ctx => P.Filters.oilPaint(ctx, 3, 20), 'Oil Paint Filter');
       });
+      $('menuFilterEmboss')?.addEventListener('click', () => $('btnFilterEmboss')?.click());
+      $('menuFilterFlare')?.addEventListener('click', () => $('btnFilterFlare')?.click());
 
       // AI Lab Actions
       $('btnAiAutoEnhance')?.addEventListener('click', () => {
@@ -1585,11 +1711,27 @@
         this.toast(`Canvas resized to ${w} × ${h} px`);
       });
 
-      // Image Size Dialog
+      // Image Size Dialog (with live Constrain Proportions)
       $('menuImgImageSize')?.addEventListener('click', () => {
         if ($('inputImageWidth')) $('inputImageWidth').value = this.document.width;
         if ($('inputImageHeight')) $('inputImageHeight').value = this.document.height;
         $('modalImageSize').hidden = false;
+      });
+      $('inputImageWidth')?.addEventListener('input', e => {
+        if ($('chkConstrainProportions')?.checked && this.document && this.document.width > 0) {
+          const w = parseInt(e.target.value, 10);
+          if (w > 0 && $('inputImageHeight')) {
+            $('inputImageHeight').value = Math.max(1, Math.round((w * this.document.height) / this.document.width));
+          }
+        }
+      });
+      $('inputImageHeight')?.addEventListener('input', e => {
+        if ($('chkConstrainProportions')?.checked && this.document && this.document.height > 0) {
+          const h = parseInt(e.target.value, 10);
+          if (h > 0 && $('inputImageWidth')) {
+            $('inputImageWidth').value = Math.max(1, Math.round((h * this.document.width) / this.document.height));
+          }
+        }
       });
 
       $('btnConfirmImageSize')?.addEventListener('click', () => {
@@ -1671,6 +1813,9 @@
           } else if (this.straightenState && this.straightenState.snapshot) {
             e.preventDefault();
             this.commitStraighten();
+          } else if (this.toolManager.pen && this.toolManager.pen.points && this.toolManager.pen.points.length >= 2) {
+            e.preventDefault();
+            this.toolManager.commitPenPath(false);
           }
         }
         if (e.key === 'Escape') {
@@ -1678,6 +1823,9 @@
             this.transformController.cancel();
           } else if (this.straightenState && this.straightenState.snapshot) {
             this.resetStraighten();
+          } else if (this.toolManager.pen && this.toolManager.pen.points && this.toolManager.pen.points.length > 0) {
+            this.toolManager.pen.points = [];
+            this.renderOverlay();
           }
         }
         if (!e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement.tagName !== 'INPUT') {
@@ -1754,6 +1902,7 @@
         this.artboard.style.width = doc.width + 'px';
         this.artboard.style.height = doc.height + 'px';
         this.history = new P.HistoryManager(60);
+        this.history.onChange = () => this.updateHistoryUI();
         this.history.pushState('Open Project', this.document);
         this.fitToScreen();
         this.render();

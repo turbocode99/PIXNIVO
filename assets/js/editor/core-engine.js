@@ -568,6 +568,7 @@
       this.stack = [];
       this.index = -1;
       this.snapshots = new Map();
+      this.onChange = null;
     }
 
     pushState(name, document) {
@@ -590,6 +591,7 @@
         this.stack.shift();
       }
       this.index = this.stack.length - 1;
+      if (typeof this.onChange === 'function') this.onChange();
     }
 
     canUndo() {
@@ -604,6 +606,7 @@
       if (!this.canUndo()) return false;
       this.index--;
       this.restore(document, this.stack[this.index]);
+      if (typeof this.onChange === 'function') this.onChange();
       return true;
     }
 
@@ -611,6 +614,7 @@
       if (!this.canRedo()) return false;
       this.index++;
       this.restore(document, this.stack[this.index]);
+      if (typeof this.onChange === 'function') this.onChange();
       return true;
     }
 
@@ -618,6 +622,7 @@
       if (stepIndex < 0 || stepIndex >= this.stack.length) return false;
       this.index = stepIndex;
       this.restore(document, this.stack[this.index]);
+      if (typeof this.onChange === 'function') this.onChange();
       return true;
     }
 

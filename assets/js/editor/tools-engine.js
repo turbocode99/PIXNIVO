@@ -113,6 +113,8 @@
       this.selectionPoints = [];
       this.selectionMask = null;
       this.selectionMaskCanvas = null;
+      this.selectionShape = 'rect';
+      this.dragPreview = null;
       if (this.editor.renderOverlay) this.editor.renderOverlay();
       if (this.editor.updateOptionsBar) this.editor.updateOptionsBar(this.activeTool);
     }
@@ -191,6 +193,7 @@
         case 'marquee_single_row':
         case 'marquee_single_col':
           this.selectionPoints = [];
+          this.selectionShape = (this.activeTool === 'marquee_ellipse') ? 'ellipse' : 'rect';
           this.selectionBounds = { x: pt.x, y: pt.y, width: 0, height: 0 };
           break;
 
@@ -242,9 +245,12 @@
         case 'clone':
           if (e.altKey) {
             this.cloneSource = { x: localPt.x, y: localPt.y };
+            this.cloneOffset = null;
             this.editor.toast(`Clone source set at (${Math.round(pt.x)}, ${Math.round(pt.y)})`);
           } else if (this.cloneSource) {
+            this.cloneOffset = { x: localPt.x - this.cloneSource.x, y: localPt.y - this.cloneSource.y };
             this.drawCloneDab(layer.ctx, localPt);
+            this.editor.render();
           } else {
             this.editor.toast('Alt+Click first to sample clone source point.', { type: 'warning' });
           }
@@ -254,6 +260,7 @@
         case 'healing_brush':
         case 'blemish_removal':
           this.spotHealDab(layer.ctx, localPt);
+          this.editor.render();
           break;
 
         case 'patch_tool':
@@ -261,7 +268,8 @@
           break;
 
         case 'red_eye':
-          this.removeRedEye(layer.ctx, pt.x, pt.y, 20);
+          this.removeRedEye(layer.ctx, localPt.x, localPt.y, 20);
+          this.editor.render();
           break;
 
         // --- 4. Color & Vector Tools ---
@@ -270,11 +278,14 @@
           break;
 
         case 'bucket':
-          this.floodFill(layer.ctx, pt.x, pt.y, this.editor.fgColor);
+          this.floodFill(layer.ctx, localPt.x, localPt.y, this.editor.fgColor);
+          this.editor.render();
           break;
 
         case 'gradient':
           this.gradient.start = { x: pt.x, y: pt.y };
+          this.dragPreview = { type: 'gradient', p1: { ...pt }, p2: { ...pt } };
+          this.editor.renderOverlay();
           break;
 
         case 'pen':
@@ -290,6 +301,8 @@
         case 'shape_polygon':
         case 'shape_star':
         case 'shape_line':
+          this.dragPreview = { type: 'shape', shapeType: this.shape.type || 'rect', p1: { ...pt }, p2: { ...pt } };
+          this.editor.renderOverlay();
           break;
 
         case 'text':
@@ -336,17 +349,40 @@
         case 'clone':
           if (this.cloneSource && !e.altKey) {
             this.drawCloneDab(layer.ctx, localPt);
+            this.editor.render();
           }
           break;
 
         case 'heal':
         case 'blemish_removal':
           this.spotHealDab(layer.ctx, localPt);
+          this.editor.render();
           break;
 
         case 'move':
           layer.x += pt.x - this.lastPoint.x;
           layer.y += pt.y - this.lastPoint.y;
+          this.editor.render();
+          break;
+
+        case 'gradient':
+          if (this.gradient.start) {
+            this.dragPreview = { type: 'gradient', p1: { ...this.gradient.start }, p2: { ...pt } };
+            this.editor.renderOverlay();
+          }
+          break;
+
+        case 'shape':
+        case 'shape_rect':
+        case 'shape_rounded_rect':
+        case 'shape_ellipse':
+        case 'shape_polygon':
+        case 'shape_star':
+        case 'shape_line':
+          if (this.startPoint) {
+            this.dragPreview = { type: 'shape', shapeType: this.shape.type || 'rect', p1: { ...this.startPoint }, p2: { ...pt } };
+            this.editor.renderOverlay();
+          }
           break;
 
         // Selection Marquees
@@ -424,6 +460,7 @@
           break;
 
         case 'gradient':
+          this.dragPreview = null;
           if (layer && this.gradient.start) {
             this.applyGradient(layer.ctx, this.gradient.start, pt);
             this.editor.history.pushState('Gradient Tool', doc);
@@ -437,9 +474,18 @@
         case 'shape_polygon':
         case 'shape_star':
         case 'shape_line':
-          if (this.startPoint) {
-            this.drawShape(layer.ctx, this.startPoint, pt);
+          this.dragPreview = null;
+          if (this.startPoint && layer) {
+            const p1 = { x: this.startPoint.x - (layer.x || 0), y: this.startPoint.y - (layer.y || 0) };
+            const p2 = { x: pt.x - (layer.x || 0), y: pt.y - (layer.y || 0) };
+            this.drawShape(layer.ctx, p1, p2);
             this.editor.history.pushState('Draw Shape', doc);
+          }
+          break;
+
+        case 'move':
+          if (this.startPoint && (Math.abs(pt.x - this.startPoint.x) > 0.5 || Math.abs(pt.y - this.startPoint.y) > 0.5)) {
+            this.editor.history.pushState('Move Layer', doc);
           }
           break;
 
@@ -585,12 +631,15 @@
     // ------------------------------------------------------------------------
     drawCloneDab(ctx, pt) {
       if (!this.cloneSource) return;
-      const radius = this.brush.size / 2;
+      const radius = Math.max(1, this.brush.size / 2);
+      const offX = this.cloneOffset ? this.cloneOffset.x : (pt.x - this.cloneSource.x);
+      const offY = this.cloneOffset ? this.cloneOffset.y : (pt.y - this.cloneSource.y);
       ctx.save();
+      ctx.globalAlpha = this.brush.opacity;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(ctx.canvas, this.cloneSource.x - pt.x, this.cloneSource.y - pt.y);
+      ctx.drawImage(ctx.canvas, offX, offY);
       ctx.restore();
     }
 
@@ -644,27 +693,98 @@
     addPenPoint(pt) {
       this.pen.points.push({ x: pt.x, y: pt.y, cp1: { x: pt.x, y: pt.y }, cp2: { x: pt.x, y: pt.y } });
       this.editor.renderOverlay();
+      if (this.pen.points.length === 1) {
+        this.editor.toast('Pen Tool: Click to add anchor points, press Enter to stroke path, Esc to clear.');
+      }
+    }
+
+    commitPenPath(close = false) {
+      if (!this.pen.points || this.pen.points.length < 2) return;
+      const doc = this.editor.document;
+      const layer = doc.getActiveLayer();
+      if (!layer) return;
+      const ctx = layer.ctx;
+      ctx.save();
+      ctx.strokeStyle = this.editor.fgColor;
+      ctx.lineWidth = Math.max(2, this.shape.strokeWidth || 3);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      this.pen.points.forEach((p, idx) => {
+        const x = p.x - (layer.x || 0), y = p.y - (layer.y || 0);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      if (close) ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+      this.pen.points = [];
+      this.editor.history.pushState('Pen Vector Path', doc);
+      this.editor.render();
+      this.editor.renderOverlay();
+      this.editor.toast('Pen path stroked onto active layer!');
     }
 
     drawShape(ctx, p1, p2) {
       const w = p2.x - p1.x;
       const h = p2.y - p1.y;
+      const rx = Math.min(p1.x, p2.x), ry = Math.min(p1.y, p2.y);
+      const aw = Math.abs(w), ah = Math.abs(h);
+      const cx = rx + aw / 2, cy = ry + ah / 2;
+      const shapeKind = (this.activeTool && this.activeTool.startsWith('shape_'))
+        ? this.activeTool.replace('shape_', '')
+        : (this.shape.type || 'rect');
+
       ctx.save();
       ctx.fillStyle = this.editor.fgColor;
       ctx.strokeStyle = this.shape.stroke;
       ctx.lineWidth = this.shape.strokeWidth;
 
       ctx.beginPath();
-      if (this.activeTool === 'shape_ellipse' || this.shape.type === 'ellipse') {
-        ctx.ellipse(p1.x + w / 2, p1.y + h / 2, Math.abs(w / 2), Math.abs(h / 2), 0, 0, Math.PI * 2);
-      } else if (this.activeTool === 'shape_line') {
+      if (shapeKind === 'ellipse') {
+        ctx.ellipse(cx, cy, Math.max(1, aw / 2), Math.max(1, ah / 2), 0, 0, Math.PI * 2);
+      } else if (shapeKind === 'line') {
+        ctx.strokeStyle = this.editor.fgColor;
+        ctx.lineWidth = Math.max(2, this.shape.strokeWidth || 3);
+        ctx.lineCap = 'round';
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
         ctx.restore();
         return;
+      } else if (shapeKind === 'rounded_rect') {
+        const r = Math.min(this.shape.radius || 16, aw / 2, ah / 2);
+        ctx.moveTo(rx + r, ry);
+        ctx.arcTo(rx + aw, ry, rx + aw, ry + ah, r);
+        ctx.arcTo(rx + aw, ry + ah, rx, ry + ah, r);
+        ctx.arcTo(rx, ry + ah, rx, ry, r);
+        ctx.arcTo(rx, ry, rx + aw, ry, r);
+        ctx.closePath();
+      } else if (shapeKind === 'polygon') {
+        const sides = this.shape.sides || 6;
+        const radX = Math.max(1, aw / 2), radY = Math.max(1, ah / 2);
+        for (let i = 0; i < sides; i++) {
+          const ang = (i * 2 * Math.PI) / sides - Math.PI / 2;
+          const x = cx + Math.cos(ang) * radX;
+          const y = cy + Math.sin(ang) * radY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      } else if (shapeKind === 'star') {
+        const spikes = 5;
+        const outerX = Math.max(1, aw / 2), outerY = Math.max(1, ah / 2);
+        const innerX = outerX * 0.45, innerY = outerY * 0.45;
+        for (let i = 0; i < spikes * 2; i++) {
+          const ang = (i * Math.PI) / spikes - Math.PI / 2;
+          const radX = i % 2 === 0 ? outerX : innerX;
+          const radY = i % 2 === 0 ? outerY : innerY;
+          const x = cx + Math.cos(ang) * radX;
+          const y = cy + Math.sin(ang) * radY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
       } else {
-        ctx.rect(p1.x, p1.y, w, h);
+        ctx.rect(rx, ry, aw, ah);
       }
 
       ctx.fill();
@@ -693,6 +813,7 @@
 
       doc.addLayer(layer);
       this.editor.history.pushState('Add Text Layer', doc);
+      this.editor.render();
       this.editor.updateLayersUI();
     }
 
@@ -702,29 +823,58 @@
     selectMagicWand(ctx, startX, startY, tolerance = 32) {
       const w = ctx.canvas.width;
       const h = ctx.canvas.height;
+      const sx = Math.max(0, Math.min(w - 1, Math.round(startX)));
+      const sy = Math.max(0, Math.min(h - 1, Math.round(startY)));
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
-      const sIdx = (Math.round(startY) * w + Math.round(startX)) * 4;
+      const sIdx = (sy * w + sx) * 4;
       const tr = d[sIdx], tg = d[sIdx + 1], tb = d[sIdx + 2];
 
-      let minX = w, minY = h, maxX = 0, maxY = 0;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = (y * w + x) * 4;
-          const diff = Math.abs(d[idx] - tr) + Math.abs(d[idx + 1] - tg) + Math.abs(d[idx + 2] - tb);
-          if (diff / 3 <= tolerance) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
+      // Contiguous 4-connected flood-fill building exact pixel mask
+      const visited = new Uint8Array(w * h);
+      const stack = [sx, sy];
+      const doc = this.editor.document;
+      let maskCanvas = this.selectionMaskCanvas;
+      if (!maskCanvas || maskCanvas.width !== w || maskCanvas.height !== h) {
+        maskCanvas = document.createElement('canvas');
+        maskCanvas.width = w;
+        maskCanvas.height = h;
+        this.selectionMaskCanvas = maskCanvas;
+      }
+      const mctx = maskCanvas.getContext('2d');
+      const mImg = mctx.createImageData(w, h);
+      const md = mImg.data;
+
+      let minX = w, minY = h, maxX = 0, maxY = 0, count = 0;
+      while (stack.length > 0) {
+        const cy = stack.pop();
+        const cx = stack.pop();
+        const p = cy * w + cx;
+        if (visited[p]) continue;
+        visited[p] = 1;
+        const idx = p * 4;
+        const diff = (Math.abs(d[idx] - tr) + Math.abs(d[idx + 1] - tg) + Math.abs(d[idx + 2] - tb)) / 3;
+        if (diff <= tolerance) {
+          md[idx] = 255; md[idx + 1] = 255; md[idx + 2] = 255; md[idx + 3] = 255;
+          count++;
+          if (cx < minX) minX = cx;
+          if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy;
+          if (cy > maxY) maxY = cy;
+          if (cx > 0 && !visited[p - 1]) { stack.push(cx - 1, cy); }
+          if (cx < w - 1 && !visited[p + 1]) { stack.push(cx + 1, cy); }
+          if (cy > 0 && !visited[p - w]) { stack.push(cx, cy - 1); }
+          if (cy < h - 1 && !visited[p + w]) { stack.push(cx, cy + 1); }
         }
       }
 
-      if (minX <= maxX && minY <= maxY) {
+      if (count > 0) {
+        mctx.putImageData(mImg, 0, 0);
+        this.selectionMask = md;
+        this.selectionShape = 'rect';
         this.selectionBounds = { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
-        this.buildSelectionMask(this.editor.document);
         this.editor.renderOverlay();
+        this.editor.toast(`Magic Wand selected ${count.toLocaleString()} pixels`);
       }
     }
 
