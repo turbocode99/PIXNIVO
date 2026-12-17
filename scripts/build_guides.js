@@ -452,7 +452,7 @@ ${renderFooter()}
 `;
 }
 
-function renderHubHtml(allGuides, canonicalUrl) {
+function renderHubHtml(allGuides, canonicalUrl, seoOverride) {
   const featured = allGuides.filter(g => g.featured).slice(0, 6);
   const popular = allGuides.filter(g => g.popular).slice(0, 6);
   const toolCounts = {};
@@ -460,12 +460,15 @@ function renderHubHtml(allGuides, canonicalUrl) {
     toolCounts[g.toolId] = (toolCounts[g.toolId] || 0) + 1;
   }
 
+  const pageTitle = (seoOverride && seoOverride.title) || `Guides & Best Practices — ${allGuides.length} Tutorials | PIXNIVO`;
+  const pageDesc = (seoOverride && seoOverride.desc) || `Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool.`;
+
   const hubLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `PIXNIVO Guides & Best Practices — ${allGuides.length} Guides`,
+    name: pageTitle,
     url: canonicalUrl,
-    description: `Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool.`,
+    description: pageDesc,
     isPartOf: {
       '@type': 'WebSite',
       name: 'PIXNIVO',
@@ -478,8 +481,8 @@ function renderHubHtml(allGuides, canonicalUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guides &amp; Best Practices — ${allGuides.length} Tutorials | PIXNIVO</title>
-  <meta name="description" content="Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool." />
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(pageDesc)}" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${canonicalUrl}" />
   <meta name="theme-color" content="#fafafa" />
@@ -487,8 +490,8 @@ function renderHubHtml(allGuides, canonicalUrl) {
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:title" content="Guides &amp; Best Practices — ${allGuides.length} Tutorials | PIXNIVO" />
-  <meta property="og:description" content="Browse all ${allGuides.length} practical guides for PIXNIVO image, PDF, AI OCR, and barcode tools. Search by topic, category, or tool." />
+  <meta property="og:title" content="${esc(pageTitle)}" />
+  <meta property="og:description" content="${esc(pageDesc)}" />
 
 ${renderHeadScripts()}
 
@@ -895,9 +898,12 @@ function main() {
     'utf8'
   );
 
-  // Render unified Guides Hub at guides/index.html and blog.html
+  // Render unified Guides Hub at guides/index.html and blog.html with unique SEO titles & descriptions
   fs.writeFileSync(path.join(GUIDES_OUT_DIR, 'index.html'), renderHubHtml(indexGuides, `${SITE_ORIGIN}/guides/`), 'utf8');
-  fs.writeFileSync(path.join(ROOT, 'blog.html'), renderHubHtml(indexGuides, `${SITE_ORIGIN}/blog`), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'blog.html'), renderHubHtml(indexGuides, `${SITE_ORIGIN}/blog`, {
+    title: `PIXNIVO Blog — ${indexGuides.length} Image, PDF & OCR Articles`,
+    desc: `Explore ${indexGuides.length} tutorials and articles on the PIXNIVO Blog covering photo compression, private PDF workflows, AI OCR, and barcode generation.`
+  }), 'utf8');
 
   // Keep dynamic count placeholder in index.html synchronized at build time too
   const indexPath = path.join(ROOT, 'index.html');
