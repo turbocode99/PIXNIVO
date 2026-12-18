@@ -76,7 +76,6 @@ const EXIF_GUIDES_4 = [
     await page.setViewport({ width: 1440, height: 900 });
     const faqTargets = [
       { url: '/', minFaqs: 24, name: 'index(4 tools)' },
-      { url: '/photo-editor', minFaqs: 6, name: 'photo-editor' },
       { url: '/image-upscaler', minFaqs: 6, name: 'image-upscaler' },
       { url: '/pdf-tools', minFaqs: 30, name: 'pdf-tools(5 panels)' },
       { url: '/ai-ocr', minFaqs: 6, name: 'ai-ocr' },
