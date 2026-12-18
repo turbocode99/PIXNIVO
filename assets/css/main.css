@@ -2728,7 +2728,7 @@ tr:last-child td { border-bottom: 0; }
 .px-faq-item[open] {
   border-color: var(--brand, #f97316);
   background: var(--surface, #16181f);
-  box-shadow: inset 3px 0 0 var(--brand, #f97316), 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   transform: none;
 }
 
