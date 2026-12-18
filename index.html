@@ -10,7 +10,7 @@
       window.location.replace('/admin.html' + window.location.search + window.location.hash);
     }
   </script>
-  <title>PIXNIVO — Free Private In-Browser Image &amp; AI Studio</title>
+  <title>PIXNIVO â€” Free Private In-Browser Image &amp; AI Studio</title>
   <meta name="description" content="Compress, edit, resize, and remove backgrounds with AI directly in your browser. 100% private, instant results, and free with zero server uploads." />
   <link rel="canonical" href="https://pixnivo.app/" />
   <meta name="theme-color" content="#fafafa" />
@@ -18,7 +18,7 @@
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pixnivo.app/" />
-  <meta property="og:title" content="PIXNIVO — Free Private In-Browser Image &amp; AI Studio" />
+  <meta property="og:title" content="PIXNIVO â€” Free Private In-Browser Image &amp; AI Studio" />
   <meta property="og:description" content="Compress, edit, resize, and remove backgrounds with AI directly in your browser. 100% private, instant results, and free with zero server uploads." />
   <meta property="og:image" content="https://pixnivo.app/assets/og-image.png" />
 
@@ -80,7 +80,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261010" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218_faq" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
   <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
   <script src="/assets/js/site.js?v=20261010"></script>
@@ -225,9 +225,9 @@
           <aside class="control-panel" aria-label="Compression settings">
             <div class="panel-section">
               <div class="stat-box">
-                <div class="stat-item">Original<b id="origC">—</b></div>
+                <div class="stat-item">Original<b id="origC">â€”</b></div>
                 <div class="stat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-                <div class="stat-item to">Compressed<b id="compC" aria-live="polite">—</b></div>
+                <div class="stat-item to">Compressed<b id="compC" aria-live="polite">â€”</b></div>
               </div>
               <div class="row-between">
                 <span class="stat-delta" id="deltaC" hidden></span>
@@ -240,9 +240,9 @@
               <div class="field">
                 <label for="formatC">Format</label>
                 <select id="formatC">
-                  <option value="image/jpeg">JPG — smallest, best for photos</option>
-                  <option value="image/webp">WebP — modern, keeps transparency</option>
-                  <option value="image/png">PNG — lossless, larger files</option>
+                  <option value="image/jpeg">JPG â€” smallest, best for photos</option>
+                  <option value="image/webp">WebP â€” modern, keeps transparency</option>
+                  <option value="image/png">PNG â€” lossless, larger files</option>
                 </select>
               </div>
               <div class="field" id="qualityFieldC">
@@ -346,9 +346,9 @@
               <div class="field">
                 <label for="formatE">Format</label>
                 <select id="formatE">
-                  <option value="image/png">PNG — lossless</option>
-                  <option value="image/jpeg">JPG — smaller file</option>
-                  <option value="image/webp">WebP — modern &amp; compact</option>
+                  <option value="image/png">PNG â€” lossless</option>
+                  <option value="image/jpeg">JPG â€” smaller file</option>
+                  <option value="image/webp">WebP â€” modern &amp; compact</option>
                 </select>
               </div>
             </div>
@@ -366,7 +366,7 @@
         <div class="studio-header">
           <div>
             <h2>AI Background Remover</h2>
-            <p>An on-device AI model finds the subject and cuts it out cleanly — then swap in a color or blur the original backdrop.</p>
+            <p>An on-device AI model finds the subject and cuts it out cleanly â€” then swap in a color or blur the original backdrop.</p>
           </div>
           <span class="badge badge-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>AI runs in your browser</span>
         </div>
@@ -391,7 +391,7 @@
               <canvas id="canvasB" aria-label="Background removal preview"></canvas>
               <div class="busy-overlay" id="bgOverlay" role="status">
                 <div class="spinner-ring" aria-hidden="true"></div>
-                <span id="bgOverlayText">Removing background…</span>
+                <span id="bgOverlayText">Removing backgroundâ€¦</span>
                 <span class="busy-sub" id="bgOverlaySub">The first run downloads the AI model once; later photos are much faster.</span>
               </div>
             </div>
@@ -486,7 +486,7 @@
               </div>
               <div class="busy-overlay" id="busyU" role="status">
                 <div class="spinner-ring" aria-hidden="true"></div>
-                <span id="busyTxtU">Upscaling…</span>
+                <span id="busyTxtU">Upscalingâ€¦</span>
               </div>
             </div>
           </div>
@@ -494,9 +494,9 @@
           <aside class="control-panel" aria-label="Upscaling controls">
             <div class="panel-section">
               <div class="stat-box">
-                <div class="stat-item">Original<b id="dimFromU">—</b></div>
+                <div class="stat-item">Original<b id="dimFromU">â€”</b></div>
                 <div class="stat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-                <div class="stat-item to">Upscaled<b id="dimToU">—</b></div>
+                <div class="stat-item to">Upscaled<b id="dimToU">â€”</b></div>
               </div>
             </div>
 
@@ -532,9 +532,9 @@
               <div class="field">
                 <label for="formatU">Format</label>
                 <select id="formatU">
-                  <option value="image/png">PNG — lossless</option>
-                  <option value="image/jpeg">JPG — smaller file</option>
-                  <option value="image/webp">WebP — modern &amp; compact</option>
+                  <option value="image/png">PNG â€” lossless</option>
+                  <option value="image/jpeg">JPG â€” smaller file</option>
+                  <option value="image/webp">WebP â€” modern &amp; compact</option>
                 </select>
               </div>
               <div class="field" id="qWrapU" hidden>
@@ -557,7 +557,7 @@
       <div class="section-header">
         <span class="section-eyebrow">More tools</span>
         <h2 id="moreToolsTitle">Everything you need for everyday files</h2>
-        <p>PDFs, scanned documents, barcodes and brand assets — with the same no-upload, no-account approach.</p>
+        <p>PDFs, scanned documents, barcodes and brand assets â€” with the same no-upload, no-account approach.</p>
       </div>
       <div class="tools-grid">
         <a class="tool-card" href="/pdf-tools">
@@ -593,7 +593,7 @@
         <div class="feature-item">
           <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
           <h3>Instant results</h3>
-          <p>No upload queues or waiting rooms — live previews update as you adjust, using your device's hardware.</p>
+          <p>No upload queues or waiting rooms â€” live previews update as you adjust, using your device's hardware.</p>
         </div>
         <div class="feature-item">
           <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></span>
@@ -603,7 +603,7 @@
         <div class="feature-item">
           <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
           <h3>Works on any device</h3>
-          <p>Desktop, tablet or phone — including iPhone HEIC photos, which are converted automatically.</p>
+          <p>Desktop, tablet or phone â€” including iPhone HEIC photos, which are converted automatically.</p>
         </div>
       </div>
     </section>
@@ -613,7 +613,7 @@
       <!-- 1. Image Compressor FAQs -->
       <div class="px-faq-panel" data-faq-tab="compress">
         <div class="px-faq-head">
-          <h2>Image Compressor — Frequently Asked Questions</h2>
+          <h2>Image Compressor â€” Frequently Asked Questions</h2>
           <p>Answers about compressing JPG, PNG, and WebP files privately in your browser.</p>
         </div>
         <div class="px-faq-list">
@@ -623,7 +623,7 @@
           </details>
           <details class="px-faq-item">
             <summary>Does image compression reduce visual quality?</summary>
-            <p class="px-faq-a">Lossy formats like JPG and WebP trade tiny amounts of imperceptible detail for much smaller file sizes. Keeping quality between 75% and 85% typically reduces file weight by 50–80% with little to no visible difference on screen.</p>
+            <p class="px-faq-a">Lossy formats like JPG and WebP trade tiny amounts of imperceptible detail for much smaller file sizes. Keeping quality between 75% and 85% typically reduces file weight by 50â€“80% with little to no visible difference on screen.</p>
           </details>
           <details class="px-faq-item">
             <summary>Which image formats are supported?</summary>
@@ -647,7 +647,7 @@
       <!-- 2. Quick Photo Editor FAQs -->
       <div class="px-faq-panel" data-faq-tab="edit" hidden>
         <div class="px-faq-head">
-          <h2>Quick Photo Editor — Frequently Asked Questions</h2>
+          <h2>Quick Photo Editor â€” Frequently Asked Questions</h2>
           <p>Answers about cropping, resizing, rotating, and color adjustments.</p>
         </div>
         <div class="px-faq-list">
@@ -681,7 +681,7 @@
       <!-- 3. AI Background Remover FAQs -->
       <div class="px-faq-panel" data-faq-tab="bg" hidden>
         <div class="px-faq-head">
-          <h2>AI Background Remover — Frequently Asked Questions</h2>
+          <h2>AI Background Remover â€” Frequently Asked Questions</h2>
           <p>Answers about on-device AI subject cutouts and transparent PNG exports.</p>
         </div>
         <div class="px-faq-list">
@@ -699,7 +699,7 @@
           </details>
           <details class="px-faq-item">
             <summary>What types of photos give the cleanest cutouts?</summary>
-            <p class="px-faq-a">Photos with clear separation and contrast between the subject and background—such as portraits, products, pets, and vehicles in even lighting—produce the sharpest edges.</p>
+            <p class="px-faq-a">Photos with clear separation and contrast between the subject and backgroundâ€”such as portraits, products, pets, and vehicles in even lightingâ€”produce the sharpest edges.</p>
           </details>
           <details class="px-faq-item">
             <summary>Is the AI Background Remover free and watermark-free?</summary>
@@ -715,8 +715,8 @@
       <!-- 4. Image Upscaler Tab FAQs -->
       <div class="px-faq-panel" data-faq-tab="upscale" hidden>
         <div class="px-faq-head">
-          <h2>Image Upscaler — Frequently Asked Questions</h2>
-          <p>Answers about enlarging images 2×–4× cleanly in your browser.</p>
+          <h2>Image Upscaler â€” Frequently Asked Questions</h2>
+          <p>Answers about enlarging images 2Ã—â€“4Ã— cleanly in your browser.</p>
         </div>
         <div class="px-faq-list">
           <details class="px-faq-item">
@@ -725,7 +725,7 @@
           </details>
           <details class="px-faq-item">
             <summary>Which scale factors are supported?</summary>
-            <p class="px-faq-a">You can enlarge images by 1×, 2×, 3×, or 4× and compare the original and enlarged result side by side before downloading.</p>
+            <p class="px-faq-a">You can enlarge images by 1Ã—, 2Ã—, 3Ã—, or 4Ã— and compare the original and enlarged result side by side before downloading.</p>
           </details>
           <details class="px-faq-item">
             <summary>Are my images uploaded when upscaling?</summary>
@@ -915,7 +915,7 @@
     }
 
     function fileMeta(file, img) {
-      return img.width + ' × ' + img.height + ' · ' + P.formatBytes(file.size);
+      return img.width + ' Ã— ' + img.height + ' Â· ' + P.formatBytes(file.size);
     }
 
     function makeScaledCanvas(image, maxDim) {
@@ -1026,15 +1026,15 @@
         quality.disabled = isPng;
         $('qualityFieldC').style.opacity = isPng ? '0.5' : '';
         let hint = '';
-        if (isPng) hint = 'PNG is lossless, so quality doesn’t apply. Reduce the width, or choose WebP for much smaller files.';
-        else if (format.value === 'image/jpeg' && hasAlpha) hint = 'This image has transparency. JPG doesn’t support it, so transparent areas will become white.';
+        if (isPng) hint = 'PNG is lossless, so quality doesnâ€™t apply. Reduce the width, or choose WebP for much smaller files.';
+        else if (format.value === 'image/jpeg' && hasAlpha) hint = 'This image has transparency. JPG doesnâ€™t support it, so transparent areas will become white.';
         hintEl.textContent = hint;
         hintEl.hidden = !hint;
       }
 
       function schedule(delay) {
         clearTimeout(timer);
-        compEl.textContent = '…';
+        compEl.textContent = 'â€¦';
         timer = setTimeout(render, delay == null ? 160 : delay);
       }
 
@@ -1070,9 +1070,9 @@
           deltaEl.hidden = false;
           deltaEl.classList.toggle('up', pct < 0);
           deltaEl.textContent = pct >= 0 ? `${pct}% smaller` : `${-pct}% larger`;
-          $('dimsC').textContent = out.w + ' × ' + out.h + ' px';
+          $('dimsC').textContent = out.w + ' Ã— ' + out.h + ' px';
         } catch (err) {
-          compEl.textContent = '—';
+          compEl.textContent = 'â€”';
           P.toast(err.message, { type: 'error' });
         }
       }
@@ -1102,7 +1102,7 @@
           if (blob.size >= file.size) {
             P.toast(`Saved, but the result (${P.formatBytes(blob.size)}) isn't smaller than the original. Try a lower quality, a smaller width, or WebP.`, { type: 'warning', duration: 8000 });
           } else {
-            P.toast(`Saved ${name}-compressed.${ext} — ${P.formatBytes(blob.size)} (${Math.round((1 - blob.size / file.size) * 100)}% smaller)`, { type: 'success' });
+            P.toast(`Saved ${name}-compressed.${ext} â€” ${P.formatBytes(blob.size)} (${Math.round((1 - blob.size / file.size) * 100)}% smaller)`, { type: 'success' });
           }
         } catch (err) {
           P.toast(err.message, { type: 'error' });
@@ -1624,7 +1624,7 @@
         const conn = navigator.connection;
         if (conn && conn.saveData) return 'Data Saver is on, so the lighter model was used.';
         if (navigator.deviceMemory && navigator.deviceMemory < 4) return 'This device has limited memory, so the lighter model was used.';
-        if (!navigator.gpu) return 'This browser doesn’t support WebGPU, so the lighter model was used.';
+        if (!navigator.gpu) return 'This browser doesnâ€™t support WebGPU, so the lighter model was used.';
         try {
           if (!(await navigator.gpu.requestAdapter())) return 'No compatible graphics adapter was found, so the lighter model was used.';
         } catch (e) {
@@ -1731,8 +1731,8 @@
             const pct = total ? Math.floor((loaded / total) * 100) : 0;
             if (pct !== lastPct) {
               lastPct = pct;
-              setOverlay(true, `Downloading AI model… ${pct}%`,
-                `${label}: ${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB. This happens once — it's saved in your browser for next time.`);
+              setOverlay(true, `Downloading AI modelâ€¦ ${pct}%`,
+                `${label}: ${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB. This happens once â€” it's saved in your browser for next time.`);
             }
           }
           if (total && loaded !== total) throw new Error('Model download was incomplete');
@@ -1744,7 +1744,7 @@
             for (const c of chunks) { model.set(c, offset); offset += c.length; }
           }
           if (sha256) {
-            setOverlay(true, 'Checking AI model…', 'Making sure the download is complete and genuine.');
+            setOverlay(true, 'Checking AI modelâ€¦', 'Making sure the download is complete and genuine.');
             if (await sha256Hex(model) !== sha256) throw new Error('Model download did not match its checksum');
           }
         } catch (e) {
@@ -1764,7 +1764,7 @@
         }
         if (!saved) {
           try { await (await caches.open(MODEL_CACHE)).put(cacheKey, new Response(model, { headers: { 'content-type': 'application/octet-stream' } })); }
-          catch (e) { /* not cacheable here — it will download again next visit */ }
+          catch (e) { /* not cacheable here â€” it will download again next visit */ }
         }
         return model;
       }
@@ -1775,7 +1775,7 @@
           if (reason) throw skipEngine(reason);
           if (!ortMod) ortMod = await import(ORT_URL);
           let bytes = await fetchModel(RMBG2_URL, 'rmbg-2.0-webgpu-fp16.onnx', 'RMBG-2.0');
-          setOverlay(true, 'Preparing AI model…', 'Loading RMBG-2.0 onto your graphics card.');
+          setOverlay(true, 'Preparing AI modelâ€¦', 'Loading RMBG-2.0 onto your graphics card.');
           try {
             rmbg2Session = await ortMod.InferenceSession.create(bytes, { executionProviders: ['webgpu'] });
             bytes = null;
@@ -1786,7 +1786,7 @@
           }
         }
 
-        setOverlay(true, 'Removing background…', 'RMBG-2.0 is analyzing your photo on your device.');
+        setOverlay(true, 'Removing backgroundâ€¦', 'RMBG-2.0 is analyzing your photo on your device.');
         const S = RMBG2_SIZE, plane = S * S;
         const work = document.createElement('canvas');
         work.width = S; work.height = S;
@@ -1817,7 +1817,7 @@
         return applyMatte(source, alphas, S, S);
       }
 
-      /* ---- Mask → full-resolution matte ----
+      /* ---- Mask â†’ full-resolution matte ----
          Upscales a low-resolution alpha mask smoothly to the photo's full size.
          (Guided-filter edge snapping was evaluated against RMBG-2.0 output and
          made agreement slightly worse, so a high-quality bilinear upscale is used.) */
@@ -1875,7 +1875,7 @@
           if (!ortMod) ortMod = await import(ORT_URL);
           let bytes = await fetchModel(BIREFNET.urls, BIREFNET.file, 'BiRefNet', BIREFNET.sha256);
           pruneOldModels(BIREFNET.urls[0], BIREFNET.file);
-          setOverlay(true, 'Preparing AI model…', 'Loading BiRefNet onto your graphics card.');
+          setOverlay(true, 'Preparing AI modelâ€¦', 'Loading BiRefNet onto your graphics card.');
           try {
             birefnetSession = await ortMod.InferenceSession.create(bytes, { executionProviders: ['webgpu'] });
             bytes = null;
@@ -1886,7 +1886,7 @@
           }
         }
 
-        setOverlay(true, 'Removing background…', 'BiRefNet is analyzing your photo on your device. This takes a few seconds, longer on older computers.');
+        setOverlay(true, 'Removing backgroundâ€¦', 'BiRefNet is analyzing your photo on your device. This takes a few seconds, longer on older computers.');
         const S = BIREFNET.size, plane = S * S;
         const work = document.createElement('canvas');
         work.width = S; work.height = S;
@@ -1929,8 +1929,8 @@
         const resultBlob = await imglyMod.removeBackground(srcBlob, {
           device: 'cpu', model: 'isnet_fp16', proxyToWorker: false, output: { format: 'image/png' },
           progress: (key, cur, total) => {
-            if (total && key && key.indexOf('fetch') === 0) setOverlay(true, `Downloading AI model… ${Math.round(cur / total * 100)}%`);
-            else setOverlay(true, 'Removing background…');
+            if (total && key && key.indexOf('fetch') === 0) setOverlay(true, `Downloading AI modelâ€¦ ${Math.round(cur / total * 100)}%`);
+            else setOverlay(true, 'Removing backgroundâ€¦');
           }
         });
         const bmp = await createImageBitmap(resultBlob);
@@ -1990,7 +1990,7 @@
       /* ---- Foreground colour decontamination ----
          Removes the background-coloured fringe that semi-transparent edges (hair,
          fur, soft outlines) pick up from the original photo. Port of "Approximate
-         Fast Foreground Colour Estimation" (Forte & Pitié, ICIP 2021) as used by
+         Fast Foreground Colour Estimation" (Forte & PitiÃ©, ICIP 2021) as used by
          BiRefNet's refine_foreground (MIT). Two blur-fusion passes run at a capped
          working resolution; the final colour is solved at full resolution only for
          semi-transparent pixels, so memory stays bounded on large photos. */
@@ -2132,7 +2132,7 @@
         P.setLoading(removeBgBtn, true);
         $('replaceB').disabled = true;
         const started = performance.now();
-        setOverlay(true, modelWarm ? 'Removing background…' : 'Loading AI model…', modelWarm ? '' : 'The first run downloads the AI model once; later photos are much faster.');
+        setOverlay(true, modelWarm ? 'Removing backgroundâ€¦' : 'Loading AI modelâ€¦', modelWarm ? '' : 'The first run downloads the AI model once; later photos are much faster.');
 
         let done = false, note = '';
         for (const engine of ENGINES) {
@@ -2142,7 +2142,7 @@
             if (engine.denoise) denoiseAlpha(cut);
             const visible = visibleFraction(cut);
             if (visible < 0.02 || visible > 0.995) continue;
-            setOverlay(true, 'Refining edges…', 'Cleaning colour fringes around hair and soft edges.');
+            setOverlay(true, 'Refining edgesâ€¦', 'Cleaning colour fringes around hair and soft edges.');
             await P.nextFrame();
             decontaminate(cut, img);
             rawCutout = cut;
