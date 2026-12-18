@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T22:43:02.769Z",
+        "reason": "existing PixNivo brand typography preserved per user request"
+      }
+    ]
+  }
+}

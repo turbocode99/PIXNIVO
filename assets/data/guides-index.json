@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 145,
+  "totalGuides": 143,
   "categories": [
     {
       "id": "image-tools",
@@ -2818,44 +2818,6 @@
       "popular": false,
       "readTime": "3 min read",
       "words": 581,
-      "updatedDate": "2026-12-18",
-      "isLegacyRoot": false
-    },
-    {
-      "id": "guide-does-removing-exif-data-reduce-image-quality",
-      "slug": "does-removing-exif-data-reduce-image-quality",
-      "url": "/guides/does-removing-exif-data-reduce-image-quality/",
-      "title": "Does Removing EXIF Data Reduce Image Quality?",
-      "metaTitle": "Does Removing EXIF Data Reduce Image Quality? | PIXNIVO",
-      "excerpt": "Find out why lossless EXIF stripping preserves 100% of your photo quality, how it differs from re-encoding, and how to verify your cleaned image.",
-      "toolId": "exif-metadata-viewer-remover",
-      "toolName": "EXIF Metadata Viewer & Remover",
-      "toolUrl": "/exif-metadata-viewer-remover",
-      "category": "EXIF & Privacy Tools",
-      "categoryId": "exif-privacy",
-      "featured": false,
-      "popular": false,
-      "readTime": "3 min read",
-      "words": 610,
-      "updatedDate": "2026-12-18",
-      "isLegacyRoot": false
-    },
-    {
-      "id": "guide-how-to-protect-privacy-when-sharing-photos-online",
-      "slug": "how-to-protect-privacy-when-sharing-photos-online",
-      "url": "/guides/how-to-protect-privacy-when-sharing-photos-online/",
-      "title": "How to Protect Your Privacy When Sharing Photos Online",
-      "metaTitle": "Protect Your Privacy When Sharing Photos Online | PIXNIVO",
-      "excerpt": "Practical checklist for protecting your location, device details, and personal privacy before sharing photos via marketplaces, email, or social media.",
-      "toolId": "exif-metadata-viewer-remover",
-      "toolName": "EXIF Metadata Viewer & Remover",
-      "toolUrl": "/exif-metadata-viewer-remover",
-      "category": "EXIF & Privacy Tools",
-      "categoryId": "exif-privacy",
-      "featured": false,
-      "popular": true,
-      "readTime": "3 min read",
-      "words": 586,
       "updatedDate": "2026-12-18",
       "isLegacyRoot": false
     },

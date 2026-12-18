@@ -513,6 +513,7 @@
           <div class="result" hidden id="resMerge"><div class="result-body"><div class="h"></div><div class="d"></div><div class="result-actions"><button class="btn btn-sm btn-ghost" type="button" data-redownload>Download again</button></div></div></div>
           <div class="btn-row action-bar">
             <button class="btn btn-primary btn-lg btn-grow" type="button" id="btnMerge" disabled>Merge PDFs</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="btnClearMerge">Clear</button>
           </div>
         </section>
 
@@ -544,6 +545,7 @@
           <div class="result" hidden id="resSplit"><div class="result-body"><div class="h"></div><div class="d"></div><div class="result-actions"><button class="btn btn-sm btn-ghost" type="button" data-redownload>Download again</button></div></div></div>
           <div class="btn-row action-bar">
             <button class="btn btn-primary btn-lg btn-grow" type="button" id="btnSplit" disabled>Split Document</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="btnClearSplit">Clear</button>
           </div>
         </section>
 
@@ -1375,24 +1377,186 @@
       </div>
     </section>
 
-    <!-- Guide & FAQ -->
-    <section class="page-section" aria-labelledby="pdfGuideTitle">
-      <div class="section-header">
-        <span class="section-eyebrow">Documentation</span>
-        <h2 id="pdfGuideTitle">Privacy-First Architecture &amp; FAQ</h2>
-        <p>Built with free and open-source software libraries. Client-side tools execute directly in your browser, keeping documents completely private on your device.</p>
+    <!-- Guide & Per-Tool Accordion FAQ -->
+    <section class="px-faq-section" id="pdfToolFaqSection" aria-labelledby="pdfGuideTitle">
+      <div class="px-faq-head">
+        <h2 id="pdfGuideTitle">PDF Tools — Frequently Asked Questions</h2>
+        <p>Tool-specific answers covering Merge PDF, Split PDF, Compress PDF, Images to PDF, and browser privacy.</p>
       </div>
-      <div class="article-content" style="max-width:760px;">
-        <h3>Are documents uploaded to external servers?</h3>
-        <p>No. Client-side operations (Merge, Split, Rotate, Crop, Organize, Protect, Unlock, Sign, Edit, Watermark, Page Numbers, Forms, Compare, PDF to JPG) run 100% locally in your browser memory. Conversion operations (Word, Excel, PowerPoint, Redact, Repair, Summarize) are processed securely through our dedicated, open-source backend core without data retention.</p>
 
-        <h3>Is there any file size limit or cost?</h3>
-        <p>There are no subscriptions or paywalls. All 32 tools are free to use. Processing speed depends on your device's memory for client operations, making standard documents instant on both phones and desktops.</p>
+      <!-- Merge PDF FAQs -->
+      <div class="px-faq-panel" data-pdf-faq="merge" hidden>
+        <h3 style="font-size:1.05rem; margin:0 0 12px; color:var(--text-1, var(--text));">Merge PDF FAQ</h3>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>How do I merge multiple PDF files online?</summary>
+            <p class="px-faq-a">Select or drop two or more PDF files into the Merge PDF box, reorder them using the up/down buttons if needed, and click Merge PDFs to download a single combined document.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Are my PDFs uploaded when I merge them?</summary>
+            <p class="px-faq-a">Standard PDF merging runs 100% locally in your browser using pdf-lib. Only encrypted or malformed PDFs that fail browser parsing offer a transient server fallback without storage.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I reorder or remove files before merging?</summary>
+            <p class="px-faq-a">Yes. Each added file shows its page count and size along with Up, Down, and Remove buttons, plus a Clear button to reset the queue at any time.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does merging PDFs work on iPhone and Android?</summary>
+            <p class="px-faq-a">Yes. Tap the upload area to pick PDFs from Files, iCloud Drive, or Google Drive, combine them in order, and tap Download Merged PDF.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does merging reduce the quality of my PDF pages?</summary>
+            <p class="px-faq-a">No. Pages are copied directly from the source documents without rasterizing text or vector graphics.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Is Merge PDF free with no watermarks?</summary>
+            <p class="px-faq-a">Yes. There are no watermarks, no sign-up walls, and no page-count paywalls.</p>
+          </details>
+        </div>
+      </div>
 
-        <h3>Does it work on mobile phones and tablets?</h3>
-        <p>Yes. Pixnivo is fully responsive across iOS Safari, Android Chrome, Edge, and Firefox. You can easily pick documents from your mobile Files or Photos app.</p>
+      <!-- Split PDF FAQs -->
+      <div class="px-faq-panel" data-pdf-faq="split" hidden>
+        <h3 style="font-size:1.05rem; margin:0 0 12px; color:var(--text-1, var(--text));">Split PDF FAQ</h3>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>How do I split a PDF into separate pages or a custom range?</summary>
+            <p class="px-faq-a">Upload your PDF, then either leave the page-range box empty to extract every page into a ZIP archive, or type specific pages/ranges like "1-3, 5" to download a single extracted PDF.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I extract only selected pages from a long document?</summary>
+            <p class="px-faq-a">Yes. Enter comma-separated page numbers or ranges (for example: 1, 4-6, 10) and click Split Document to create a new PDF containing only those pages.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I split a large PDF without uploading it?</summary>
+            <p class="px-faq-a">Yes. Splitting runs directly inside your browser memory using pdf-lib and JSZip so your pages stay private on your device.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does Split PDF work on mobile phones and tablets?</summary>
+            <p class="px-faq-a">Yes. You can pick any PDF from your phone, enter a page range or leave it blank for all pages, and download the extracted PDF or ZIP directly.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>What happens if I type a page number higher than the document length?</summary>
+            <p class="px-faq-a">PIXNIVO validates your requested range against the actual page count of the PDF and shows a clear message instead of producing a broken file.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Is Split PDF completely free?</summary>
+            <p class="px-faq-a">Yes. Split PDF is free to use with no watermarks and no account required.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Compress PDF FAQs -->
+      <div class="px-faq-panel" data-pdf-faq="compress" hidden>
+        <h3 style="font-size:1.05rem; margin:0 0 12px; color:var(--text-1, var(--text));">Compress PDF FAQ</h3>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>How do I make a large PDF smaller for email or online forms?</summary>
+            <p class="px-faq-a">Upload your PDF into Compress PDF, choose your compression level (balanced or strong), click Compress, and download the smaller file.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Will compressing a PDF make text blurry?</summary>
+            <p class="px-faq-a">Balanced compression optimizes embedded images and strips redundant object streams while keeping vector text sharp and selectable.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Why did an already-small PDF shrink only slightly?</summary>
+            <p class="px-faq-a">PDFs that contain mostly plain text or heavily compressed JPEGs have little redundant data left to remove. Scanned and photo-heavy PDFs see the largest reductions.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does Compress PDF work on mobile?</summary>
+            <p class="px-faq-a">Yes. You can compress PDFs on Android, iPhone, iPad, Windows, and Mac directly in your browser.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Is my original PDF changed?</summary>
+            <p class="px-faq-a">No. Your original file remains untouched on your device and a new compressed copy is downloaded.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Are there any watermarks or limits?</summary>
+            <p class="px-faq-a">No watermarks and no sign-up required.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Images to PDF FAQs -->
+      <div class="px-faq-panel" data-pdf-faq="img2pdf" hidden>
+        <h3 style="font-size:1.05rem; margin:0 0 12px; color:var(--text-1, var(--text));">Images to PDF FAQ</h3>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>Which image formats can I convert to PDF?</summary>
+            <p class="px-faq-a">You can combine JPG, PNG, and WebP photos or scans into a single multi-page PDF document right in your browser.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I put multiple photos into one PDF in a specific order?</summary>
+            <p class="px-faq-a">Yes. Select multiple images at once, arrange them in the order you want, and export them as one clean PDF.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Are my photos uploaded to a server?</summary>
+            <p class="px-faq-a">No. Images to PDF builds the PDF document locally inside your browser so personal IDs, receipts, and forms stay on your device.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does Images to PDF preserve orientation and readability?</summary>
+            <p class="px-faq-a">Yes. Each image is fitted cleanly onto its PDF page while preserving aspect ratio without stretching.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I convert phone photos to PDF on mobile?</summary>
+            <p class="px-faq-a">Yes. Pick images directly from your phone camera roll and download the combined PDF in seconds.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Is Images to PDF free?</summary>
+            <p class="px-faq-a">Yes, completely free with zero watermarks.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Default / All PDF Suite FAQs -->
+      <div class="px-faq-panel" data-pdf-faq="default">
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>Are my PDF documents uploaded to external servers?</summary>
+            <p class="px-faq-a">Client-side tools (Merge, Split, Organize, Rotate, Crop, Images to PDF, Protect, Unlock, Sign, Watermark, Page Numbers, Compare, PDF to JPG) run 100% locally in your browser. Heavy format conversions (Word, Excel, PowerPoint, PDF/A, permanent Redact) process transiently over HTTPS without permanent file storage.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>How do I merge or split a PDF on my phone?</summary>
+            <p class="px-faq-a">Open Merge PDF or Split PDF from the tool bar, tap the upload box to choose PDFs from your device, and tap the download button once processing finishes.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Do any PIXNIVO PDF tools add watermarks or require sign-up?</summary>
+            <p class="px-faq-a">No. Every tool in the 32-tool PDF suite is free, requires no registration, and never stamps watermarks onto your documents.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can I work with password-protected PDFs?</summary>
+            <p class="px-faq-a">Use the Unlock PDF tool with your authorized password to remove restrictions, or Protect PDF to encrypt a document before sharing.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Which browsers support PIXNIVO PDF Tools?</summary>
+            <p class="px-faq-a">All modern browsers including Chrome, Edge, Safari, Firefox, and mobile Safari/Chrome on iOS and Android.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Are my original files overwritten?</summary>
+            <p class="px-faq-a">Never. Every operation generates a separate output file for download while leaving your source PDF untouched.</p>
+          </details>
+        </div>
       </div>
     </section>
+    <script>
+      (function () {
+        function syncPdfFaq() {
+          var hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+          var map = { merge: 'merge', split: 'split', compress: 'compress', img2pdf: 'img2pdf' };
+          var activeKey = map[hash] || 'default';
+          document.querySelectorAll('#pdfToolFaqSection [data-pdf-faq]').forEach(function (el) {
+            el.hidden = el.getAttribute('data-pdf-faq') !== activeKey;
+          });
+        }
+        window.addEventListener('hashchange', syncPdfFaq);
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('[data-tool], [data-pdf-tool], .tool-card')) {
+            setTimeout(syncPdfFaq, 30);
+          }
+        });
+        syncPdfFaq();
+      })();
+    </script>
     <!-- Dynamic PDF Tool Guides Widget -->
     <section class="tool-guides-widget" data-guides-widget data-guides-dynamic-pdf="true" data-guides-tools="pdf-merge,pdf-compress,pdf-split,pdf-to-office,pdf-sign,pdf-redact" data-guides-limit="6" data-guides-title="PDF Tools Guides &amp; Tutorials" aria-label="Related PDF tool guides"></section>
   </main>

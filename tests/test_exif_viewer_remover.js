@@ -29,9 +29,7 @@ const NEW_GUIDE_SLUGS = [
   'what-is-exif-data-in-photos',
   'how-to-remove-exif-metadata-from-photos',
   'how-to-check-photo-location-and-camera-settings-exif',
-  'exif-vs-iptc-vs-xmp-image-metadata',
-  'does-removing-exif-data-reduce-image-quality',
-  'how-to-protect-privacy-when-sharing-photos-online'
+  'exif-vs-iptc-vs-xmp-image-metadata'
 ];
 
 (async () => {

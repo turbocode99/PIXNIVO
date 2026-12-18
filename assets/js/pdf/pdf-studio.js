@@ -385,8 +385,13 @@
         hideResult(res);
       }
 
-      res?.querySelector('[data-redownload]')?.addEventListener('click', () => {
-        if (lastBlob) P.downloadBlob(lastBlob, lastName);
+      $('btnClearMerge')?.addEventListener('click', () => {
+        files = [];
+        lastBlob = null;
+        lastName = '';
+        fileIn.value = '';
+        renderList();
+        P.toast('Merge queue cleared');
       });
 
       goBtn?.addEventListener('click', async () => {
@@ -484,8 +489,18 @@
         });
       });
 
-      res?.querySelector('[data-redownload]')?.addEventListener('click', () => {
-        if (lastBlob) P.downloadBlob(lastBlob, lastName);
+      $('btnClearSplit')?.addEventListener('click', () => {
+        currentFile = null;
+        totalPages = 0;
+        lastBlob = null;
+        lastName = '';
+        fileIn.value = '';
+        if (rangeInput) rangeInput.value = '';
+        if ($('splitFileInfo')) { $('splitFileInfo').textContent = ''; $('splitFileInfo').hidden = true; }
+        if ($('splitPageCount')) $('splitPageCount').textContent = '';
+        goBtn.disabled = true;
+        hideResult(res);
+        P.toast('Split PDF cleared');
       });
 
       goBtn?.addEventListener('click', async () => {
@@ -584,11 +599,20 @@
             try {
               const { PDFDocument } = await loadPdfLib();
               const doc = await PDFDocument.load(await currentFile.arrayBuffer(), { ignoreEncryption: true });
+              const actualPages = doc.getPageCount();
+              totalPages = actualPages;
+              const outOfRange = indices.find(idx => idx < 0 || idx >= actualPages);
+              if (outOfRange !== undefined) {
+                throw new Error(`Page ${outOfRange + 1} is out of range. Document has ${actualPages} page${actualPages === 1 ? '' : 's'}.`);
+              }
               const newDoc = await PDFDocument.create();
               const copied = await newDoc.copyPages(doc, indices);
               copied.forEach(pg => newDoc.addPage(pg));
               outBytes = await newDoc.save();
             } catch (clientErr) {
+              if (clientErr && clientErr.message && clientErr.message.includes('out of range')) {
+                throw clientErr;
+              }
               console.warn('[Pixnivo PDF Studio] Client-side extract fallback to backend core:', clientErr);
               const formData = new FormData();
               formData.append('file', currentFile);

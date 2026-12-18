@@ -327,20 +327,32 @@
         </ul>
 
         <h2>Frequently asked questions</h2>
-        <h3>Is my document stored?</h3>
-        <p>No. With the Enhanced engine, the file is sent over an encrypted HTTPS connection, processed in memory and deleted as soon as the text is returned. With the Private engine, nothing is uploaded at all — choose it for confidential documents.</p>
-
-        <h3>Can it read handwriting?</h3>
-        <p>It's designed for printed text. Neat block capitals are often recognised; joined-up handwriting is unreliable.</p>
-
-        <h3>Does it keep the original layout?</h3>
-        <p>The output is plain text with line breaks, and multi-page PDFs get clear page separators. Formatting such as fonts, columns and table borders isn't recreated, so complex layouts may need tidying after you paste them.</p>
-
-        <h3>Why is the Private engine slower the first time?</h3>
-        <p>It downloads the language model for the language you choose once, then keeps it in your browser, so later runs start faster.</p>
-
-        <h3>My PDF already has selectable text. Do I need OCR?</h3>
-        <p>No — you can copy text from it directly. OCR is for scans and photos, where the text is part of an image. For making scanned PDFs smaller, see <a href="/compress-pdf-too-large">how to compress a PDF that's too large</a>.</p>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>Are my documents stored when I run AI OCR?</summary>
+            <p class="px-faq-a">No. With the Private (in-browser) engine, nothing leaves your device at all. With the Enhanced engine, files travel over encrypted HTTPS, are processed transiently in memory, and are discarded immediately after text extraction.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Which file formats and languages are supported?</summary>
+            <p class="px-faq-a">AI OCR accepts JPG, PNG, WebP images and multi-page PDF documents across 12+ languages including English, Spanish, French, German, Arabic, Hindi, Urdu, Chinese, and Japanese.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Can AI OCR read handwritten notes?</summary>
+            <p class="px-faq-a">It is optimized for printed text, receipts, forms, and book pages. Neat block capitals are often recognized, while cursive or joined-up handwriting is less reliable.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Does OCR preserve complex multi-column layouts or table borders?</summary>
+            <p class="px-faq-a">Output is clean, editable plain text with line breaks and page separators for multi-page PDFs. Complex multi-column layouts or drawn table borders may need light formatting after pasting.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Why is the Private in-browser engine slower the very first time?</summary>
+            <p class="px-faq-a">The first run downloads the selected language recognition data into your browser cache once. Later runs in that language start much faster offline.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>My PDF already has selectable text—do I still need OCR?</summary>
+            <p class="px-faq-a">No. If you can already highlight and copy text in your PDF viewer, you do not need OCR. OCR is for scans, screenshots, and photos where text is flattened into pixels.</p>
+          </details>
+        </div>
       </div>
     </section>
     <!-- AI OCR Guides Widget -->

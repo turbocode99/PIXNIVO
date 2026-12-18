@@ -9,7 +9,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [PIXNIVO Home — Image Studio](https://pixnivo.app/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.
 - [EXIF Metadata Viewer & Remover](https://pixnivo.app/exif-metadata-viewer-remover): 100% browser-based EXIF viewer and lossless metadata remover for JPG, PNG, WebP, TIFF, and HEIC/HEIF photos.
 - [PDF Tools Suite Hub](https://pixnivo.app/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).
-- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 145 practical guides, search, category filters, and tool collections.
+- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 143 practical guides, search, category filters, and tool collections.
 - [PIXNIVO Blog](https://pixnivo.app/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.
 - [About PIXNIVO](https://pixnivo.app/about): Overview of PIXNIVO's privacy-first architecture and tool processing model.
 - [Contact & Support](https://pixnivo.app/contact): Technical support, bug reports, advertising inquiries, and data privacy contacts.
@@ -70,7 +70,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 
 - [EXIF Metadata Viewer & Remover](https://pixnivo.app/exif-metadata-viewer-remover): Inspect camera settings, timestamps, and GPS coordinates, and remove private EXIF metadata losslessly in your browser.
 
-## Published Guides (145 Unique Guides)
+## Published Guides (143 Unique Guides)
 
 ### Image Tools (35 guides)
 
@@ -229,11 +229,9 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [How to Generate GS1 Digital Links and Unique Identifiers for Inventory](https://pixnivo.app/guides/how-to-generate-gs1-digital-links-and-uuids/): Create standards-compliant GS1 Digital Link URLs and unique UUID/GTIN identifiers for smart packaging and inventory tracking in PIXNIVO AIDC Studio.
 - [Setting Up Batch CSV Barcode Workflows for Warehouses and Logistics](https://pixnivo.app/guides/batch-csv-barcode-workflows-for-warehouses/): Build repeatable batch CSV barcode workflows for warehouse bins, pallets, and logistics labels in PIXNIVO AIDC Studio using templates and vector exports.
 
-### EXIF & Privacy Tools (6 guides)
+### EXIF & Privacy Tools (4 guides)
 
 - [What Is EXIF Data in Photos? A Complete Beginner's Guide](https://pixnivo.app/guides/what-is-exif-data-in-photos/): Learn what EXIF data is, why smartphones and cameras embed it in photos, which hidden details it stores, and how to inspect it safely in your browser.
 - [How to Remove EXIF Metadata from Photos Before Sharing](https://pixnivo.app/guides/how-to-remove-exif-metadata-from-photos/): Step-by-step guide to stripping GPS coordinates, camera info, and timestamps from JPG, PNG, and WebP photos locally without losing image quality.
 - [How to Check Photo Location and Camera Settings Using EXIF Data](https://pixnivo.app/guides/how-to-check-photo-location-and-camera-settings-exif/): See how to read GPS coordinates, ISO, aperture, shutter speed, and focal length from any photo using a private browser-based EXIF metadata viewer.
 - [EXIF vs IPTC vs XMP: Understanding Image Metadata](https://pixnivo.app/guides/exif-vs-iptc-vs-xmp-image-metadata/): Learn the differences between EXIF, IPTC, and XMP image metadata, what each format stores, and why stripping EXIF alone can leave hidden tags behind.
-- [Does Removing EXIF Data Reduce Image Quality?](https://pixnivo.app/guides/does-removing-exif-data-reduce-image-quality/): Find out why lossless EXIF stripping preserves 100% of your photo quality, how it differs from re-encoding, and how to verify your cleaned image.
-- [How to Protect Your Privacy When Sharing Photos Online](https://pixnivo.app/guides/how-to-protect-privacy-when-sharing-photos-online/): Practical checklist for protecting your location, device details, and personal privacy before sharing photos via marketplaces, email, or social media.

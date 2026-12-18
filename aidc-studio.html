@@ -986,23 +986,31 @@
         </ul>
 
         <h3>6. Frequently Asked Questions (FAQ)</h3>
-        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
-            <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">How do I obtain a legal, registered GS1 Company Prefix for retail distribution?</h4>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-2); line-height: 1.55;">Official GTINs and UPCs for major retail channels (Amazon, Walmart, Target, Kroger) must be licensed directly from your country's national GS1 member organization (e.g., GS1 US, GS1 UK, GS1 Canada). Once GS1 assigns your official Company Prefix, you can input it into Pixnivo AIDC Studio Settings to automatically generate consecutive, compliant item references.</p>
-          </div>
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
-            <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">What is the difference between UPC-A and EAN-13?</h4>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-2); line-height: 1.55;">UPC-A is a 12-digit standard primarily used in the United States and Canada. EAN-13 is a 13-digit standard used in Europe and throughout the rest of the world. Any UPC-A can be converted into an equivalent EAN-13 by prepending a leading zero (e.g., UPC-A <code>012345678905</code> becomes EAN-13 <code>0012345678905</code>), and modern POS scanners can process both interchangeably.</p>
-          </div>
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
-            <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">How does batch generation work in Pixnivo AIDC Studio?</h4>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-2); line-height: 1.55;">You can upload standard CSV or Microsoft Excel (.xlsx) spreadsheets containing columns such as Product Name, SKU, and GTIN/Payload. The client-side batch processor verifies each record against official checksum rules, renders high-resolution barcode assets in parallel, and compiles them into a single organized ZIP archive alongside an audit log.</p>
-          </div>
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
-            <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">Are generated barcodes stored on your servers?</h4>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-2); line-height: 1.55;">No. True to Pixnivo's privacy architecture, barcode rendering, vector generation, and validation occur 100% locally within your browser using JavaScript and HTML5 Canvas. Your proprietary SKU identifiers, customer names, and product numbers are never transmitted to or logged on remote servers.</p>
-          </div>
+        <div class="px-faq-list" style="margin-top:14px;">
+          <details class="px-faq-item">
+            <summary>How do I obtain a legal GS1 Company Prefix for retail barcodes?</summary>
+            <p class="px-faq-a">Official GTINs and UPCs for major retail channels (Amazon, Walmart, Target) must be licensed directly from your national GS1 organization (such as GS1 US or GS1 UK). Once assigned, enter your prefix in AIDC Studio to generate compliant sequential codes.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>What is the difference between UPC-A and EAN-13?</summary>
+            <p class="px-faq-a">UPC-A is a 12-digit retail standard used primarily in the US and Canada, while EAN-13 is a 13-digit standard used worldwide. Prepending a leading zero converts UPC-A to an equivalent EAN-13, and modern scanners read both.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>How does bulk CSV or Excel barcode generation work?</summary>
+            <p class="px-faq-a">Upload a CSV or Excel (.xlsx) spreadsheet containing SKU, Product Name, and Barcode/GTIN columns. The browser batch processor validates checksums, renders every barcode locally, and bundles them into an organized ZIP archive.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Which export formats are best for commercial packaging print?</summary>
+            <p class="px-faq-a">Export as vector SVG or high-resolution PDF for offset, flexo, or label printing so bars scale cleanly without pixelation. PNG works well for digital previews and thermal label templates.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Are my product SKUs or generated barcodes uploaded to a server?</summary>
+            <p class="px-faq-a">No. Barcode rendering, vector export, and check-digit validation run 100% locally in your browser using JavaScript and Canvas. Your SKUs and GTINs never leave your device.</p>
+          </details>
+          <details class="px-faq-item">
+            <summary>Why will a scanner fail to read a red or low-contrast barcode?</summary>
+            <p class="px-faq-a">Laser scanners use red light (~660 nm), so red or orange bars reflect light like white paper. Always print dark black, navy, or dark green bars on a clean white background with an adequate quiet zone margin.</p>
+          </details>
         </div>
       </article>
     </section>

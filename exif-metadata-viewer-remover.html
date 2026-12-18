@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EXIF Metadata Viewer &amp; Remover Free Online | Pixnivo</title>
-  <meta name="description" content="View hidden photo metadata, check camera settings and GPS location, and remove private EXIF information from images for free with Pixnivo. No signup or uploads required." />
+  <meta name="description" content="View hidden photo metadata, check camera settings and GPS location, and remove private EXIF data locally for free with Pixnivo. Zero uploads." />
   <link rel="canonical" href="https://pixnivo.app/exif-metadata-viewer-remover" />
   <meta name="theme-color" content="#fafafa" />
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pixnivo.app/exif-metadata-viewer-remover" />
   <meta property="og:title" content="EXIF Metadata Viewer &amp; Remover Free Online | Pixnivo" />
-  <meta property="og:description" content="View hidden photo metadata, check camera settings and GPS location, and remove private EXIF information from images for free with Pixnivo. No signup or uploads required." />
+  <meta property="og:description" content="View hidden photo metadata, check camera settings and GPS location, and remove private EXIF data locally for free with Pixnivo. Zero uploads." />
   <meta property="og:image" content="https://pixnivo.app/assets/og-image.png" />
 
   <!-- Twitter Card -->
@@ -129,6 +129,22 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What is EXIF metadata in a photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EXIF (Exchangeable Image File Format) is hidden header information embedded by cameras and smartphones—including camera make and model, lens, ISO, aperture, shutter speed, capture timestamp, and optional GPS coordinates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can EXIF metadata reveal my home or photo location?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If location services were enabled on your phone or camera, the photo's GPS tags can pinpoint the exact street or building where the photo was taken. PIXNIVO highlights detected GPS data and lets you strip it before sharing."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Are my photos uploaded to a server when I inspect or remove EXIF metadata?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -145,18 +161,18 @@
           },
           {
             "@type": "Question",
-            "name": "Which image formats are supported?",
+            "name": "Can I remove only GPS coordinates while keeping camera settings?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can inspect metadata in JPG/JPEG, PNG, WebP, TIFF, and HEIC/HEIF files. Lossless in-browser metadata removal is supported for JPEG (full or selective removal), PNG, and WebP."
+              "text": "Yes. For JPEG images, uncheck Remove All and select only GPS Location Information, Camera Information, Date & Time, Software, or Other EXIF fields before downloading."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I remove only GPS coordinates while keeping camera settings?",
+            "name": "Which image formats are supported for viewing and removal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. For JPEG images, you can uncheck Remove All and select only GPS Location Information, Camera Information, Date & Time, Software, or Other EXIF fields before downloading."
+              "text": "You can inspect metadata in JPG/JPEG, PNG, WebP, TIFF, and HEIC/HEIF files. Lossless in-browser metadata removal is supported for JPEG (full or selective removal), PNG, and WebP."
             }
           }
         ]
@@ -343,22 +359,30 @@
     <!-- FAQs -->
     <section class="exif-faq-section" aria-label="Frequently asked questions">
       <h2>Frequently Asked Questions</h2>
-      <div class="exif-faq-list">
-        <details class="exif-faq-item">
-          <summary>Are my photos uploaded to a server when I inspect or remove EXIF metadata?</summary>
-          <p>No. All metadata reading and stripping happens directly inside your browser using local JavaScript. Your images, GPS coordinates, and cleaned files are never sent to a remote server or third-party API.</p>
+      <div class="px-faq-list">
+        <details class="px-faq-item">
+          <summary>What is EXIF metadata in a photo?</summary>
+          <p class="px-faq-a">EXIF (Exchangeable Image File Format) is hidden header information embedded by smartphones and digital cameras—including device model, lens, ISO, aperture, shutter speed, timestamps, and optional GPS coordinates.</p>
         </details>
-        <details class="exif-faq-item">
+        <details class="px-faq-item">
+          <summary>Can EXIF metadata reveal my exact location?</summary>
+          <p class="px-faq-a">Yes. When camera location tagging is turned on, GPS latitude and longitude stored in the photo can pinpoint the exact house, office, or street where the picture was taken. PIXNIVO flags exposed GPS data and lets you strip it cleanly.</p>
+        </details>
+        <details class="px-faq-item">
+          <summary>How do I remove only GPS information while keeping camera settings?</summary>
+          <p class="px-faq-a">For JPEG photos, uncheck "Remove all removable metadata," leave "GPS location information" checked, and click Remove Selected Metadata. PIXNIVO removes the GPS block losslessly and verifies that no coordinates remain.</p>
+        </details>
+        <details class="px-faq-item">
           <summary>Does removing EXIF data reduce my photo's image quality?</summary>
-          <p>No. For JPEG, PNG, and WebP files, PIXNIVO removes only the metadata segments or chunks without decoding or re-compressing image pixels. Your original resolution, sharpness, transparency, and animation frames remain intact.</p>
+          <p class="px-faq-a">No. For JPEG, PNG, and WebP files, PIXNIVO removes only the metadata segments or chunks without decoding or re-compressing image pixels. Your original resolution, sharpness, transparency, and animation frames remain intact.</p>
         </details>
-        <details class="exif-faq-item">
+        <details class="px-faq-item">
+          <summary>Are my photos uploaded to a server when I inspect or clean them?</summary>
+          <p class="px-faq-a">No. All metadata reading, stripping, and post-removal verification happen locally inside your browser using JavaScript. Your images and GPS coordinates never leave your device.</p>
+        </details>
+        <details class="px-faq-item">
           <summary>Which image formats are supported for viewing and removal?</summary>
-          <p>You can view metadata in JPG/JPEG, PNG, WebP, TIFF, and HEIC/HEIF files. Lossless in-browser removal is supported for JPEG (both full and category-by-category selective removal), PNG, and WebP. TIFF and HEIC files can be inspected here without silent format conversion.</p>
-        </details>
-        <details class="exif-faq-item">
-          <summary>Why do some photos show "Not available" for GPS or camera fields?</summary>
-          <p>Many messaging apps, social platforms, and screenshots strip EXIF metadata automatically—or location services may have been disabled on the camera. PIXNIVO reports "Not available" whenever a field is genuinely absent.</p>
+          <p class="px-faq-a">You can inspect metadata in JPG/JPEG, PNG, WebP, TIFF, and HEIC/HEIF files. Lossless in-browser removal is supported for JPEG (both full and selective category removal), PNG, and WebP. TIFF and HEIC can be inspected locally without silent format conversion.</p>
         </details>
       </div>
     </section>
