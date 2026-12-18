@@ -32,6 +32,7 @@ http://admin.pixnivo.app               /admin.html                              
 /ocr                                   /ai-ocr.html                             200
 # AIDC Studio (Automatic Identification & Data Capture) & Barcode Redirection
 /aidc-studio                            /aidc-studio.html                        200
+/exif-metadata-viewer-remover           /exif-metadata-viewer-remover.html       200
 /barcode-tools                          /aidc-studio                             301!
 /barcode-tools.html                     /aidc-studio                             301!
 /image-upscaler                        /image-upscaler.html                     200

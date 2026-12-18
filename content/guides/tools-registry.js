@@ -9,7 +9,8 @@ module.exports = {
     { id: 'pdf-converters', name: 'PDF Converters', description: 'Convert between PDF, Word, Excel, PowerPoint, JPG, HTML, scans, and Markdown.' },
     { id: 'pdf-edit-ai', name: 'PDF Edit, Sign & AI', description: 'Edit text, sign contracts, add watermarks, repair files, run OCR, and summarize PDFs.' },
     { id: 'ai-ocr', name: 'AI OCR', description: 'Extract editable text from images, scans, receipts, and multi-page PDFs.' },
-    { id: 'barcode-qr', name: 'Barcode & QR Tools', description: 'Generate retail, logistics, GS1, and QR barcodes individually or in bulk.' }
+    { id: 'barcode-qr', name: 'Barcode & QR Tools', description: 'Generate retail, logistics, GS1, and QR barcodes individually or in bulk.' },
+    { id: 'exif-privacy', name: 'EXIF & Privacy Tools', description: 'Inspect camera settings, GPS coordinates, and strip private EXIF metadata locally.' }
   ],
   tools: {
     // --- IMAGE TOOLS ---
@@ -62,6 +63,16 @@ module.exports = {
       ctaLabel: 'Launch Photo Studio Pro',
       pageGroup: 'photo-editor',
       summary: 'Full multi-layer browser photo editor with masks, selections, brushes, retouching, filters, and typography.'
+    },
+    'exif-metadata-viewer-remover': {
+      id: 'exif-metadata-viewer-remover',
+      name: 'EXIF Metadata Viewer & Remover',
+      category: 'EXIF & Privacy Tools',
+      categoryId: 'exif-privacy',
+      url: '/exif-metadata-viewer-remover',
+      ctaLabel: 'Open EXIF Viewer & Remover',
+      pageGroup: 'exif-metadata-viewer-remover',
+      summary: 'Inspect camera settings, timestamps, and GPS coordinates, and remove private EXIF metadata losslessly in your browser.'
     },
 
     // --- PDF ORGANIZE & SECURITY ---
