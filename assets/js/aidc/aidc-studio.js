@@ -454,8 +454,33 @@
     const fileInput = $('batchFileInput');
     const dropZone = $('batchDropZone');
     const btnProcess = $('btnProcessBatch');
+    const pasteInput = $('batchPasteInput');
+    const pasteCount = $('batchPasteCount');
+    const btnSample = $('btnBatchInsertSample');
 
     if (!fileInput || !dropZone) return;
+
+    let selectedBatchFile = null;
+
+    function getPastedLines() {
+      if (!pasteInput) return [];
+      return pasteInput.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    }
+
+    function syncBatchBtn() {
+      const lines = getPastedLines();
+      if (pasteCount) {
+        pasteCount.textContent = lines.length ? `(${lines.length} value${lines.length === 1 ? '' : 's'})` : '';
+      }
+      btnProcess.disabled = !selectedBatchFile && lines.length === 0;
+    }
+
+    pasteInput?.addEventListener('input', syncBatchBtn);
+    btnSample?.addEventListener('click', () => {
+      if (!pasteInput) return;
+      pasteInput.value = 'https://pixnivo.app\nPIXNIVO-PRO-2026\n1234567890';
+      syncBatchBtn();
+    });
 
     dropZone.onclick = () => fileInput.click();
     dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); };
@@ -473,25 +498,87 @@
       if (fileInput.files.length) handleBatchFileSelected(fileInput.files[0]);
     };
 
-    let selectedBatchFile = null;
     function handleBatchFileSelected(file) {
       selectedBatchFile = file;
       $('batchFileName').textContent = file.name;
       $('batchFileSize').textContent = `(${Math.round(file.size / 1024)} KB)`;
       $('batchFileDetails').hidden = false;
-      btnProcess.disabled = false;
+      syncBatchBtn();
+    }
+
+    async function runClientSideBatch(lines, sym) {
+      const items = [];
+      let valid = 0, invalid = 0;
+      const canZip = typeof window.JSZip !== 'undefined';
+      const zip = canZip ? new window.JSZip() : null;
+
+      for (let i = 0; i < lines.length; i++) {
+        const val = lines[i];
+        let status = 'valid';
+        try {
+          if (typeof window.bwipjs !== 'undefined') {
+            const c = document.createElement('canvas');
+            window.bwipjs.toCanvas(c, {
+              bcid: sym,
+              text: val,
+              scale: 3,
+              height: sym === 'qrcode' || sym === 'datamatrix' ? 30 : 12,
+              includetext: sym !== 'qrcode' && sym !== 'datamatrix'
+            });
+            if (zip) {
+              const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+              const safeName = val.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40) || `code_${i + 1}`;
+              zip.file(`${String(i + 1).padStart(3, '0')}_${safeName}.png`, blob);
+            }
+          }
+          valid++;
+        } catch (e) {
+          status = 'invalid';
+          invalid++;
+        }
+        items.push({ row: i + 1, title: `Item ${i + 1}`, sku: `ROW-${i + 1}`, payload: val, status });
+      }
+
+      const tbody = $('batchTableBody');
+      tbody.innerHTML = items.map(r => `
+        <tr>
+          <td>${r.row}</td>
+          <td>${r.title}</td>
+          <td><code>${r.sku}</code></td>
+          <td><code>${r.payload}</code></td>
+          <td><span class="badge ${r.status === 'valid' ? 'badge-success' : 'badge-danger'}">${r.status.toUpperCase()}</span></td>
+        </tr>
+      `).join('');
+
+      $('batchResultsCard').hidden = false;
+      $('batchSummaryCounts').textContent = `Total: ${items.length} | Valid: ${valid} | Warnings: 0 | Invalid: ${invalid}`;
+
+      if (zip && valid > 0) {
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const btnZip = $('btnDownloadBatchZip');
+        btnZip.hidden = false;
+        btnZip.onclick = () => P.downloadBlob(zipBlob, `aidc_bulk_${Date.now()}.zip`);
+      }
+      P.toast(`Bulk batch complete! Processed ${items.length} values locally`, { type: 'success' });
     }
 
     btnProcess.onclick = async () => {
-      if (!selectedBatchFile) return;
+      const pasted = getPastedLines();
+      let fileToSend = selectedBatchFile;
+      if (!fileToSend && pasted.length > 0) {
+        const csvLines = ['Payload', ...pasted.map(v => `"${v.replace(/"/g, '""')}"`)];
+        fileToSend = new File([csvLines.join('\n')], 'pasted_bulk.csv', { type: 'text/csv' });
+      }
+      if (!fileToSend) return;
 
       btnProcess.disabled = true;
       $('batchProgress').hidden = false;
-      $('batchStatusText').textContent = 'Uploading and processing batch…';
+      $('batchStatusText').textContent = 'Processing bulk batch…';
 
+      const sym = $('batchDefaultSym').value;
       const formData = new FormData();
-      formData.append('file', selectedBatchFile);
-      formData.append('default_symbology', $('batchDefaultSym').value);
+      formData.append('file', fileToSend);
+      formData.append('default_symbology', sym);
 
       try {
         const resp = await fetch('/api/v1/aidc/batch/process', {
@@ -499,10 +586,9 @@
           body: formData
         });
 
-        if (!resp.ok) throw new Error('Batch processing failed on server');
+        if (!resp.ok) throw new Error('Backend batch unavailable');
         const data = await resp.json();
 
-        // Render preview table
         const tbody = $('batchTableBody');
         tbody.innerHTML = (data.items || []).map(r => `
           <tr>
@@ -517,7 +603,6 @@
         $('batchResultsCard').hidden = false;
         $('batchSummaryCounts').textContent = `Total: ${data.total_records} | Valid: ${data.valid_count} | Warnings: ${data.warning_count} | Invalid: ${data.invalid_count}`;
 
-        // Set up ZIP download button
         if (data.zip_base64) {
           const btnZip = $('btnDownloadBatchZip');
           btnZip.hidden = false;
@@ -535,9 +620,19 @@
 
         P.toast(`Batch complete! Processed ${data.total_records} rows`, { type: 'success' });
       } catch (err) {
-        P.toast(err.message, { type: 'error' });
+        // Seamless client-side fallback for pasted values or CSV text
+        let fallbackLines = pasted;
+        if (!fallbackLines.length && selectedBatchFile && /\.csv$|\.txt$/i.test(selectedBatchFile.name)) {
+          const txt = await selectedBatchFile.text();
+          fallbackLines = txt.split(/\r?\n/).map(l => l.split(',')[0].replace(/^"|"$/g, '').trim()).filter((l, i) => l && !(i === 0 && /^(payload|sku|gtin|code|value|data)$/i.test(l)));
+        }
+        if (fallbackLines.length) {
+          await runClientSideBatch(fallbackLines, sym);
+        } else {
+          P.toast(err.message, { type: 'error' });
+        }
       } finally {
-        btnProcess.disabled = false;
+        syncBatchBtn();
         $('batchProgress').hidden = true;
       }
     };

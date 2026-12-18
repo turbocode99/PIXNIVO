@@ -427,7 +427,7 @@
         <button class="aidc-tab-btn" data-tab="dashboard" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</button>
         <button class="aidc-tab-btn active" data-tab="studio" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg>Barcode Studio</button>
         <button class="aidc-tab-btn" data-tab="identifiers" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Identifiers (GTIN / UUID)</button>
-        <button class="aidc-tab-btn" data-tab="batch" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Batch Generator</button>
+        <button class="aidc-tab-btn" data-tab="batch" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Bulk / Batch Generator</button>
         <button class="aidc-tab-btn" data-tab="templates" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Templates</button>
         <button class="aidc-tab-btn" data-tab="history" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Library</button>
         <button class="aidc-tab-btn" data-tab="api" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>API Playground</button>
@@ -674,10 +674,21 @@
         <div class="studio-card active">
           <div class="studio-header">
             <div>
-              <h2 id="batchTitle">High-Throughput Batch Generator</h2>
-              <p>Import CSV or Excel files with thousands of SKUs and download a complete ZIP archive with an audit log.</p>
+              <h2 id="batchTitle">Bulk &amp; High-Throughput Batch Generator</h2>
+              <p>Paste multiple values one per line or import a CSV / Excel file with thousands of SKUs, then download a complete ZIP archive.</p>
             </div>
-            <span class="badge badge-brand">CSV &amp; Excel</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-sm btn-ghost" href="/barcode-tools" style="text-decoration:none;">Quick Bulk Barcode Tool &rarr;</a>
+              <span class="badge badge-brand">Paste &middot; CSV &middot; Excel</span>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <label for="batchPasteInput" style="margin:0;">Paste values (one barcode per line) <span id="batchPasteCount" class="hint" style="margin-left:6px;"></span></label>
+              <button type="button" id="btnBatchInsertSample" class="btn btn-sm btn-ghost" style="height:28px; padding:0 10px; font-size:0.78rem;">Insert Sample</button>
+            </div>
+            <textarea id="batchPasteInput" rows="4" placeholder="https://pixnivo.app&#10;PIXNIVO-PRO-2026&#10;1234567890" style="width:100%; font-family:var(--font-mono, monospace); font-size:0.88rem;"></textarea>
           </div>
 
           <div class="dropzone" id="batchDropZone" style="cursor: pointer;">
@@ -1075,7 +1086,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/aidc/aidc-studio.js"></script>
+  <script src="/assets/js/aidc/aidc-studio.js?v=20261218_bulk"></script>
 </body>
 </html>
 
