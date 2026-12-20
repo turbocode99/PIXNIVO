@@ -15,6 +15,10 @@ sudo bash -c 'if ! grep -q "client_max_body_size 50M;" /etc/nginx/nginx.conf; th
 sudo systemctl restart nginx
 
 # Automatically notify IndexNow for changed/new/deleted canonical URLs only (non-fatal)
-if [ -n "$PREV_REV" ] && [ -n "$CURR_REV" ] && [ "$PREV_REV" != "$CURR_REV" ] && command -v node >/dev/null 2>&1; then
-  node scripts/submit_indexnow.js --diff "$PREV_REV" "$CURR_REV" || echo "[IndexNow] Non-fatal submission notice"
+if [ -n "$PREV_REV" ] && [ -n "$CURR_REV" ] && [ "$PREV_REV" != "$CURR_REV" ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/submit_indexnow.js --diff "$PREV_REV" "$CURR_REV" || echo "[IndexNow] Non-fatal submission notice"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 scripts/submit_indexnow.py --diff "$PREV_REV" "$CURR_REV" || echo "[IndexNow] Non-fatal submission notice"
+  fi
 fi

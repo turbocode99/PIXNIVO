@@ -863,7 +863,7 @@
           const blob = new Blob([await doc.save()], { type: 'application/pdf' });
           const name = `${P.baseName(currentFile.name)}-rotated.pdf`;
           P.downloadBlob(blob, name);
-          showResult(res, 'Rotated successfully', `All pages rotated by ${angle}°.`);
+          showResult(res, 'Rotated successfully', `All pages rotated by ${angle}°.`, { blob, filename: name, actionLabel: 'Download Rotated PDF' });
         } catch (e) {
           P.toast(`Rotate failed: ${e.message}`, { type: 'error' });
         } finally {
@@ -910,7 +910,7 @@
           const blob = new Blob([await doc.save()], { type: 'application/pdf' });
           const name = `${P.baseName(currentFile.name)}-cropped.pdf`;
           P.downloadBlob(blob, name);
-          showResult(res, 'Crop complete', `Applied ${m}pt margin crop across all pages.`);
+          showResult(res, 'Crop complete', `Applied ${m}pt margin crop across all pages.`, { blob, filename: name, actionLabel: 'Download Cropped PDF' });
         } catch (e) {
           P.toast(`Crop failed: ${e.message}`, { type: 'error' });
         } finally {
@@ -1084,10 +1084,10 @@
           if (outBlob.size < currentFile.size) {
             P.downloadBlob(outBlob, name);
             const pct = Math.round((1 - outBlob.size / currentFile.size) * 100);
-            showResult(res, `${pct}% Smaller!`, `${P.formatBytes(currentFile.size)} → ${P.formatBytes(outBlob.size)}`);
+            showResult(res, `${pct}% Smaller!`, `${P.formatBytes(currentFile.size)} → ${P.formatBytes(outBlob.size)}`, { blob: outBlob, filename: name, actionLabel: 'Download Compressed PDF' });
           } else {
             P.downloadBlob(outBlob, name);
-            showResult(res, 'Optimized Document', `Size: ${P.formatBytes(outBlob.size)} (Original was already optimal).`);
+            showResult(res, 'Optimized Document', `Size: ${P.formatBytes(outBlob.size)} (Original was already optimal).`, { blob: outBlob, filename: name, actionLabel: 'Download PDF' });
           }
         } catch (e) {
           endProgress(prog);
@@ -2094,10 +2094,6 @@
         if (goBtn) goBtn.disabled = images.length === 0;
         hideResult(res);
       }
-
-      res?.querySelector('[data-redownload]')?.addEventListener('click', () => {
-        if (lastBlob) P.downloadBlob(lastBlob, lastName);
-      });
 
       goBtn?.addEventListener('click', async () => {
         if (!images.length) return;
