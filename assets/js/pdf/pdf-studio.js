@@ -136,6 +136,16 @@
       this.initSearch();
       this.initTools();
 
+      // Standalone dedicated 1-tool page mode (e.g. /merge-pdf, /split-pdf)
+      const standaloneStage = !$('toolsCatalogSection')
+        ? document.querySelector('.pdf-workspace-view[id^="stage-"]')
+        : null;
+      if (standaloneStage) {
+        standaloneStage.classList.add('active');
+        this.activeTool = standaloneStage.id.replace(/^stage-/, '');
+        return;
+      }
+
       // Check URL hash (#merge) or legacy query param (?tab=merge) for direct tool deep link
       const params = new URLSearchParams(window.location.search);
       const queryTab = (params.get('tab') || '').trim();
@@ -157,7 +167,11 @@
     showCatalog() {
       const cat = $('toolsCatalogSection');
       const ws = $('workspaceSection');
-      if (cat) cat.hidden = false;
+      if (!cat) {
+        window.location.href = '/pdf-tools';
+        return;
+      }
+      cat.hidden = false;
       if (ws) ws.hidden = true;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -208,9 +222,13 @@
         });
       });
 
-      // Tool card clicks
+      // Tool card clicks — allow direct navigation when card links to a dedicated /<slug> tool page
       cards.forEach(card => {
         card.addEventListener('click', (e) => {
+          const href = card.getAttribute('href') || '';
+          if (card.tagName === 'A' && href.startsWith('/') && !href.startsWith('/pdf-tools#')) {
+            return; // navigate directly to dedicated tool page
+          }
           e.preventDefault();
           const tool = card.dataset.tool;
           this.openTool(tool);

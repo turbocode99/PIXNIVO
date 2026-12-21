@@ -56,3 +56,41 @@ http://admin.pixnivo.app               /admin.html                              
 /photos-too-large-for-email         /photos-too-large-for-email.html         200
 /passport-size-photo-at-home        /passport-size-photo-at-home.html        200
 /resolution-dpi-file-size-explained /resolution-dpi-file-size-explained.html 200
+
+# Dedicated Tool Pages
+/compress-image                       /compress-image.html                   200
+/quick-photo-editor                   /quick-photo-editor.html               200
+/remove-background                    /remove-background.html                200
+/merge-pdf                            /merge-pdf.html                        200
+/split-pdf                            /split-pdf.html                        200
+/organize-pdf                         /organize-pdf.html                     200
+/rotate-pdf                           /rotate-pdf.html                       200
+/crop-pdf                             /crop-pdf.html                         200
+/compare-pdf                          /compare-pdf.html                      200
+/compress-pdf                         /compress-pdf.html                     200
+/protect-pdf                          /protect-pdf.html                      200
+/unlock-pdf                           /unlock-pdf.html                       200
+/redact-pdf                           /redact-pdf.html                       200
+/pdf-to-pdfa                          /pdf-to-pdfa.html                      200
+/pdf-to-word                          /pdf-to-word.html                      200
+/pdf-to-powerpoint                    /pdf-to-powerpoint.html                200
+/pdf-to-excel                         /pdf-to-excel.html                     200
+/word-to-pdf                          /word-to-pdf.html                      200
+/powerpoint-to-pdf                    /powerpoint-to-pdf.html                200
+/excel-to-pdf                         /excel-to-pdf.html                     200
+/pdf-to-jpg                           /pdf-to-jpg.html                       200
+/jpg-to-pdf                           /jpg-to-pdf.html                       200
+/html-to-pdf                          /html-to-pdf.html                      200
+/scan-to-pdf                          /scan-to-pdf.html                      200
+/pdf-to-markdown                      /pdf-to-markdown.html                  200
+/edit-pdf                             /edit-pdf.html                         200
+/sign-pdf                             /sign-pdf.html                         200
+/watermark-pdf                        /watermark-pdf.html                    200
+/add-page-numbers-pdf                 /add-page-numbers-pdf.html             200
+/fill-pdf-forms                       /fill-pdf-forms.html                   200
+/repair-pdf                           /repair-pdf.html                       200
+/ocr-pdf                              /ocr-pdf.html                          200
+/images-to-pdf                        /images-to-pdf.html                    200
+/ai-pdf-summarizer                    /ai-pdf-summarizer.html                200
+/ai-pdf-translator                    /ai-pdf-translator.html                200
+# End Dedicated Tool Pages

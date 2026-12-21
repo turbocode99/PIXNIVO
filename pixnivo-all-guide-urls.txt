@@ -124,6 +124,10 @@ https://pixnivo.app/guides/how-to-validate-and-fix-gtin-check-digits/
 https://pixnivo.app/guides/how-to-export-vector-svg-and-pdf-barcodes/
 https://pixnivo.app/guides/how-to-generate-gs1-digital-links-and-uuids/
 https://pixnivo.app/guides/batch-csv-barcode-workflows-for-warehouses/
+https://pixnivo.app/guides/what-is-exif-data-in-photos/
+https://pixnivo.app/guides/how-to-remove-exif-metadata-from-photos/
+https://pixnivo.app/guides/how-to-check-photo-location-and-camera-settings-exif/
+https://pixnivo.app/guides/exif-vs-iptc-vs-xmp-image-metadata/
 https://pixnivo.app/upscale-image-without-blur
 https://pixnivo.app/image-quality-checklist
 https://pixnivo.app/convert-photos-to-pdf

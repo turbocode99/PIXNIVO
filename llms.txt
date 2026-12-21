@@ -22,40 +22,40 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 
 ### Image Tools
 
-- [Image Compressor](https://pixnivo.app/?tab=compress): Compress JPG, PNG, and WebP images privately in your browser with quality and format controls.
-- [Quick Photo Editor](https://pixnivo.app/?tab=edit): Crop, resize, rotate, flip, and adjust brightness, contrast, and saturation directly in your browser.
-- [AI Background Remover](https://pixnivo.app/?tab=bg): Remove image backgrounds on your device with AI segmentation and apply transparent or solid backdrops.
+- [Image Compressor](https://pixnivo.app/compress-image): Compress JPG, PNG, and WebP images privately in your browser with quality and format controls.
+- [Quick Photo Editor](https://pixnivo.app/quick-photo-editor): Crop, resize, rotate, flip, and adjust brightness, contrast, and saturation directly in your browser.
+- [AI Background Remover](https://pixnivo.app/remove-background): Remove image backgrounds on your device with AI segmentation and apply transparent or solid backdrops.
 - [Image Upscaler & Enhancer](https://pixnivo.app/image-upscaler): Enlarge images 1x, 2x, 3x, or 4x with clean resampling, edge sharpening, and live before/after slider.
 - [Photo Studio Pro](https://pixnivo.app/photo-editor): Full multi-layer browser photo editor with masks, selections, brushes, retouching, filters, and typography.
 
 ### PDF Organize & Security
 
-- [Merge PDF](https://pixnivo.app/pdf-tools#merge): Combine multiple PDF documents into a single ordered file privately in your browser.
-- [Split PDF](https://pixnivo.app/pdf-tools#split): Extract specific page ranges or split a PDF into individual single-page documents.
-- [Organize, Rotate, Crop & Compare PDF](https://pixnivo.app/pdf-tools#organize): Reorder, delete, rotate, crop margins, or visually compare pages across PDF documents.
-- [Compress PDF](https://pixnivo.app/pdf-tools#compress): Shrink large PDF file sizes for email, portals, and archiving while keeping text readable.
-- [Protect & Unlock PDF](https://pixnivo.app/pdf-tools#protect): Add password encryption to sensitive PDFs or unlock authorized password-protected files.
-- [Redact PDF](https://pixnivo.app/pdf-tools#redact): Permanently black out and strip confidential text or regions from PDF pages.
-- [PDF to PDF/A Converter](https://pixnivo.app/pdf-tools#pdfa): Convert standard PDFs into ISO-standardized PDF/A format for long-term archival compliance.
+- [Merge PDF](https://pixnivo.app/merge-pdf): Combine multiple PDF documents into a single ordered file privately in your browser.
+- [Split PDF](https://pixnivo.app/split-pdf): Extract specific page ranges or split a PDF into individual single-page documents.
+- [Organize, Rotate, Crop & Compare PDF](https://pixnivo.app/organize-pdf): Reorder, delete, rotate, crop margins, or visually compare pages across PDF documents.
+- [Compress PDF](https://pixnivo.app/compress-pdf): Shrink large PDF file sizes for email, portals, and archiving while keeping text readable.
+- [Protect & Unlock PDF](https://pixnivo.app/protect-pdf): Add password encryption to sensitive PDFs or unlock authorized password-protected files.
+- [Redact PDF](https://pixnivo.app/redact-pdf): Permanently black out and strip confidential text or regions from PDF pages.
+- [PDF to PDF/A Converter](https://pixnivo.app/pdf-to-pdfa): Convert standard PDFs into ISO-standardized PDF/A format for long-term archival compliance.
 
 ### PDF Converters
 
-- [PDF to Word, Excel & PowerPoint](https://pixnivo.app/pdf-tools#pdf2word): Convert PDF documents into editable Word (.docx), Excel (.xlsx), or PowerPoint (.pptx) files.
-- [Word, Excel & PowerPoint to PDF](https://pixnivo.app/pdf-tools#word2pdf): Turn Word documents, Excel spreadsheets, and PowerPoint decks into clean, portable PDFs.
-- [PDF to JPG](https://pixnivo.app/pdf-tools#pdf2jpg): Render PDF pages as crisp high-resolution JPG images for presentations, web, or sharing.
-- [JPG & Images to PDF](https://pixnivo.app/pdf-tools#jpg2pdf): Combine JPG, PNG, and WebP photos into a properly sized, ordered multi-page PDF.
-- [HTML to PDF](https://pixnivo.app/pdf-tools#html2pdf): Convert HTML markup and styled web layouts into clean printable PDF documents.
-- [Scan to PDF](https://pixnivo.app/pdf-tools#scan2pdf): Turn phone camera captures and paper scans into crisp, deskewed PDF documents.
-- [PDF to Markdown](https://pixnivo.app/pdf-tools#pdf2md): Extract structured Markdown text from PDFs for docs, wikis, Git repositories, and AI workflows.
+- [PDF to Word, Excel & PowerPoint](https://pixnivo.app/pdf-to-word): Convert PDF documents into editable Word (.docx), Excel (.xlsx), or PowerPoint (.pptx) files.
+- [Word, Excel & PowerPoint to PDF](https://pixnivo.app/word-to-pdf): Turn Word documents, Excel spreadsheets, and PowerPoint decks into clean, portable PDFs.
+- [PDF to JPG](https://pixnivo.app/pdf-to-jpg): Render PDF pages as crisp high-resolution JPG images for presentations, web, or sharing.
+- [JPG & Images to PDF](https://pixnivo.app/jpg-to-pdf): Combine JPG, PNG, and WebP photos into a properly sized, ordered multi-page PDF.
+- [HTML to PDF](https://pixnivo.app/html-to-pdf): Convert HTML markup and styled web layouts into clean printable PDF documents.
+- [Scan to PDF](https://pixnivo.app/scan-to-pdf): Turn phone camera captures and paper scans into crisp, deskewed PDF documents.
+- [PDF to Markdown](https://pixnivo.app/pdf-to-markdown): Extract structured Markdown text from PDFs for docs, wikis, Git repositories, and AI workflows.
 
 ### PDF Edit, Sign & AI
 
-- [Edit PDF](https://pixnivo.app/pdf-tools#edit): Add text annotations, drawings, shapes, and highlights directly onto PDF pages.
-- [Sign PDF](https://pixnivo.app/pdf-tools#sign): Draw, type, or upload your signature and place it accurately onto contracts and forms.
-- [Watermark & Page Numbers PDF](https://pixnivo.app/pdf-tools#watermark): Stamp text watermarks and automatic page numbering across multi-page PDF documents.
-- [Fill Forms & Repair PDF](https://pixnivo.app/pdf-tools#forms): Complete interactive PDF form fields or rebuild damaged and unreadable PDF structures.
-- [OCR PDF](https://pixnivo.app/pdf-tools#ocr): Run optical character recognition on scanned PDFs to extract selectable, searchable text.
-- [AI Summarize & Translate PDF](https://pixnivo.app/pdf-tools#summarize): Generate concise summaries or translate PDF content into other languages directly in PIXNIVO.
+- [Edit PDF](https://pixnivo.app/edit-pdf): Add text annotations, drawings, shapes, and highlights directly onto PDF pages.
+- [Sign PDF](https://pixnivo.app/sign-pdf): Draw, type, or upload your signature and place it accurately onto contracts and forms.
+- [Watermark & Page Numbers PDF](https://pixnivo.app/watermark-pdf): Stamp text watermarks and automatic page numbering across multi-page PDF documents.
+- [Fill Forms & Repair PDF](https://pixnivo.app/fill-pdf-forms): Complete interactive PDF form fields or rebuild damaged and unreadable PDF structures.
+- [OCR PDF](https://pixnivo.app/ocr-pdf): Run optical character recognition on scanned PDFs to extract selectable, searchable text.
+- [AI Summarize & Translate PDF](https://pixnivo.app/ai-pdf-summarizer): Generate concise summaries or translate PDF content into other languages directly in PIXNIVO.
 
 ### AI OCR
 
