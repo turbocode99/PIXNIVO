@@ -69,7 +69,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
   <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
@@ -352,13 +353,16 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
+        "isAccessibleForFree": true,
+        "featureList": "100% free, no signup required, no watermarks, fast browser-based tool",
     "name": "PIXNIVO AIDC Studio",
     "url": "https://pixnivo.app/aidc-studio",
     "description": "Generate, validate, and export 25+ linear and 2D barcodes, GS1 Digital Links, and GTINs in bulk. Export high-res vector PDF, SVG, PNG, Word, and Excel.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "offers": {
+        "availability": "https://schema.org/InStock",
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"

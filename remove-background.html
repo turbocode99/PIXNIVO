@@ -76,7 +76,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
   <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
@@ -145,12 +146,14 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
+      "@type": "SoftwareApplication",
       "name": "PIXNIVO AI Background Remover",
       "url": "https://pixnivo.app/remove-background",
       "description": "Erase photo backgrounds automatically with on-device AI. Download crisp transparent PNGs or swap in solid & blurred backdrops — 100% free, no uploads.",
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All",
+      "operatingSystem": "Web, Windows, macOS, Android, iOS, iPadOS",
+      "isAccessibleForFree": true,
+      "featureList": "100% free, no signup required, no watermarks, fast browser-based tool",
       "offers": {
         "@type": "Offer",
         "price": "0",

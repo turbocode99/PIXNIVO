@@ -196,12 +196,14 @@ function renderToolPage(tool, stageHtml, bySlug) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebApplication',
+        '@type': 'SoftwareApplication',
         name: `PIXNIVO ${tool.name}`,
         url: canonical,
         description: tool.description,
         applicationCategory: isPdf ? 'BusinessApplication' : 'MultimediaApplication',
-        operatingSystem: 'All',
+        operatingSystem: 'Web, Windows, macOS, Android, iOS, iPadOS',
+        isAccessibleForFree: true,
+        featureList: '100% free, no signup required, no watermarks, fast browser-based tool',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         publisher: { '@type': 'Organization', name: 'PIXNIVO', url: `${SITE_ORIGIN}/` }
       },
@@ -327,7 +329,8 @@ function renderToolPage(tool, stageHtml, bySlug) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
 ${extraCss}  <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
@@ -492,6 +495,7 @@ function updateRedirects(slugs) {
   txt = txt.replace(/\r?\n?# Dedicated Tool Pages[\s\S]*?# End Dedicated Tool Pages\r?\n?/g, '\n');
   const block = [
     '# Dedicated Tool Pages',
+    '/exif-viewer-remover                 /exif-metadata-viewer-remover           301!',
     ...slugs.map(slug => `/${slug.padEnd(36)} /${slug}.html`.padEnd(76) + ' 200'),
     '# End Dedicated Tool Pages'
   ].join('\n');

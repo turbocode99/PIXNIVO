@@ -15,7 +15,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/editor.css?v=20261218_nav" />
@@ -35,13 +36,16 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
+        "isAccessibleForFree": true,
+        "featureList": "100% free, no signup required, no watermarks, fast browser-based tool",
     "name": "PIXNIVO Photo Studio Pro",
     "url": "https://pixnivo.app/photo-editor",
     "description": "Free browser-based photo editor with layers, masks, blend modes, retouching, vector shapes, typography, and on-device AI tools. 100% private.",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "offers": {
+        "availability": "https://schema.org/InStock",
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
