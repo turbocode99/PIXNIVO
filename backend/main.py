@@ -200,16 +200,71 @@ def _chunk_text_for_translation(text: str, max_len: int = 4200):
     return chunks
 
 
+def _translate_chunk_gtx(text: str, src_code: str, tgt_code: str) -> str:
+    import urllib.parse
+    import urllib.request
+    params = urllib.parse.urlencode({
+        'client': 'gtx',
+        'sl': src_code,
+        'tl': tgt_code,
+        'dt': 't',
+        'q': text
+    })
+    url = f'https://translate.googleapis.com/translate_a/single?{params}'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode('utf-8'))
+    if not isinstance(data, list) or not data or not isinstance(data[0], list):
+        raise RuntimeError('Unexpected gtx translation response')
+    parts = [seg[0] for seg in data[0] if isinstance(seg, list) and seg and seg[0]]
+    result = ''.join(parts).strip()
+    if not result:
+        raise RuntimeError('Empty gtx translation response')
+    return result
+
+
+def _translate_chunk_mymemory(text: str, src_code: str, tgt_code: str) -> str:
+    import urllib.parse
+    import urllib.request
+    # MyMemory requires explicit source lang; default auto -> en if ASCII else try langpair
+    mm_src = 'en' if src_code == 'auto' else src_code
+    mm_tgt = 'zh-CN' if tgt_code == 'zh-CN' else tgt_code
+    params = urllib.parse.urlencode({'q': text[:490], 'langpair': f'{mm_src}|{mm_tgt}'})
+    url = f'https://api.mymemory.translated.net/get?{params}'
+    req = urllib.request.Request(url, headers={'User-Agent': 'PIXNIVO/1.0'})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode('utf-8'))
+    translated = ((data.get('responseData') or {}).get('translatedText') or '').strip()
+    if not translated or translated.upper().startswith('MYMEMORY WARNING'):
+        raise RuntimeError('MyMemory rate-limited or empty')
+    return translated
+
+
 def _run_translation(text: str, src_code: str, tgt_code: str) -> str:
-    from deep_translator import GoogleTranslator
-    translator = GoogleTranslator(source=src_code, target=tgt_code)
-    chunks = _chunk_text_for_translation(text)
+    chunks = _chunk_text_for_translation(text, max_len=3500)
     out = []
     for ch in chunks:
         if not ch.strip():
             out.append(ch)
             continue
-        out.append(translator.translate(ch) or ch)
+        last_err = None
+        translated = None
+        for provider in (_translate_chunk_gtx, _translate_chunk_mymemory):
+            try:
+                translated = provider(ch, src_code, tgt_code)
+                if translated:
+                    break
+            except Exception as e:
+                last_err = e
+        if not translated:
+            try:
+                from deep_translator import GoogleTranslator
+                translated = GoogleTranslator(source=src_code, target=tgt_code).translate(ch)
+            except Exception as e:
+                last_err = e
+        if not translated:
+            raise RuntimeError(str(last_err or 'All free translation providers failed'))
+        out.append(translated)
     return '\n'.join(out)
 
 
