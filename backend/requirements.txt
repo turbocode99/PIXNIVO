@@ -12,4 +12,5 @@ openpyxl
 reportlab
 pypdf
 python-pptx
+deep-translator
 

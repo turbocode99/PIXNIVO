@@ -156,7 +156,7 @@
         Two engines &middot; Choose fully private, in-browser processing
       </div>
       <h1>Extract text from images &amp; PDFs with <em>AI OCR</em></h1>
-      <p class="hero-subtitle">Turn scans, receipts, screenshots and multi-page PDFs into clean, editable text in 12 languages. Copy it, search it, or download it as TXT or Word.</p>
+      <p class="hero-subtitle">Turn scans, receipts, screenshots and multi-page PDFs into clean, editable text in 13 languages — and translate extracted text into any language in one click.</p>
     </section>
 
     <div class="studio-container">
@@ -164,9 +164,9 @@
         <div class="studio-header">
           <div>
             <h2 id="ocrTitle">AI OCR</h2>
-            <p>Upload a document, choose an engine and language, then extract the text.</p>
+            <p>Upload a document, choose an engine and language, extract the text, or translate it into another language.</p>
           </div>
-          <span class="badge badge-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>12 languages</span>
+          <span class="badge badge-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>13 languages</span>
         </div>
 
         <div class="dropzone" id="dropO" aria-label="Choose an image or PDF for text extraction">
@@ -224,6 +224,7 @@
                   <option value="rus">Russian (Русский)</option>
                   <option value="ara">Arabic (العربية)</option>
                   <option value="hin">Hindi (हिन्दी)</option>
+                  <option value="urd">Urdu (اردو)</option>
                   <option value="chi_sim">Chinese, Simplified (中文)</option>
                   <option value="jpn">Japanese (日本語)</option>
                   <option value="kor">Korean (한국어)</option>
@@ -266,6 +267,27 @@
           </div>
           <label class="sr-only" for="ocrOut">Extracted text (editable)</label>
           <textarea id="ocrOut" class="ocr-output" spellcheck="false"></textarea>
+          <div class="ocr-translate-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 14px; margin-bottom:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md);">
+            <label for="ocrTranslateLang" style="font-size:0.84rem; font-weight:600; color:var(--text-2); margin:0;">Translate extracted text to:</label>
+            <select id="ocrTranslateLang" style="height:34px; min-width:175px; padding:0 10px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:0.86rem;">
+              <option value="eng">English</option>
+              <option value="urd">Urdu (اردو)</option>
+              <option value="ara">Arabic (العربية)</option>
+              <option value="hin">Hindi (हिन्दी)</option>
+              <option value="spa">Spanish (Español)</option>
+              <option value="fra">French (Français)</option>
+              <option value="deu">German (Deutsch)</option>
+              <option value="por">Portuguese (Português)</option>
+              <option value="ita">Italian (Italiano)</option>
+              <option value="rus">Russian (Русский)</option>
+              <option value="chi_sim">Chinese, Simplified (中文)</option>
+              <option value="jpn">Japanese (日本語)</option>
+              <option value="kor">Korean (한국어)</option>
+            </select>
+            <button class="btn btn-sm btn-primary" type="button" id="btnTranslateOcr">Translate</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="btnRestoreOcr" hidden>Restore Original</button>
+            <span class="hint" id="translateStatus" aria-live="polite" style="margin-left:auto;"></span>
+          </div>
           <div class="ocr-toolbar">
             <form class="ocr-search" id="searchForm" role="search">
               <label class="sr-only" for="searchInText">Find in text</label>
@@ -427,8 +449,14 @@
     const MAX_BYTES = 50 * 1024 * 1024;
     const LANG_NAMES = {
       eng: 'English', spa: 'Spanish', fra: 'French', deu: 'German', por: 'Portuguese', ita: 'Italian',
-      rus: 'Russian', ara: 'Arabic', hin: 'Hindi', chi_sim: 'Chinese', jpn: 'Japanese', kor: 'Korean'
+      rus: 'Russian', ara: 'Arabic', hin: 'Hindi', urd: 'Urdu', chi_sim: 'Chinese', jpn: 'Japanese', kor: 'Korean'
     };
+    const RTL_LANGS = new Set(['ara', 'urd']);
+    const CJK_LANGS = new Set(['chi_sim', 'jpn', 'kor']);
+    const TESSDATA_CDNS = [
+      lang => `https://cdn.jsdelivr.net/npm/@tesseract.js-data/${lang}/4.0.0_best_int`,
+      () => 'https://tessdata.projectnaptha.com/4.0.0_fast'
+    ];
 
     const canvas = $('ocrPreviewCanvas');
     const ocrLang = $('ocrLang'), ocrEnhance = $('ocrEnhance'), ocrPages = $('ocrPages');
@@ -449,12 +477,10 @@
       });
       const lang = ocrLang.value;
       let hint;
-      if (engine === 'paddle' && lang !== 'eng') {
-        hint = `The enhanced engine is tuned for English, so ${LANG_NAMES[lang]} text will be read with the private in-browser engine.`;
-      } else if (engine === 'paddle') {
-        hint = 'Highest accuracy. Your file is sent over HTTPS, processed in memory and deleted immediately.';
+      if (engine === 'paddle') {
+        hint = `Enhanced server engine supports all 13 languages (${LANG_NAMES[lang]} ready). Files are processed in memory and deleted immediately.`;
       } else {
-        hint = 'Runs entirely in your browser — nothing is uploaded. The language model downloads once, then works offline.';
+        hint = `Runs entirely in your browser — nothing is uploaded. The ${LANG_NAMES[lang]} model downloads once, then works offline.`;
       }
       $('engineHint').textContent = hint;
     }
@@ -594,12 +620,18 @@
 
     /* ---------- Image clean-up for the in-browser engine ---------- */
     function preprocess(source, mode) {
+      const scale = Math.max(source.width, source.height) < 1000 ? 2 : 1;
+      const pad = 24;
+      const w = Math.round(source.width * scale);
+      const h = Math.round(source.height * scale);
       const c = document.createElement('canvas');
-      c.width = source.width; c.height = source.height;
+      c.width = w + pad * 2; c.height = h + pad * 2;
       const cx = c.getContext('2d', { willReadFrequently: true });
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = 'high';
       cx.fillStyle = '#ffffff';
       cx.fillRect(0, 0, c.width, c.height);
-      cx.drawImage(source, 0, 0);
+      cx.drawImage(source, pad, pad, w, h);
       if (mode === 'none') return c;
 
       const id = cx.getImageData(0, 0, c.width, c.height);
@@ -655,12 +687,27 @@
     async function getWorker(lang) {
       if (!window.Tesseract) await P.loadScript(TESSERACT_URL);
       if (worker && workerLang === lang) return worker;
-      if (worker) { await worker.terminate(); worker = null; }
-      worker = await window.Tesseract.createWorker(lang, 1, {
-        logger: m => { if (onWorkerProgress) onWorkerProgress(m); }
-      });
-      workerLang = lang;
-      return worker;
+      if (worker) {
+        try { await worker.terminate(); } catch (_) {}
+        worker = null;
+        workerLang = null;
+      }
+      let lastErr = null;
+      for (const cdnFn of TESSDATA_CDNS) {
+        try {
+          const w = await window.Tesseract.createWorker(lang, 1, {
+            langPath: cdnFn(lang),
+            logger: m => { if (onWorkerProgress) onWorkerProgress(m); }
+          });
+          worker = w;
+          workerLang = lang;
+          return worker;
+        } catch (err) {
+          lastErr = err;
+          console.warn(`[AI OCR] Tessdata CDN fallback for ${lang}:`, err);
+        }
+      }
+      throw lastErr || new Error(`Could not load ${LANG_NAMES[lang] || lang} language data.`);
     }
 
     async function runTesseract() {
@@ -695,7 +742,8 @@
     }
 
     async function runServer() {
-      setProgress(15, 'Uploading securely…');
+      const lang = ocrLang.value;
+      setProgress(15, `Uploading securely (${LANG_NAMES[lang]})…`);
       let upload = file;
       if (isPdf && ocrPages.value === 'current' && totalPages > 1) {
         const c = await renderPdfPage(page, 2400);
@@ -704,11 +752,12 @@
       const form = new FormData();
       form.append('file', upload);
       form.append('enhance', ocrEnhance.value);
+      form.append('lang', lang);
 
       let res;
       const ticker = setInterval(() => {
         const cur = parseFloat($('progBarO').style.width) || 15;
-        if (cur < 90) setProgress(cur + (90 - cur) * 0.08, 'Recognizing text on the server…');
+        if (cur < 90) setProgress(cur + (90 - cur) * 0.08, `Recognizing ${LANG_NAMES[lang]} text on the server…`);
       }, 600);
       try {
         try {
@@ -735,7 +784,7 @@
       P.setLoading(btnOcr, true);
       $('replaceO').disabled = true;
       resO.hidden = true;
-      let used = engine === 'paddle' && ocrLang.value === 'eng' ? 'paddle' : 'tesseract';
+      let used = engine === 'paddle' ? 'paddle' : 'tesseract';
       let text = null;
       try {
         try {
@@ -760,17 +809,41 @@
       }
     });
 
-    /* ---------- Results ---------- */
+    /* ---------- Results & Translation ---------- */
+    let originalExtractedText = '';
+    let activeDisplayLang = 'eng';
+
+    function applyTextDirection(langCode) {
+      activeDisplayLang = langCode || ocrLang.value;
+      const isRtl = RTL_LANGS.has(activeDisplayLang);
+      ocrOut.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+      ocrOut.style.textAlign = isRtl ? 'right' : 'left';
+    }
+
     function updateStats() {
       const t = ocrOut.value.trim();
       $('statChars').textContent = t.length.toLocaleString();
-      $('statWords').textContent = (t ? t.split(/\s+/).length : 0).toLocaleString();
+      let words = 0;
+      if (t) {
+        if (CJK_LANGS.has(activeDisplayLang) || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t)) {
+          const cjkChars = (t.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g) || []).length;
+          const latinWords = t.replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+          words = cjkChars + latinWords;
+        } else {
+          words = t.split(/\s+/).length;
+        }
+      }
+      $('statWords').textContent = words.toLocaleString();
       $('statLines').textContent = (t ? t.split('\n').filter(l => l.trim()).length : 0).toLocaleString();
     }
 
     function displayResult(text, used) {
-      ocrOut.value = text || '';
-      $('statEngine').textContent = used === 'paddle' ? 'Enhanced engine' : 'Private engine';
+      originalExtractedText = text || '';
+      ocrOut.value = originalExtractedText;
+      applyTextDirection(ocrLang.value);
+      $('btnRestoreOcr').hidden = true;
+      $('translateStatus').textContent = '';
+      $('statEngine').textContent = (used === 'paddle' ? 'Enhanced' : 'Private') + ` · ${LANG_NAMES[ocrLang.value] || ocrLang.value}`;
       $('statEngine').className = 'badge ' + (used === 'paddle' ? 'badge-info' : 'badge-success');
       resO.hidden = false;
       updateStats();
@@ -778,10 +851,54 @@
         ocrOut.placeholder = 'No text was found. Try "Black & white" clean-up, a sharper photo, or the other engine.';
         P.toast('No text was detected in this file.', { type: 'warning' });
       } else {
-        P.toast(`Extracted ${$('statWords').textContent} words.`, { type: 'success' });
+        P.toast(`Extracted ${$('statWords').textContent} words (${LANG_NAMES[ocrLang.value]}).`, { type: 'success' });
       }
       resO.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    $('btnTranslateOcr')?.addEventListener('click', async () => {
+      const sourceText = (originalExtractedText || ocrOut.value || '').trim();
+      if (!sourceText) { P.toast('Extract some text first before translating.', { type: 'warning' }); return; }
+      const targetLang = $('ocrTranslateLang').value;
+      const btnT = $('btnTranslateOcr');
+      const statusEl = $('translateStatus');
+      P.setLoading(btnT, true);
+      statusEl.textContent = `Translating to ${LANG_NAMES[targetLang]}…`;
+      try {
+        const body = JSON.stringify({ text: sourceText, source_lang: 'auto', target_lang: targetLang });
+        let res;
+        try {
+          res = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+        } catch (_) {
+          res = await fetch('https://admin.pixnivo.app/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+        }
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || `Translation failed (HTTP ${res.status})`);
+        }
+        const data = await res.json();
+        ocrOut.value = data.translated_text || '';
+        applyTextDirection(targetLang);
+        updateStats();
+        $('btnRestoreOcr').hidden = false;
+        statusEl.textContent = `Translated to ${LANG_NAMES[targetLang]}`;
+        P.toast(`Translated into ${LANG_NAMES[targetLang]}!`, { type: 'success' });
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = '';
+        P.toast(err.message || 'Translation failed. Please try again.', { type: 'error' });
+      } finally {
+        P.setLoading(btnT, false);
+      }
+    });
+
+    $('btnRestoreOcr')?.addEventListener('click', () => {
+      ocrOut.value = originalExtractedText;
+      applyTextDirection(ocrLang.value);
+      updateStats();
+      $('btnRestoreOcr').hidden = true;
+      $('translateStatus').textContent = 'Restored original extracted text';
+    });
 
     ocrOut.addEventListener('input', updateStats);
     const outName = ext => `${file ? P.baseName(file.name) : 'extracted'}-text.${ext}`;
@@ -809,10 +926,11 @@
 
     $('btnDownloadDoc').addEventListener('click', () => {
       if (!ocrOut.value) return;
-      const body = ocrOut.value.split('\n').map(line => `<p>${escapeHtml(line) || '&nbsp;'}</p>`).join('');
+      const dirAttr = RTL_LANGS.has(activeDisplayLang) ? ' dir="rtl"' : '';
+      const body = ocrOut.value.split('\n').map(line => `<p${dirAttr}>${escapeHtml(line) || '&nbsp;'}</p>`).join('');
       const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
         + '<head><meta charset="utf-8"><title>Extracted text</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}p{margin:0 0 4pt}</style></head>'
-        + `<body>${body}</body></html>`;
+        + `<body${dirAttr}>${body}</body></html>`;
       P.downloadBlob(new Blob(['﻿', html], { type: 'application/msword' }), outName('doc'));
     });
 

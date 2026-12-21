@@ -114,12 +114,22 @@ except Exception as e:
 def health_check():
     return {'status': 'ok'}
 
+@app.get('/api/ocr/languages')
+def ocr_languages():
+    return {
+        'supported': sorted(ocr_worker.SUPPORTED_LANGS),
+        'installed_tesseract': ocr_worker.list_tesseract_langs(),
+        'paddle_available': OCR_AVAILABLE
+    }
+
+
 @app.post('/api/ocr')
-async def process_ocr(file: UploadFile = File(...), enhance: str = Form('none')):
+async def process_ocr(file: UploadFile = File(...), enhance: str = Form('none'), lang: str = Form('eng')):
     if not file:
         raise HTTPException(status_code=400, detail='No file provided')
-    if not OCR_AVAILABLE:
-        raise HTTPException(status_code=503, detail='PaddleOCR engine is not available in current environment')
+    lang = (lang or 'eng').strip().lower()
+    if lang not in ocr_worker.SUPPORTED_LANGS:
+        raise HTTPException(status_code=400, detail=f'Unsupported language: {lang}')
 
     with tempfile.TemporaryDirectory() as temp_dir:
         # Fixed name: the client-supplied filename could contain ../ and escape temp_dir
@@ -127,7 +137,13 @@ async def process_ocr(file: UploadFile = File(...), enhance: str = Form('none'))
         with open(file_path, 'wb') as buffer:
             shutil.copyfileobj(file.file, buffer)
         try:
-            full_text = await asyncio.to_thread(ocr_worker.worker.run, file_path, enhance, temp_dir)
+            if lang == 'eng' and OCR_AVAILABLE:
+                try:
+                    full_text = await asyncio.to_thread(ocr_worker.worker.run, file_path, enhance, temp_dir)
+                except ocr_worker.OcrFailed:
+                    full_text = await asyncio.to_thread(ocr_worker.run_tesseract_ocr, file_path, enhance, temp_dir, 'eng')
+            else:
+                full_text = await asyncio.to_thread(ocr_worker.run_tesseract_ocr, file_path, enhance, temp_dir, lang)
         except ocr_worker.OcrBusy:
             raise HTTPException(status_code=503, detail='The text recognizer is busy with other files. Please try again in a minute.')
         except ocr_worker.OcrBadInput as e:
@@ -135,10 +151,86 @@ async def process_ocr(file: UploadFile = File(...), enhance: str = Form('none'))
         except ocr_worker.OcrFailed as e:
             raise HTTPException(status_code=500, detail=str(e))
 
-    if not full_text.strip():
-        full_text = 'No text could be detected.'
-        
-    return {'text': full_text}
+    return {'text': full_text.strip(), 'lang': lang}
+
+
+class TranslateRequest(BaseModel):
+    text: str
+    source_lang: str = 'auto'
+    target_lang: str = 'eng'
+
+
+TRANSLATE_LANG_MAP = {
+    'auto': 'auto',
+    'eng': 'en', 'en': 'en',
+    'spa': 'es', 'es': 'es',
+    'fra': 'fr', 'fr': 'fr',
+    'deu': 'de', 'de': 'de',
+    'por': 'pt', 'pt': 'pt',
+    'ita': 'it', 'it': 'it',
+    'rus': 'ru', 'ru': 'ru',
+    'ara': 'ar', 'ar': 'ar',
+    'hin': 'hi', 'hi': 'hi',
+    'urd': 'ur', 'ur': 'ur',
+    'chi_sim': 'zh-CN', 'zh-cn': 'zh-CN', 'zh': 'zh-CN',
+    'jpn': 'ja', 'ja': 'ja',
+    'kor': 'ko', 'ko': 'ko'
+}
+
+
+def _chunk_text_for_translation(text: str, max_len: int = 4200):
+    paragraphs = text.split('\n')
+    chunks, buf = [], []
+    cur_len = 0
+    for p in paragraphs:
+        if len(p) > max_len:
+            if buf:
+                chunks.append('\n'.join(buf))
+                buf, cur_len = [], 0
+            for i in range(0, len(p), max_len):
+                chunks.append(p[i:i + max_len])
+            continue
+        if cur_len + len(p) + 1 > max_len and buf:
+            chunks.append('\n'.join(buf))
+            buf, cur_len = [], 0
+        buf.append(p)
+        cur_len += len(p) + 1
+    if buf:
+        chunks.append('\n'.join(buf))
+    return chunks
+
+
+def _run_translation(text: str, src_code: str, tgt_code: str) -> str:
+    from deep_translator import GoogleTranslator
+    translator = GoogleTranslator(source=src_code, target=tgt_code)
+    chunks = _chunk_text_for_translation(text)
+    out = []
+    for ch in chunks:
+        if not ch.strip():
+            out.append(ch)
+            continue
+        out.append(translator.translate(ch) or ch)
+    return '\n'.join(out)
+
+
+@app.post('/api/translate')
+async def translate_text(req: TranslateRequest):
+    raw = (req.text or '').strip()
+    if not raw:
+        raise HTTPException(status_code=400, detail='No text provided to translate')
+    if len(raw) > 80000:
+        raise HTTPException(status_code=400, detail='Text is too long (max 80,000 characters per translation).')
+    src = TRANSLATE_LANG_MAP.get((req.source_lang or 'auto').strip().lower(), 'auto')
+    tgt = TRANSLATE_LANG_MAP.get((req.target_lang or 'eng').strip().lower())
+    if not tgt or tgt == 'auto':
+        raise HTTPException(status_code=400, detail=f'Unsupported target language: {req.target_lang}')
+    if src == tgt:
+        return {'translated_text': raw, 'source_lang': src, 'target_lang': tgt}
+    try:
+        translated = await asyncio.to_thread(_run_translation, raw, src, tgt)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f'Translation failed: {e}')
+    return {'translated_text': translated, 'source_lang': src, 'target_lang': tgt}
 
 
 

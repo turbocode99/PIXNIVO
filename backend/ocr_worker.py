@@ -16,8 +16,15 @@ proxy_read_timeout for /api/, so users get a message rather than a 504.
 """
 import multiprocessing
 import os
+import shutil
+import subprocess
 import threading
 import time
+
+SUPPORTED_LANGS = {
+    'eng', 'spa', 'fra', 'deu', 'por', 'ita', 'rus',
+    'ara', 'hin', 'urd', 'chi_sim', 'jpn', 'kor'
+}
 
 MAX_SIDE = 2400           # longest image edge sent to OCR
 MAX_PDF_PAGES = 20
@@ -43,16 +50,117 @@ class OcrFailed(Exception):
 
 # ---------------------------------------------------------------- child process
 
-def _prepare(img, enhance, work_dir):
+def _otsu_binarize(gray_img):
+    hist = gray_img.histogram()
+    total = sum(hist)
+    if total == 0:
+        return gray_img
+    sum_all = sum(i * h for i, h in enumerate(hist))
+    sum_b = 0
+    w_b = 0
+    best_var = -1.0
+    threshold = 128
+    for t in range(256):
+        w_b += hist[t]
+        if w_b == 0:
+            continue
+        w_f = total - w_b
+        if w_f == 0:
+            break
+        sum_b += t * hist[t]
+        m_b = sum_b / w_b
+        m_f = (sum_all - sum_b) / w_f
+        between = w_b * w_f * (m_b - m_f) ** 2
+        if between > best_var:
+            best_var = between
+            threshold = t
+    return gray_img.point(lambda p: 255 if p > threshold else 0)
+
+
+def _prepare(img, enhance, work_dir, ext='jpg'):
     from PIL import Image, ImageEnhance, ImageOps
     img = ImageOps.exif_transpose(img)  # phone photos: honour the EXIF rotation
-    if max(img.size) > MAX_SIDE:
+    if max(img.size) < 1000:
+        img = img.resize((img.width * 2, img.height * 2), Image.Resampling.LANCZOS)
+    elif max(img.size) > MAX_SIDE:
         img.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
+    img = img.convert('RGB')
     if enhance == 'auto':
-        img = ImageEnhance.Contrast(img).enhance(1.4)
-    path = os.path.join(work_dir, 'page.jpg')
-    img.convert('RGB').save(path, 'JPEG', quality=95)
+        img = ImageOps.autocontrast(img, cutoff=1)
+        img = ImageEnhance.Contrast(img).enhance(1.35)
+    elif enhance == 'binarize':
+        img = _otsu_binarize(img.convert('L')).convert('RGB')
+    img = ImageOps.expand(img, border=24, fill='white')
+    path = os.path.join(work_dir, f'page.{ext}')
+    if ext == 'png':
+        img.save(path, 'PNG')
+    else:
+        img.save(path, 'JPEG', quality=95)
     return path
+
+
+def list_tesseract_langs():
+    """Return sorted list of installed Tesseract language packs on this host."""
+    if not shutil.which('tesseract'):
+        return []
+    try:
+        out = subprocess.check_output(['tesseract', '--list-langs'], stderr=subprocess.STDOUT, text=True, timeout=10)
+        langs = [ln.strip() for ln in out.splitlines() if ln.strip() and not ln.lower().startswith('list of')]
+        return sorted(set(langs))
+    except Exception:
+        return []
+
+
+def _tesseract_page(img_path, lang):
+    cmd = ['tesseract', img_path, 'stdout', '-l', lang, '--oem', '3', '--psm', '3']
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60)
+    if proc.returncode != 0:
+        err = (proc.stderr or '').strip()
+        raise OcrFailed(f'Tesseract failed for language "{lang}": {err or "unknown error"}')
+    return (proc.stdout or '').strip()
+
+
+def run_tesseract_ocr(path, enhance, work_dir, lang='eng'):
+    """Fast, accurate native Tesseract 5 OCR supporting all 13 languages & multi-page PDFs."""
+    if not shutil.which('tesseract'):
+        raise OcrFailed('Tesseract OCR binary is not installed on the server.')
+    if lang not in SUPPORTED_LANGS:
+        raise OcrBadInput(f'Unsupported OCR language: {lang}')
+    try:
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    except Exception:
+        pass
+    from PIL import Image
+    with open(path, 'rb') as f:
+        is_pdf = f.read(5).startswith(b'%PDF-')
+    if not is_pdf:
+        try:
+            img = Image.open(path)
+            img.load()
+        except Exception:
+            raise OcrBadInput('This file isn’t an image or PDF that can be read. Try JPG, PNG, WEBP, TIFF, HEIC or PDF.')
+        prep_path = _prepare(img, enhance, work_dir, ext='png')
+        return _tesseract_page(prep_path, lang)
+
+    from pdf2image import convert_from_path, pdfinfo_from_path
+    try:
+        pages = int(pdfinfo_from_path(path)['Pages'])
+    except Exception:
+        raise OcrBadInput('This PDF couldn’t be opened. It may be damaged or password-protected.')
+    start, read, chunks = time.monotonic(), 0, []
+    for pno in range(1, min(pages, MAX_PDF_PAGES) + 1):
+        if read and time.monotonic() - start > PDF_TIME_BUDGET:
+            break
+        img = convert_from_path(path, dpi=PDF_DPI, first_page=pno, last_page=pno)[0]
+        prep_path = _prepare(img, enhance, work_dir, ext='png')
+        page_text = _tesseract_page(prep_path, lang)
+        chunks.append(page_text)
+        read = pno
+    text = '\n--- Page Break ---\n\n'.join(chunks)
+    if read < pages:
+        text += f'\n--- Only the first {read} of {pages} pages were read. Split the PDF to read the rest. ---\n'
+    return text
 
 
 def _read_lines(engine, path):

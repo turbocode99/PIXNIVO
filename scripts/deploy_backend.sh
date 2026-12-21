@@ -11,7 +11,10 @@ cd /var/www/html
 sudo git pull origin main
 
 sudo apt-get update
-sudo apt-get install -y python3-pip python3-venv poppler-utils libgl1 libglib2.0-0
+sudo apt-get install -y python3-pip python3-venv poppler-utils libgl1 libglib2.0-0 \
+  tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu \
+  tesseract-ocr-por tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara \
+  tesseract-ocr-hin tesseract-ocr-urd tesseract-ocr-chi-sim tesseract-ocr-jpn tesseract-ocr-kor
 
 sudo mkdir -p /opt/pixnivo-backend/data
 sudo mkdir -p /var/www/html/assets/uploads
