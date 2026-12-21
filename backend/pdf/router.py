@@ -241,32 +241,60 @@ async def summarize_pdf_endpoint(file: UploadFile = File(...), sentences: int = 
 async def translate_pdf_endpoint(
     file: UploadFile = File(...),
     target_lang: str = Form("es"),
+    source_lang: str = Form("auto"),
     output_format: str = Form("pdf")
 ):
     """
-    Translates PDF content into target language (es, fr, de, it, pt, ar, zh, hi).
-    Returns translated PDF document or structured translation JSON.
+    Translates PDF content into 14 international languages with real multilingual translation
+    and automatic OCR fallback for scanned pages.
+    Supports output_format='pdf', 'json', or 'both' (translated text + base64 PDF).
     """
+    import asyncio
+    import base64
     try:
         content = await file.read()
-        res = AdvancedService.translate_pdf(content, target_lang=target_lang)
+        res = await asyncio.to_thread(
+            AdvancedService.translate_pdf,
+            content,
+            target_lang,
+            source_lang
+        )
         base_name = os.path.splitext(file.filename or "document")[0]
+        safe_lang = res["target_language"].lower().replace("_", "-")
+        filename = f"{base_name}-translated-{safe_lang}.pdf"
 
-        if output_format.lower() == "json":
+        fmt = (output_format or "pdf").lower()
+        if fmt == "both":
             return JSONResponse(status_code=200, content={
                 "success": True,
                 "target_language": res["target_language"],
+                "target_language_name": res["target_language_name"],
+                "source_language": res["source_language"],
                 "translated_text": res["translated_text"],
-                "pages_translated": res["pages_translated"]
+                "pages_translated": res["pages_translated"],
+                "ocr_pages": res.get("ocr_pages", 0),
+                "filename": filename,
+                "pdf_base64": base64.b64encode(res["pdf_bytes"]).decode("ascii") if res["pdf_bytes"] else ""
+            })
+        elif fmt == "json":
+            return JSONResponse(status_code=200, content={
+                "success": True,
+                "target_language": res["target_language"],
+                "target_language_name": res["target_language_name"],
+                "translated_text": res["translated_text"],
+                "pages_translated": res["pages_translated"],
+                "ocr_pages": res.get("ocr_pages", 0)
             })
         else:
             return Response(
                 content=res["pdf_bytes"],
                 media_type="application/pdf",
-                headers={"Content-Disposition": f'attachment; filename="{base_name}-{target_lang}.pdf"'}
+                headers={"Content-Disposition": f'attachment; filename="{filename}"'}
             )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"PDF Translation failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"PDF Translation failed: {str(e)}")
 
 
 # ==============================================================================

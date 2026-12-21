@@ -2267,41 +2267,137 @@
     initTranslate() {
       const drop = $('dropTranslate');
       const fileIn = $('fileTranslate');
+      const srcSelect = $('translateSourceSelect');
       const langSelect = $('translateLangSelect');
       const goBtn = $('btnTranslate');
+      const clearBtn = $('btnClearTranslate');
+      const prog = $('progTranslate');
       const res = $('resTranslate');
+      const previewBox = $('translatePreviewBox');
+      const previewLabel = $('translatePreviewLabel');
+      const outputText = $('translateOutputText');
+      const copyBtn = $('btnCopyTranslate');
+      const txtBtn = $('btnTxtTranslate');
       let currentFile = null;
+      let lastTranslatedText = '';
+      let lastLang = 'es';
 
       if (!drop || !fileIn) return;
 
       P.wireDropzone(drop, fileIn, incoming => {
         const f = incoming.find(isPdf);
-        if (!f) return;
+        if (!f) {
+          P.toast('Please select a valid PDF file.', { type: 'error' });
+          return;
+        }
         currentFile = f;
-        $('translateFileInfo').textContent = f.name;
-        $('translateFileInfo').hidden = false;
+        const info = $('translateFileInfo');
+        if (info) {
+          info.textContent = `${f.name} (${P.formatBytes(f.size)})`;
+          info.hidden = false;
+        }
         goBtn.disabled = false;
+        hideResult(res);
+        if (previewBox) previewBox.hidden = true;
+      });
+
+      clearBtn?.addEventListener('click', () => {
+        currentFile = null;
+        lastTranslatedText = '';
+        fileIn.value = '';
+        const info = $('translateFileInfo');
+        if (info) { info.textContent = ''; info.hidden = true; }
+        goBtn.disabled = true;
+        hideResult(res);
+        endProgress(prog);
+        if (previewBox) previewBox.hidden = true;
+        if (outputText) outputText.value = '';
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!lastTranslatedText) return;
+        try {
+          await navigator.clipboard.writeText(lastTranslatedText);
+          P.toast('Translated text copied to clipboard!', { type: 'success' });
+        } catch {
+          if (outputText) {
+            outputText.select();
+            document.execCommand('copy');
+            P.toast('Translated text copied!', { type: 'success' });
+          }
+        }
+      });
+
+      txtBtn?.addEventListener('click', () => {
+        if (!lastTranslatedText || !currentFile) return;
+        const txtBlob = new Blob([lastTranslatedText], { type: 'text/plain;charset=utf-8' });
+        P.downloadBlob(txtBlob, `${P.baseName(currentFile.name)}-translated-${lastLang}.txt`);
       });
 
       goBtn?.addEventListener('click', async () => {
         if (!currentFile) return;
         P.setLoading(goBtn, true);
         hideResult(res);
+        if (previewBox) previewBox.hidden = true;
+        setProgress(prog, 25, 'Extracting text & translating PDF...');
         try {
           const lang = langSelect?.value || 'es';
+          const srcLang = srcSelect?.value || 'auto';
+          lastLang = lang;
           const formData = new FormData();
           formData.append('file', currentFile);
           formData.append('target_lang', lang);
-          formData.append('output_format', 'pdf');
+          formData.append('source_lang', srcLang);
+          formData.append('output_format', 'both');
 
           const resp = await fetch('/api/v1/pdf/translate', { method: 'POST', body: formData });
-          if (!resp.ok) throw new Error(await resp.text());
+          const rawText = await resp.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            throw new Error(rawText || `Server returned HTTP ${resp.status}`);
+          }
+          if (!resp.ok || !data.success) {
+            throw new Error(data.detail || `Server returned HTTP ${resp.status}`);
+          }
 
-          const blob = await resp.blob();
-          const name = `${P.baseName(currentFile.name)}-translated-${lang}.pdf`;
-          P.downloadBlob(blob, name);
-          showResult(res, 'Translation Complete', `Translated to ${lang.toUpperCase()}.`, { blob, filename: name });
+          setProgress(prog, 90, 'Preparing translated PDF...');
+          lastTranslatedText = data.translated_text || '';
+          const name = data.filename || `${P.baseName(currentFile.name)}-translated-${lang}.pdf`;
+
+          // Decode base64 PDF to Blob
+          let pdfBlob = null;
+          if (data.pdf_base64) {
+            const bin = atob(data.pdf_base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            pdfBlob = new Blob([bytes], { type: 'application/pdf' });
+            P.downloadBlob(pdfBlob, name);
+          }
+
+          // Show live translated text preview with proper RTL support for Arabic/Urdu
+          if (previewBox && outputText) {
+            outputText.value = lastTranslatedText;
+            const isRtl = lang === 'ar' || lang === 'ur';
+            outputText.dir = isRtl ? 'rtl' : 'ltr';
+            if (previewLabel) {
+              previewLabel.textContent = `Translated Text Preview — ${data.target_language_name || lang.toUpperCase()}`;
+            }
+            previewBox.hidden = false;
+          }
+
+          const ocrNote = data.ocr_pages > 0 ? ` · OCR used on ${data.ocr_pages} scanned page${data.ocr_pages > 1 ? 's' : ''}` : '';
+          const detailMsg = `Translated ${data.pages_translated} page${data.pages_translated === 1 ? '' : 's'} to ${data.target_language_name || lang.toUpperCase()}${ocrNote}.`;
+          showResult(res, 'Translation Complete', detailMsg, {
+            blob: pdfBlob,
+            filename: name,
+            actionLabel: 'Download Translated PDF'
+          });
+          setProgress(prog, 100, 'Done!');
+          setTimeout(() => endProgress(prog), 600);
         } catch (e) {
+          endProgress(prog);
           P.toast(`Translation failed: ${e.message}`, { type: 'error' });
         } finally {
           P.setLoading(goBtn, false);

@@ -246,7 +246,7 @@ function renderToolPage(tool, stageHtml, bySlug) {
     ? `  <link rel="stylesheet" href="/assets/css/pdf-studio.css?v=20261109_v3" />\n`
     : '';
   const engineScript = isPdf
-    ? `  <script src="/assets/js/pdf/pdf-studio.js?v=20261221_tools"></script>`
+    ? `  <script src="/assets/js/pdf/pdf-studio.js?v=20261221_tr"></script>`
     : `  <script src="/assets/js/image-tools-engine.js?v=20261221"></script>`;
 
   return `<!DOCTYPE html>

@@ -1323,34 +1323,75 @@
           <div class="studio-header">
             <div>
               <h2>Translate PDF</h2>
-              <p>Translate document content into international languages.</p>
+              <p>Translate digital or scanned PDFs into 14 international languages with live preview and downloadable PDF &amp; TXT output.</p>
             </div>
-            <span class="badge badge-pro">Pro Core</span>
+            <span class="badge badge-pro">14 Languages</span>
           </div>
           <div class="dropzone" id="dropTranslate">
-            <div class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+            <div class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <h3>Drop PDF to translate, or <span class="link">browse</span></h3>
+            <p>Supports multi-page digital PDFs and scanned PDFs (automatic OCR fallback)</p>
             <input type="file" id="fileTranslate" accept="application/pdf,.pdf" />
           </div>
           <p id="translateFileInfo" class="hint" hidden style="margin-top:10px; font-weight:600;"></p>
           <div class="pdf-settings">
-            <div class="field">
-              <label for="translateLangSelect">Target Language</label>
-              <select id="translateLangSelect">
-                <option value="es" selected>Spanish (Español)</option>
-                <option value="fr">French (Français)</option>
-                <option value="de">German (Deutsch)</option>
-                <option value="it">Italian (Italiano)</option>
-                <option value="pt">Portuguese (Português)</option>
-                <option value="ar">Arabic (العربية)</option>
-                <option value="zh">Chinese (中文)</option>
-                <option value="hi">Hindi (हिन्दी)</option>
-              </select>
+            <div class="field-grid">
+              <div class="field">
+                <label for="translateSourceSelect">Source Language</label>
+                <select id="translateSourceSelect">
+                  <option value="auto" selected>Auto-Detect Language</option>
+                  <option value="en">English</option>
+                  <option value="es">Spanish (Español)</option>
+                  <option value="fr">French (Français)</option>
+                  <option value="de">German (Deutsch)</option>
+                  <option value="it">Italian (Italiano)</option>
+                  <option value="pt">Portuguese (Português)</option>
+                  <option value="ru">Russian (Русский)</option>
+                  <option value="tr">Turkish (Türkçe)</option>
+                  <option value="ar">Arabic (العربية)</option>
+                  <option value="ur">Urdu (اردو)</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="zh-CN">Chinese (中文)</option>
+                  <option value="ja">Japanese (日本語)</option>
+                  <option value="ko">Korean (한국어)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="translateLangSelect">Target Language</label>
+                <select id="translateLangSelect">
+                  <option value="en">English</option>
+                  <option value="es" selected>Spanish (Español)</option>
+                  <option value="fr">French (Français)</option>
+                  <option value="de">German (Deutsch)</option>
+                  <option value="it">Italian (Italiano)</option>
+                  <option value="pt">Portuguese (Português)</option>
+                  <option value="ru">Russian (Русский)</option>
+                  <option value="tr">Turkish (Türkçe)</option>
+                  <option value="ar">Arabic (العربية)</option>
+                  <option value="ur">Urdu (اردو)</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="zh-CN">Chinese (中文)</option>
+                  <option value="ja">Japanese (日本語)</option>
+                  <option value="ko">Korean (한국어)</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="result" hidden id="resTranslate"><div class="result-body"><div class="h"></div><div class="d"></div><div class="result-actions"><button class="btn btn-sm btn-ghost" type="button" data-redownload>Download again</button></div></div></div>
+          <div class="prog" id="progTranslate" role="status"><div class="bar"><i></i></div><div class="txt"><span class="msg"></span><span class="pct"></span></div></div>
+          <div class="result" hidden id="resTranslate"><div class="result-body"><div class="h"></div><div class="d"></div><div class="result-actions"><button class="btn btn-sm btn-ghost" type="button" data-redownload>Download Translated PDF</button></div></div></div>
+          <div id="translatePreviewBox" hidden style="margin-top:16px; background:var(--surface-2, rgba(255,255,255,0.03)); border:1px solid var(--border); border-radius:14px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong id="translatePreviewLabel" style="font-size:0.95rem; color:var(--text);">Translated Text Preview</strong>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm btn-ghost" type="button" id="btnCopyTranslate">Copy Text</button>
+                <button class="btn btn-sm btn-ghost" type="button" id="btnTxtTranslate">Download .TXT</button>
+              </div>
+            </div>
+            <textarea id="translateOutputText" readonly rows="10" style="width:100%; resize:vertical; padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--surface, #0f1115); color:var(--text); font-family:inherit; font-size:0.94rem; line-height:1.6;"></textarea>
+          </div>
           <div class="btn-row action-bar">
             <button class="btn btn-primary btn-lg btn-grow" type="button" id="btnTranslate" disabled>Translate &amp; Export PDF</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="btnClearTranslate">Clear</button>
           </div>
         </section>
 
@@ -1616,6 +1657,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/pdf/pdf-studio.js?v=20261221_tools"></script>
+  <script src="/assets/js/pdf/pdf-studio.js?v=20261221_tr"></script>
 </body>
 </html>
