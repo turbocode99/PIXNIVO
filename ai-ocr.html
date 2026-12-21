@@ -865,7 +865,7 @@
       P.setLoading(btnT, true);
       statusEl.textContent = `Translating to ${LANG_NAMES[targetLang]}…`;
       try {
-        const body = JSON.stringify({ text: sourceText, source_lang: 'auto', target_lang: targetLang });
+        const body = JSON.stringify({ text: sourceText, source_lang: ocrLang.value || 'auto', target_lang: targetLang });
         let res;
         try {
           res = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });

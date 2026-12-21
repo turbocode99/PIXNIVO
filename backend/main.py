@@ -226,17 +226,18 @@ def _translate_chunk_gtx(text: str, src_code: str, tgt_code: str) -> str:
 def _translate_chunk_mymemory(text: str, src_code: str, tgt_code: str) -> str:
     import urllib.parse
     import urllib.request
-    # MyMemory requires explicit source lang; default auto -> en if ASCII else try langpair
-    mm_src = 'en' if src_code == 'auto' else src_code
+    mm_src = 'autodetect' if src_code == 'auto' else src_code
     mm_tgt = 'zh-CN' if tgt_code == 'zh-CN' else tgt_code
+    if mm_src.lower() == mm_tgt.lower():
+        return text
     params = urllib.parse.urlencode({'q': text[:490], 'langpair': f'{mm_src}|{mm_tgt}'})
     url = f'https://api.mymemory.translated.net/get?{params}'
     req = urllib.request.Request(url, headers={'User-Agent': 'PIXNIVO/1.0'})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode('utf-8'))
     translated = ((data.get('responseData') or {}).get('translatedText') or '').strip()
-    if not translated or translated.upper().startswith('MYMEMORY WARNING'):
-        raise RuntimeError('MyMemory rate-limited or empty')
+    if not translated or 'MYMEMORY WARNING' in translated.upper() or 'PLEASE SELECT TWO DISTINCT LANGUAGES' in translated.upper():
+        raise RuntimeError('MyMemory rate-limited or invalid response')
     return translated
 
 
