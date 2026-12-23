@@ -1,10 +1,10 @@
 /* ============================================================================
-   PIXNIVO VIDEO TRIMMER & CUTTER — Visual Filmstrip NLE Studio Styles
-   Inherits all design tokens from /assets/css/main.css
+   PIXNIVO VIDEO EDITOR & TRIMMER — CapCut / VN Style NLE Timeline Styles
+   Inherits design tokens from /assets/css/main.css
    ============================================================================ */
 
 .vt-breadcrumb {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 18px auto 0;
   padding: 0 20px;
   display: flex;
@@ -19,7 +19,7 @@
 
 /* Video Tools Suite Switcher Bar */
 .vt-suite-bar {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 10px auto 0;
   padding: 0 20px;
   display: flex;
@@ -49,35 +49,47 @@
 }
 .vt-suite-pill svg { width: 15px; height: 15px; }
 
-/* Single-Column Visual NLE Workspace */
+/* ============================================================================
+   CAPCUT / VN STYLE DARK NLE WORKSPACE
+   ============================================================================ */
 .vt-workspace {
   display: none;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
   margin-top: 8px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #0b0c10;
+  color: #f4f4f5;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
 }
 .vt-workspace.active {
   display: flex;
 }
 
-/* Top File Header Bar */
-.vt-file-bar {
+/* 1. Top Studio Header Bar */
+.vt-nle-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-2, rgba(255, 255, 255, 0.025));
+  gap: 10px;
+  padding: 10px 16px;
+  background: #12141b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .vt-file-info {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+}
+.vt-nle-topbar .file-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
 }
 .vt-file-meta-pills {
   display: flex;
@@ -87,23 +99,42 @@
 }
 .vt-meta-pill {
   font-family: var(--font-mono, monospace);
-  font-size: 0.74rem;
-  color: var(--text-2);
+  font-size: 0.72rem;
+  color: #a1a1aa;
   padding: 3px 8px;
   border-radius: 6px;
-  background: var(--surface, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
 }
-
-/* Prominent Video Preview Stage */
-.vt-player-card {
-  background: #09090b;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+.vt-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+.vt-nle-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.vt-nle-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(249, 115, 22, 0.55);
+}
+.vt-nle-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 2. Video Preview Stage */
 .vt-video-wrap {
   position: relative;
   background: #050507;
@@ -111,18 +142,18 @@
   align-items: center;
   justify-content: center;
   min-height: 260px;
-  max-height: 480px;
+  max-height: 460px;
   cursor: pointer;
 }
 .vt-video-wrap video {
   width: 100%;
-  max-height: 476px;
+  max-height: 456px;
   display: block;
   background: #000;
   object-fit: contain;
 }
 
-/* Clean Minimal Transport Bar */
+/* 3. Playback Transport Bar */
 .vt-transport {
   display: flex;
   flex-wrap: wrap;
@@ -130,14 +161,14 @@
   justify-content: space-between;
   gap: 10px;
   padding: 10px 16px;
-  background: #111217;
+  background: #111319;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f4f4f5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .vt-transport-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 .vt-tbtn {
@@ -147,45 +178,48 @@
   gap: 6px;
   height: 36px;
   min-width: 36px;
-  padding: 0 11px;
+  padding: 0 10px;
   border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
   color: #f4f4f5;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  transition: background 0.14s ease, border-color 0.14s ease;
   font-family: inherit;
 }
-.vt-tbtn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(249, 115, 22, 0.65); }
+.vt-tbtn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); border-color: rgba(249, 115, 22, 0.65); }
 .vt-tbtn:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
 .vt-tbtn.primary {
   background: linear-gradient(135deg, #cf4a0c, #f97316);
   border-color: transparent;
   color: #fff;
-  padding: 0 14px;
+  padding: 0 15px;
 }
-.vt-tbtn.primary:hover { filter: brightness(1.07); }
+.vt-tbtn.primary:hover { filter: brightness(1.08); }
 .vt-tbtn svg { width: 15px; height: 15px; }
 .vt-time-readout {
   font-family: var(--font-mono, monospace);
-  font-size: 0.82rem;
-  color: #e4e4e7;
-  padding: 0 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  padding: 0 6px;
   white-space: nowrap;
 }
+.vt-time-readout .vt-time-sep { color: #71717a; margin: 0 3px; }
+.vt-time-readout .vt-time-total { color: #a1a1aa; }
 .vt-vol-slider {
-  width: 78px;
+  width: 74px;
   accent-color: #f97316;
   cursor: pointer;
 }
 .vt-speed-select {
   height: 36px;
-  padding: 0 9px;
+  padding: 0 8px;
   border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #1b1d24;
+  background: #1b1e28;
   color: #f4f4f5;
   font-size: 0.78rem;
   font-weight: 600;
@@ -193,100 +227,49 @@
 }
 
 /* ============================================================================
-   CENTERPIECE VISUAL FILMSTRIP TIMELINE
+   4. CAPCUT / VN CLIP-BASED FILMSTRIP TIMELINE
    ============================================================================ */
 .vt-timeline-panel {
-  padding: 16px 18px 18px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface-2, rgba(255, 255, 255, 0.025));
+  padding: 12px 16px 14px;
+  background: #0d0f14;
 }
 
-.vt-timeline-head {
+.vt-timeline-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.76rem;
+  color: #a1a1aa;
 }
-
-.vt-timeline-stats {
+.vt-clip-summary {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
-.vt-stat-pill {
+.vt-clip-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface, rgba(255, 255, 255, 0.03));
-  font-size: 0.78rem;
-  color: var(--text-2);
-}
-.vt-stat-pill strong {
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  color: #fb923c;
   font-family: var(--font-mono, monospace);
-  color: var(--text);
-  font-size: 0.84rem;
-}
-.vt-stat-pill.accent {
-  border-color: rgba(249, 115, 22, 0.45);
-  background: rgba(249, 115, 22, 0.12);
-}
-.vt-stat-pill.accent strong {
-  color: var(--brand-vivid, #f97316);
-}
-
-/* Zoom Bar */
-.vt-zoom-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface, rgba(255, 255, 255, 0.03));
-}
-.vt-zoom-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.14s ease, color 0.14s ease;
-}
-.vt-zoom-btn:hover:not(:disabled) {
-  background: rgba(249, 115, 22, 0.16);
-  color: var(--brand-vivid, #f97316);
-}
-.vt-zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.vt-zoom-label {
-  min-width: 36px;
-  text-align: center;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-2);
-  user-select: none;
+  font-size: 0.74rem;
 }
 
-/* Horizontal Scroll Container for Zoomed Timeline */
+/* Scrollable Timeline Track Container */
 .vt-timeline-scroll {
   overflow-x: auto;
   overflow-y: visible;
-  padding: 26px 14px 10px;
-  margin: 0 -14px;
+  padding: 20px 12px 10px;
+  margin: 0 -12px;
   scrollbar-width: thin;
   scrollbar-color: rgba(249, 115, 22, 0.45) transparent;
 }
@@ -297,41 +280,91 @@
   transition: width 0.15s ease;
 }
 
+/* Time Ruler */
 .vt-ruler {
+  position: relative;
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
-  color: var(--text-3);
+  font-size: 0.69rem;
+  color: #71717a;
   margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   user-select: none;
-  pointer-events: none;
+  cursor: pointer;
 }
 
-/* Filmstrip Track */
+/* Clip Track (Flex row of visual clip blocks) */
 .vt-track-wrap {
   position: relative;
-  height: 76px;
-  border-radius: 12px;
-  background: #101218;
-  border: 1px solid var(--border);
+  height: 78px;
+  border-radius: 11px;
+  background: #141720;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   user-select: none;
   touch-action: none;
   cursor: pointer;
 }
-.vt-filmstrip-clip {
+
+.vt-clips-row {
   position: absolute;
   inset: 0;
-  border-radius: 11px;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(90deg, #151821 0%, #1d212e 50%, #151821 100%);
 }
-.vt-filmstrip-canvas {
+
+/* Individual Clip Block on Timeline */
+.vt-clip-item {
+  position: relative;
+  height: 100%;
+  min-width: 18px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1c202c;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  box-sizing: border-box;
+}
+.vt-clip-item:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.vt-clip-item.selected {
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+  z-index: 2;
+}
+.vt-clip-canvas {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  pointer-events: none;
 }
+.vt-clip-label {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(9, 10, 14, 0.76);
+  color: #f4f4f5;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.67rem;
+  font-weight: 600;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.vt-clip-item.selected .vt-clip-label {
+  background: rgba(234, 88, 12, 0.92);
+  color: #ffffff;
+}
+
 .vt-filmstrip-status {
   position: absolute;
   inset: 0;
@@ -340,373 +373,204 @@
   justify-content: center;
   font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
-  background: rgba(16, 18, 24, 0.55);
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(13, 15, 20, 0.62);
   pointer-events: none;
+  z-index: 4;
+  border-radius: 10px;
   transition: opacity 0.25s ease;
 }
 .vt-filmstrip-status.hidden { opacity: 0; }
 
-/* Dimmed Regions Outside Selection */
-.vt-dim-left,
-.vt-dim-right {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgba(5, 6, 10, 0.72);
-  pointer-events: none;
-  z-index: 2;
-}
-.vt-dim-left { left: 0; border-radius: 11px 0 0 11px; }
-.vt-dim-right { right: 0; border-radius: 0 11px 11px 0; }
-
-/* Active Selection Frame */
-.vt-selection-bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgba(249, 115, 22, 0.08);
-  border-top: 3.5px solid #f97316;
-  border-bottom: 3.5px solid #f97316;
-  pointer-events: none;
-  z-index: 3;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-/* Removed / Cut Segment Overlay (Multi-Cut) */
-.vt-cut-overlays {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-.vt-cut-band {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(239, 68, 68, 0.6),
-    rgba(239, 68, 68, 0.6) 6px,
-    rgba(127, 29, 29, 0.6) 6px,
-    rgba(127, 29, 29, 0.6) 12px
-  );
-  border-left: 2px solid #ef4444;
-  border-right: 2px solid #ef4444;
-}
-
-/* Large Touch-Friendly Start & End Handles */
-.vt-handle {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 24px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #fb923c, #ea580c);
-  border: 2px solid #ffffff;
-  border-radius: 8px;
-  cursor: ew-resize;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
-  touch-action: none;
-  z-index: 5;
-  transition: transform 0.1s ease, filter 0.1s ease;
-}
-/* Invisible expanded touch target (44px wide) so mobile fingers grab effortlessly */
-.vt-handle::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  bottom: -8px;
-  left: -10px;
-  right: -10px;
-}
-.vt-handle::after {
-  content: '';
-  width: 4px;
-  height: 24px;
-  border-left: 1.5px solid rgba(255, 255, 255, 0.92);
-  border-right: 1.5px solid rgba(255, 255, 255, 0.92);
-}
-.vt-handle:hover,
-.vt-handle.dragging {
-  filter: brightness(1.08);
-  transform: translateX(-50%) scaleY(1.03);
-}
-.vt-handle:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
-
-/* Floating Live Time Tooltip on Handle */
-.vt-handle-tip {
-  position: absolute;
-  bottom: calc(100% + 7px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: #f97316;
-  color: #ffffff;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-.vt-handle:hover .vt-handle-tip,
-.vt-handle:focus-visible .vt-handle-tip,
-.vt-handle.dragging .vt-handle-tip {
-  opacity: 1;
-}
-
-/* Movable Playhead Needle */
+/* Draggable Vertical White Playhead (CapCut / VN style) */
 .vt-playhead {
   position: absolute;
-  top: -8px;
-  bottom: -8px;
+  top: -14px;
+  bottom: -6px;
   width: 2.5px;
   background: #ffffff;
   transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 6;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  z-index: 8;
+  cursor: ew-resize;
+  touch-action: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
 }
-.vt-playhead::before {
-  content: '';
+/* Expanded grab handle at top of playhead */
+.vt-playhead-cap {
   position: absolute;
-  top: -3px;
+  top: -4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   background: #ffffff;
-  border-radius: 3px 3px 50% 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  border-radius: 4px 4px 50% 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+/* Wide invisible touch grab area along playhead */
+.vt-playhead::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: -14px;
+  right: -14px;
 }
 
-.vt-timeline-hint {
-  margin-top: 8px;
-  font-size: 0.76rem;
-  color: var(--text-3);
+/* ============================================================================
+   5. CAPCUT / VN BOTTOM TOOLBAR (Scissors, Delete, Undo/Redo, Zoom, Export)
+   ============================================================================ */
+.vt-bottom-toolbar {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #13161f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.vt-tool-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-/* ============================================================================
-   PRIMARY ACTION BAR (Clean, Distraction-Free)
-   ============================================================================ */
-.vt-action-bar {
-  display: flex;
-  flex-wrap: wrap;
+/* CapCut/VN Icon Action Button */
+.vt-nle-toolbtn {
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface, rgba(255, 255, 255, 0.02));
-}
-.vt-action-left,
-.vt-action-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.vt-trim-cta {
-  min-width: 195px;
   justify-content: center;
+  gap: 4px;
+  min-width: 64px;
+  height: 54px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: #f4f4f5;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+.vt-nle-toolbtn svg { width: 18px; height: 18px; }
+.vt-nle-toolbtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(249, 115, 22, 0.6);
+}
+.vt-nle-toolbtn:active:not(:disabled) { transform: scale(0.97); }
+.vt-nle-toolbtn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+.vt-nle-toolbtn.split-accent {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.45);
+  color: #fb923c;
+}
+.vt-nle-toolbtn.split-accent:hover:not(:disabled) {
+  background: rgba(249, 115, 22, 0.25);
+  border-color: #f97316;
+  color: #ffffff;
+}
+.vt-nle-toolbtn.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fca5a5;
 }
 
-/* ============================================================================
-   COLLAPSIBLE ADVANCED OPTIONS DRAWER
-   ============================================================================ */
-.vt-advanced {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface-2, rgba(255, 255, 255, 0.02));
-  overflow: hidden;
+/* Zoom Pill inside Bottom Toolbar */
+.vt-zoom-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
 }
-.vt-advanced > summary {
+.vt-zoom-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #f4f4f5;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vt-zoom-btn:hover:not(:disabled) {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fb923c;
+}
+.vt-zoom-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+.vt-zoom-label {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #d4d4d8;
+  user-select: none;
+}
+
+.vt-export-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vt-export-btn {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 11px;
+}
+
+/* Compact Optional Export Settings Drawer */
+.vt-export-opts {
+  background: #101219;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.vt-export-opts > summary {
   list-style: none;
   cursor: pointer;
-  padding: 13px 18px;
-  font-size: 0.9rem;
+  padding: 10px 16px;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text);
+  color: #a1a1aa;
   display: flex;
   align-items: center;
   justify-content: space-between;
   user-select: none;
 }
-.vt-advanced > summary::-webkit-details-marker { display: none; }
-.vt-advanced-summary-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.vt-advanced-summary-tag {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--text-3);
-}
-.vt-advanced > summary svg {
-  width: 17px;
-  height: 17px;
-  transition: transform 0.18s ease;
-  color: var(--text-2);
-}
-.vt-advanced[open] > summary svg { transform: rotate(180deg); }
-
-.vt-advanced-body {
-  padding: 16px 18px 18px;
-  border-top: 1px solid var(--border);
-  display: grid;
-  gap: 18px;
-}
-.vt-adv-section-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-3);
-  margin-bottom: 8px;
-}
-.vt-adv-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-/* Manual Time Inputs & Frame Stepping inside Advanced */
-.vt-time-controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.vt-time-box {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.vt-time-box label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-2);
-}
-.vt-time-input-row {
-  display: flex;
-  gap: 6px;
-}
-.vt-time-input-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 8px 10px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface, #0f1115);
-  color: var(--text);
-  font-family: var(--font-mono, monospace);
-  font-size: 0.86rem;
-}
-.vt-frame-step-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-/* Mode Selector Cards */
-.vt-mode-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.vt-mode-btn {
-  text-align: left;
-  padding: 11px 13px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface, rgba(255, 255, 255, 0.02));
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease;
-  font-family: inherit;
-}
-.vt-mode-btn:hover { border-color: var(--brand, #f97316); }
-.vt-mode-btn.active {
-  border-color: var(--brand-vivid, #f97316);
-  background: var(--brand-soft, rgba(249, 115, 22, 0.12));
-}
-.vt-mode-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.86rem;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-.vt-mode-badge {
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--brand-soft-2, rgba(249, 115, 22, 0.2));
-  color: var(--brand-vivid, #f97316);
-}
-.vt-mode-desc {
-  display: block;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--text-2);
-}
-
-/* Cut Segments List (Remove Unwanted Sections) */
-.vt-cuts-box {
-  padding: 12px 14px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface, rgba(255, 255, 255, 0.02));
-}
-.vt-cut-chip-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
-}
-.vt-cut-chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  font-size: 0.8rem;
-  font-family: var(--font-mono, monospace);
-  color: var(--text);
-}
-.vt-cut-chip button {
-  background: none;
-  border: none;
-  color: #ef4444;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 2px 6px;
-  font-size: 0.85rem;
-}
-
-.vt-adv-row {
+.vt-export-opts > summary::-webkit-details-marker { display: none; }
+.vt-export-opts > summary:hover { color: #f4f4f5; }
+.vt-export-opts > summary svg { width: 15px; height: 15px; transition: transform 0.18s ease; }
+.vt-export-opts[open] > summary svg { transform: rotate(180deg); }
+.vt-export-opts-body {
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
+}
+.vt-export-opts-body .field label {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+}
+.vt-export-opts-body .field select {
+  background: #191c26;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
 }
 
 /* Alerts, Progress & Results */
@@ -724,6 +588,7 @@
 .vt-alert.info { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.08); color: var(--text); }
 
 .vt-progress-card {
+  margin-top: 14px;
   padding: 15px 18px;
   border-radius: 14px;
   border: 1px solid var(--brand-border, rgba(249, 115, 22, 0.35));
@@ -786,17 +651,17 @@
 
 @media (max-width: 820px) {
   .vt-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vt-compare-grid, .vt-adv-grid-2, .vt-adv-row { grid-template-columns: 1fr; }
+  .vt-compare-grid, .vt-export-opts-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .vt-time-controls, .vt-mode-grid, .vt-edu-grid { grid-template-columns: 1fr; }
-  .vt-action-bar { flex-direction: column; align-items: stretch; }
-  .vt-action-left, .vt-action-right { width: 100%; }
-  .vt-action-left .btn, .vt-action-right .btn { flex: 1; justify-content: center; }
+  .vt-edu-grid { grid-template-columns: 1fr; }
+  .vt-bottom-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .vt-tool-cluster { justify-content: space-between; }
+  .vt-nle-toolbtn { flex: 1; min-width: 56px; padding: 6px 6px; }
+  .vt-export-cluster { width: 100%; }
+  .vt-export-cluster .btn { flex: 1; justify-content: center; }
   .vt-result-actions { flex-direction: column; }
   .vt-result-actions .btn { width: 100%; justify-content: center; }
-  .vt-track-wrap { height: 68px; }
-  .vt-handle { width: 30px; }
-  .vt-timeline-panel { padding: 14px 12px 16px; }
+  .vt-track-wrap { height: 70px; }
   .vt-vol-slider { display: none; }
 }

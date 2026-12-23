@@ -1,18 +1,14 @@
 /**
- * PIXNIVO Video Trimmer & Cutter — 100% Browser-Based FFmpeg.wasm NLE Engine
+ * PIXNIVO Timeline Video Editor & Trimmer — CapCut / VN Style NLE Engine
  *
- * Features:
- * - Reuses existing self-hosted FFmpeg.wasm worker & core wrappers (lazy-loaded on demand).
- * - Multi-Core FFmpeg (4 encoder threads + 1 decoder thread) when Cross-Origin Isolation is active,
- *   with automatic single-thread fallback and stall watchdog.
- * - Magic-byte container validation + <video> metadata probe (MP4, MOV, WebM, M4V, AVI, MKV).
- * - Interactive pointer-event timeline (mouse + touch) with Start/End handles, scrub playhead,
- *   frame stepping (-1/+1 frame), playback speed, volume/mute, fullscreen, and Preview Selected Clip.
- * - Two processing modes:
- *     1) Fast Trim: instant stream copy (-c copy) with zero re-encoding & 100% original quality.
- *     2) Precise Trim: frame-accurate re-encode (H.264 / WebM VP8) with optional quality/resolution/audio controls.
- * - Remove Unwanted Sections (Multi-Cut): mark one or more middle ranges to exclude and splice
- *   all kept segments seamlessly with accurate audio-video synchronization.
+ * 100% client-side browser editing powered by HTML5 + FFmpeg.wasm:
+ * - Real clip-based filmstrip timeline (zero Start/End text boxes).
+ * - Master video frame thumbnail extractor -> instant per-clip filmstrip rendering.
+ * - Draggable vertical white playhead + ruler/track scrubbing + Play/Pause + -1f/+1f frame step.
+ * - Split Tool (Scissors) at playhead -> unlimited multi-clip splitting.
+ * - Delete Selected Clip -> automatic ripple-join of remaining clips + seamless live playback.
+ * - Full Undo / Redo history stack (buttons + Ctrl+Z / Ctrl+Y) + Timeline Zoom (1x-4x).
+ * - Multi-Core FFmpeg.wasm export (lossless stream copy for single clip, filter_complex concat for multi-clip).
  */
 
 const P = window.Pixnivo;
@@ -22,6 +18,7 @@ const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent ||
 const WARN_SIZE_BYTES = (IS_MOBILE ? 200 : 500) * 1024 * 1024;
 const MAX_SIZE_BYTES = (IS_MOBILE ? 512 : 1024) * 1024 * 1024;
 const FRAME_STEP_SEC = 1 / 30;
+const MIN_CLIP_SEC = 0.15;
 
 const CAN_MULTITHREAD =
   typeof window !== 'undefined' &&
@@ -42,22 +39,32 @@ const WASM_SOURCES_ST = [
 ];
 const SUPPORTED_EXTS = new Set(['mp4', 'mov', 'webm', 'm4v', 'avi', 'mkv']);
 
-// State
+// ============================================================================
+// EDITOR STATE
+// ============================================================================
 let currentFile = null;
-let currentMeta = { width: 0, height: 0, duration: 0, formatLabel: 'Unknown', ext: 'mp4', hasAudio: true };
+let currentMeta = { width: 0, height: 0, duration: 0, formatLabel: 'MP4', ext: 'mp4' };
 let origObjectUrl = null;
 let outObjectUrl = null;
 let outBlob = null;
 let outFilename = '';
 
-let trimStart = 0;
-let trimEnd = 0;
-let cutSegments = []; // [{ id, start, end }] — unwanted middle ranges to remove
-let trimMode = 'fast'; // 'fast' | 'precise'
-let previewClipActive = false;
-let timelineZoom = 1; // 1 | 2 | 3 | 4
+let clips = [];            // [{ id, srcStart, srcEnd }]
+let selectedClipId = null;
+let playheadTime = 0;      // Current position in edited timeline seconds
+let activePlayClipIdx = 0;
+let timelineZoom = 1;      // 1 | 2 | 3 | 4
+let nextClipSeq = 1;
+
+let undoStack = [];
+let redoStack = [];
+
+// Master extracted filmstrip (drawn once per video, sliced instantaneously into each clip)
+let masterFilmstrip = null;
+let filmstripReady = false;
 let filmstripJobId = 0;
 
+// FFmpeg state
 let ffmpegInstance = null;
 let ffmpegIsMt = false;
 let cachedWasmUrlMt = null;
@@ -65,8 +72,11 @@ let cachedWasmUrlSt = null;
 let isProcessing = false;
 let cancelRequested = false;
 let elapsedTimer = null;
+let isScrubbing = false;
 
-// DOM refs
+// ============================================================================
+// DOM REFS
+// ============================================================================
 const dropzone = $('vtDropzone');
 const fileInput = $('vtFileInput');
 const browseBtn = $('vtBrowseBtn');
@@ -78,76 +88,52 @@ const workspace = $('vtWorkspace');
 const videoEl = $('vtVideo');
 const videoWrap = $('vtVideoWrap');
 const fileNameEl = $('vtFileName');
-const replaceBtn = $('vtReplaceBtn');
-const removeBtn = $('vtRemoveBtn');
 const metaSizeEl = $('vtMetaSize');
 const metaDurationEl = $('vtMetaDuration');
 const metaDimsEl = $('vtMetaDims');
 const metaFormatEl = $('vtMetaFormat');
+const resetTimelineBtn = $('vtResetTimelineBtn');
+const replaceBtn = $('vtReplaceBtn');
+const removeBtn = $('vtRemoveBtn');
 
 // Transport
 const playPauseBtn = $('vtPlayPauseBtn');
-const stepBackBtn = $('vtStepBackBtn');
-const stepFwdBtn = $('vtStepFwdBtn');
-const timeReadout = $('vtTimeReadout');
+const prevFrameBtn = $('vtPrevFrameBtn');
+const nextFrameBtn = $('vtNextFrameBtn');
+const curTimeEl = $('vtCurTime');
+const totalTimeEl = $('vtTotalTime');
 const muteBtn = $('vtMuteBtn');
 const volSlider = $('vtVolSlider');
 const speedSelect = $('vtSpeedSelect');
 const fullscreenBtn = $('vtFullscreenBtn');
 
 // Timeline
-const statStartEl = $('vtStatStart');
-const statEndEl = $('vtStatEnd');
-const statDurationEl = $('vtStatDuration');
-const zoomOutBtn = $('vtZoomOutBtn');
-const zoomInBtn = $('vtZoomInBtn');
-const zoomLabelEl = $('vtZoomLabel');
-const timelineScroll = $('vtTimelineScroll');
+const clipCountBadge = $('vtClipCountBadge');
+const selectionHint = $('vtSelectionHint');
 const timelineInner = $('vtTimelineInner');
 const rulerEl = $('vtRuler');
 const trackWrap = $('vtTrackWrap');
-const filmstripCanvas = $('vtFilmstripCanvas');
+const clipsRow = $('vtClipsRow');
 const filmstripStatus = $('vtFilmstripStatus');
-const dimLeft = $('vtDimLeft');
-const dimRight = $('vtDimRight');
-const selectionBar = $('vtSelectionBar');
-const cutOverlays = $('vtCutOverlays');
-const handleLeft = $('vtHandleLeft');
-const handleRight = $('vtHandleRight');
-const tipLeft = $('vtTipLeft');
-const tipRight = $('vtTipRight');
-const playhead = $('vtPlayhead');
+const playheadEl = $('vtPlayhead');
 
-// Manual inputs & actions
-const startInput = $('vtStartInput');
-const endInput = $('vtEndInput');
-const setStartBtn = $('vtSetStartBtn');
-const setEndBtn = $('vtSetEndBtn');
-const previewClipBtn = $('vtPreviewClipBtn');
-const resetSelBtn = $('vtResetSelBtn');
-
-// Mode & Cut Sections
-const modeButtons = Array.from(document.querySelectorAll('.vt-mode-btn'));
-const modeNote = $('vtModeNote');
-const addCutBtn = $('vtAddCutBtn');
-const clearCutsBtn = $('vtClearCutsBtn');
-const cutListEl = $('vtCutList');
-const cutHintEl = $('vtCutHint');
-
-// Output Settings
-const outFormatSelect = $('vtOutFormat');
-const outQualitySelect = $('vtOutQuality');
-const outCrfField = $('vtOutCrfField');
-const outCrfRange = $('vtOutCrfRange');
-const outCrfVal = $('vtOutCrfVal');
-const outAudioSelect = $('vtOutAudio');
-const outResSelect = $('vtOutRes');
-const fastTrimSettingsNote = $('vtFastTrimNote');
-const reencodeControlsWrap = $('vtReencodeControls');
-
-// Process & Progress
-const trimBtn = $('vtTrimBtn');
+// Bottom Toolbar
+const splitBtn = $('vtSplitBtn');
+const deleteClipBtn = $('vtDeleteClipBtn');
+const undoBtn = $('vtUndoBtn');
+const redoBtn = $('vtRedoBtn');
+const zoomOutBtn = $('vtZoomOutBtn');
+const zoomInBtn = $('vtZoomInBtn');
+const zoomLabelEl = $('vtZoomLabel');
+const exportBtn = $('vtExportBtn');
 const cancelBtn = $('vtCancelBtn');
+
+// Export options
+const outFormatSelect = $('vtOutFormat');
+const outResSelect = $('vtOutRes');
+const outAudioSelect = $('vtOutAudio');
+
+// Progress & Results
 const progressCard = $('vtProgressCard');
 const progressStatus = $('vtProgressStatus');
 const progressPct = $('vtProgressPct');
@@ -155,7 +141,6 @@ const progressFill = $('vtProgressFill');
 const progressMetaLeft = $('vtProgressMetaLeft');
 const progressMetaRight = $('vtProgressMetaRight');
 
-// Results
 const resultsSection = $('vtResults');
 const doneBadge = $('vtDoneBadge');
 const resOrigDur = $('vtResOrigDur');
@@ -178,51 +163,25 @@ if (engineBadge) {
 }
 
 // ============================================================================
-// TIME FORMATTING & PARSING
+// HELPERS
 // ============================================================================
 function showAlert(el, msg, type = 'error') {
   if (!el) return;
-  if (!msg) {
-    el.hidden = true;
-    el.textContent = '';
-    return;
-  }
+  if (!msg) { el.hidden = true; el.textContent = ''; return; }
   el.className = `vt-alert ${type}`;
   el.textContent = msg;
   el.hidden = false;
 }
 
-function formatTime(sec, includeHours = false) {
+function formatTime(sec) {
   if (!isFinite(sec) || sec < 0) sec = 0;
   const h = Math.floor(sec / 3600);
   const m = Math.floor((sec % 3600) / 60);
   const s = sec % 60;
   const sStr = s.toFixed(2).padStart(5, '0');
-  if (includeHours || h > 0) {
-    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${sStr}`;
-  }
-  return `${String(m).padStart(2, '0')}:${sStr}`;
-}
-
-function formatTimeHMS(sec) {
-  if (!isFinite(sec) || sec < 0) sec = 0;
-  // Floor to centiseconds so formatted End Time never rounds above actual video duration
-  const floored = Math.floor(sec * 100 + 1e-6) / 100;
-  const h = Math.floor(floored / 3600);
-  const m = Math.floor((floored % 3600) / 60);
-  const s = floored % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
-}
-
-function parseTimeString(str) {
-  const clean = String(str || '').trim();
-  if (!clean) return NaN;
-  if (/^\d+(\.\d+)?$/.test(clean)) return parseFloat(clean);
-  const parts = clean.split(':').map(Number);
-  if (parts.some(n => !isFinite(n) || n < 0)) return NaN;
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  return NaN;
+  return h > 0
+    ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${sStr}`
+    : `${String(m).padStart(2, '0')}:${sStr}`;
 }
 
 function parseFfmpegTime(line) {
@@ -233,6 +192,77 @@ function parseFfmpegTime(line) {
 
 function revokeUrl(url) {
   if (url) { try { URL.revokeObjectURL(url); } catch {} }
+}
+
+function getTotalTimelineDuration() {
+  return clips.reduce((sum, c) => sum + Math.max(0, c.srcEnd - c.srcStart), 0);
+}
+
+function timelineToSource(tSec) {
+  const total = getTotalTimelineDuration();
+  if (!clips.length || total <= 0) return { clip: null, clipIndex: -1, srcTime: 0, offsetInClip: 0 };
+  const clamped = Math.max(0, Math.min(total, tSec));
+  let acc = 0;
+  for (let i = 0; i < clips.length; i++) {
+    const c = clips[i];
+    const dur = c.srcEnd - c.srcStart;
+    if (clamped <= acc + dur || i === clips.length - 1) {
+      const offset = Math.max(0, Math.min(dur, clamped - acc));
+      return { clip: c, clipIndex: i, srcTime: c.srcStart + offset, offsetInClip: offset, clipStartTimeline: acc };
+    }
+    acc += dur;
+  }
+  const last = clips[clips.length - 1];
+  return { clip: last, clipIndex: clips.length - 1, srcTime: last.srcEnd, offsetInClip: last.srcEnd - last.srcStart, clipStartTimeline: total - (last.srcEnd - last.srcStart) };
+}
+
+function sourceToTimeline(clipIndex, srcTime) {
+  if (clipIndex < 0 || clipIndex >= clips.length) return 0;
+  let acc = 0;
+  for (let i = 0; i < clipIndex; i++) acc += clips[i].srcEnd - clips[i].srcStart;
+  const c = clips[clipIndex];
+  return acc + Math.max(0, Math.min(c.srcEnd - c.srcStart, srcTime - c.srcStart));
+}
+
+// ============================================================================
+// UNDO / REDO HISTORY
+// ============================================================================
+function cloneState() {
+  return {
+    clips: clips.map(c => ({ ...c })),
+    selectedClipId,
+    playheadTime
+  };
+}
+
+function pushUndoSnapshot() {
+  undoStack.push(cloneState());
+  if (undoStack.length > 50) undoStack.shift();
+  redoStack = [];
+  syncToolbarStates();
+}
+
+function applySnapshot(snap) {
+  clips = snap.clips.map(c => ({ ...c }));
+  selectedClipId = snap.selectedClipId;
+  playheadTime = Math.max(0, Math.min(getTotalTimelineDuration(), snap.playheadTime));
+  renderTimeline();
+  seekTimelineTo(playheadTime, true);
+  syncToolbarStates();
+}
+
+function undoEdit() {
+  if (!undoStack.length || isProcessing) return;
+  redoStack.push(cloneState());
+  applySnapshot(undoStack.pop());
+  P.toast('Undid last edit', { type: 'info' });
+}
+
+function redoEdit() {
+  if (!redoStack.length || isProcessing) return;
+  undoStack.push(cloneState());
+  applySnapshot(redoStack.pop());
+  P.toast('Redid edit', { type: 'info' });
 }
 
 // ============================================================================
@@ -274,10 +304,10 @@ function probeVideoBlob(blob) {
     const v = document.createElement('video');
     v.preload = 'metadata';
     v.muted = true;
-    let doneFlag = false;
+    let done = false;
     const finish = res => {
-      if (doneFlag) return;
-      doneFlag = true;
+      if (done) return;
+      done = true;
       URL.revokeObjectURL(url);
       resolve(res);
     };
@@ -300,79 +330,30 @@ function probeVideoBlob(blob) {
 }
 
 // ============================================================================
-// KEPT SEGMENTS MATH (Supports Trim Range + Multiple Removed Cut Sections)
+// MASTER FILMSTRIP THUMBNAIL EXTRACTOR
 // ============================================================================
-function getRetainedSegments() {
-  const dur = currentMeta.duration || 0;
-  if (dur <= 0 || trimEnd <= trimStart) return [];
+async function extractMasterFilmstrip(url, duration) {
+  const jobId = ++filmstripJobId;
+  filmstripReady = false;
+  masterFilmstrip = null;
 
-  // Normalize & merge overlapping cut segments clipped inside [trimStart, trimEnd]
-  const clipped = cutSegments
-    .map(c => ({ start: Math.max(trimStart, c.start), end: Math.min(trimEnd, c.end) }))
-    .filter(c => c.end - c.start >= 0.05)
-    .sort((a, b) => a.start - b.start);
-
-  const merged = [];
-  for (const c of clipped) {
-    if (!merged.length || c.start > merged[merged.length - 1].end) {
-      merged.push({ ...c });
-    } else {
-      merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, c.end);
-    }
-  }
-
-  const kept = [];
-  let cursor = trimStart;
-  for (const c of merged) {
-    if (c.start - cursor >= 0.05) {
-      kept.push({ start: cursor, end: c.start });
-    }
-    cursor = Math.max(cursor, c.end);
-  }
-  if (trimEnd - cursor >= 0.05) {
-    kept.push({ start: cursor, end: trimEnd });
-  }
-  return kept;
-}
-
-function getSelectedDurationSec() {
-  return getRetainedSegments().reduce((sum, s) => sum + (s.end - s.start), 0);
-}
-
-// ============================================================================
-// REAL VIDEO FRAME THUMBNAIL FILMSTRIP GENERATOR
-// ============================================================================
-function clearFilmstrip(msg = '') {
-  filmstripJobId++;
-  if (filmstripCanvas) {
-    const ctx = filmstripCanvas.getContext('2d');
-    if (ctx) ctx.clearRect(0, 0, filmstripCanvas.width, filmstripCanvas.height);
-  }
-  if (filmstripStatus) {
-    filmstripStatus.textContent = msg;
-    filmstripStatus.classList.toggle('hidden', !msg);
-  }
-}
-
-async function generateFilmstripThumbnails(url, duration) {
-  if (!filmstripCanvas || !url || !isFinite(duration) || duration <= 0) {
-    clearFilmstrip('');
+  if (!url || !isFinite(duration) || duration <= 0) {
+    if (filmstripStatus) filmstripStatus.classList.add('hidden');
     return;
   }
-  const jobId = ++filmstripJobId;
-  const frameCount = IS_MOBILE ? 10 : 14;
-  const tileW = 128;
-  const tileH = 76;
-  filmstripCanvas.width = tileW * frameCount;
-  filmstripCanvas.height = tileH;
 
-  const ctx = filmstripCanvas.getContext('2d');
-  if (!ctx) return;
-  ctx.fillStyle = '#141720';
-  ctx.fillRect(0, 0, filmstripCanvas.width, filmstripCanvas.height);
+  const frameCount = IS_MOBILE ? 12 : 16;
+  const tileW = 128;
+  const tileH = 78;
+  const canvas = document.createElement('canvas');
+  canvas.width = tileW * frameCount;
+  canvas.height = tileH;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#181c26';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   if (filmstripStatus) {
-    filmstripStatus.textContent = 'Generating video frames…';
+    filmstripStatus.textContent = 'Generating video thumbnails…';
     filmstripStatus.classList.remove('hidden');
   }
 
@@ -380,23 +361,19 @@ async function generateFilmstripThumbnails(url, duration) {
   extractor.muted = true;
   extractor.playsInline = true;
   extractor.preload = 'auto';
-  extractor.crossOrigin = 'anonymous';
   extractor.src = url;
 
-  const waitLoaded = new Promise(resolve => {
+  const ready = await new Promise(resolve => {
     const t = setTimeout(() => resolve(false), 6000);
     extractor.onloadeddata = () => { clearTimeout(t); resolve(true); };
     extractor.onerror = () => { clearTimeout(t); resolve(false); };
+    extractor.load();
   });
-  extractor.load();
-  const ready = await waitLoaded;
+
   if (!ready || jobId !== filmstripJobId || extractor.videoWidth === 0) {
     extractor.removeAttribute('src');
     extractor.load();
-    if (jobId === filmstripJobId && filmstripStatus) {
-      filmstripStatus.textContent = '';
-      filmstripStatus.classList.add('hidden');
-    }
+    if (jobId === filmstripJobId && filmstripStatus) filmstripStatus.classList.add('hidden');
     return;
   }
 
@@ -404,7 +381,6 @@ async function generateFilmstripThumbnails(url, duration) {
   const vh = extractor.videoHeight;
   const srcAspect = vw / Math.max(1, vh);
   const dstAspect = tileW / tileH;
-
   let sx = 0, sy = 0, sw = vw, sh = vh;
   if (srcAspect > dstAspect) {
     sw = vh * dstAspect;
@@ -416,55 +392,75 @@ async function generateFilmstripThumbnails(url, duration) {
 
   const seekTo = tSec => new Promise(resolve => {
     let settled = false;
-    const finish = () => {
+    const done = () => {
       if (settled) return;
       settled = true;
-      extractor.removeEventListener('seeked', onSeeked);
+      extractor.removeEventListener('seeked', done);
       resolve();
     };
-    const onSeeked = () => finish();
-    extractor.addEventListener('seeked', onSeeked, { once: true });
-    setTimeout(finish, 900);
-    try {
-      extractor.currentTime = Math.max(0, Math.min(duration - 0.02, tSec));
-    } catch {
-      finish();
-    }
+    extractor.addEventListener('seeked', done, { once: true });
+    setTimeout(done, 850);
+    try { extractor.currentTime = Math.max(0, Math.min(duration - 0.02, tSec)); } catch { done(); }
   });
+
+  masterFilmstrip = canvas;
 
   for (let i = 0; i < frameCount; i++) {
     if (jobId !== filmstripJobId) break;
-    const sampleTime = frameCount === 1 ? 0 : (duration * (i + 0.5)) / frameCount;
-    await seekTo(sampleTime);
+    const sampleT = (duration * (i + 0.5)) / frameCount;
+    await seekTo(sampleT);
     if (jobId !== filmstripJobId) break;
     try {
       ctx.drawImage(extractor, sx, sy, sw, sh, i * tileW, 0, tileW, tileH);
       if (i > 0) {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
         ctx.fillRect(i * tileW, 0, 1, tileH);
       }
-      if (i === 0 && filmstripStatus) {
-        filmstripStatus.classList.add('hidden');
+      if (i === 0) {
+        filmstripReady = true;
+        if (filmstripStatus) filmstripStatus.classList.add('hidden');
       }
+      paintAllClipCanvases();
     } catch {}
   }
 
   extractor.pause();
   extractor.removeAttribute('src');
   extractor.load();
-  if (jobId === filmstripJobId && filmstripStatus) {
-    filmstripStatus.classList.add('hidden');
+  if (jobId === filmstripJobId) {
+    filmstripReady = true;
+    if (filmstripStatus) filmstripStatus.classList.add('hidden');
+    paintAllClipCanvases();
   }
 }
 
+function paintAllClipCanvases() {
+  if (!masterFilmstrip || !currentMeta.duration) return;
+  const origDur = currentMeta.duration;
+  const mW = masterFilmstrip.width;
+  const mH = masterFilmstrip.height;
+
+  clips.forEach(c => {
+    const canvas = clipsRow.querySelector(`canvas[data-clip-canvas="${c.id}"]`);
+    if (!canvas) return;
+    const sx = Math.max(0, (c.srcStart / origDur) * mW);
+    const sw = Math.max(2, ((c.srcEnd - c.srcStart) / origDur) * mW);
+    const targetW = Math.max(64, Math.round(sw));
+    if (canvas.width !== targetW || canvas.height !== mH) {
+      canvas.width = targetW;
+      canvas.height = mH;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(masterFilmstrip, sx, 0, sw, mH, 0, 0, canvas.width, canvas.height);
+  });
+}
+
 // ============================================================================
-// TIMELINE & UI SYNCHRONIZATION
+// TIMELINE RENDERING & PLAYHEAD SYNC
 // ============================================================================
 function setTimelineZoom(nextZoom) {
   timelineZoom = Math.max(1, Math.min(4, nextZoom));
-  if (timelineInner) {
-    timelineInner.style.width = `${timelineZoom * 100}%`;
-  }
+  if (timelineInner) timelineInner.style.width = `${timelineZoom * 100}%`;
   if (zoomLabelEl) zoomLabelEl.textContent = `${timelineZoom}×`;
   if (zoomOutBtn) zoomOutBtn.disabled = timelineZoom <= 1;
   if (zoomInBtn) zoomInBtn.disabled = timelineZoom >= 4;
@@ -473,211 +469,218 @@ function setTimelineZoom(nextZoom) {
 
 function renderRuler() {
   if (!rulerEl) return;
-  const dur = currentMeta.duration || 0;
+  const total = getTotalTimelineDuration();
   const ticks = (IS_MOBILE ? 4 : 6) * timelineZoom;
   const labels = [];
   for (let i = 0; i <= ticks; i++) {
-    labels.push(`<span>${formatTime((dur * i) / ticks)}</span>`);
+    labels.push(`<span>${formatTime((total * i) / ticks)}</span>`);
   }
   rulerEl.innerHTML = labels.join('');
 }
 
-function updateTimelineUI() {
-  const dur = currentMeta.duration || 0;
-  if (dur <= 0) return;
+function renderTimeline() {
+  const total = getTotalTimelineDuration();
+  renderRuler();
 
-  const leftPct = Math.max(0, Math.min(100, (trimStart / dur) * 100));
-  const rightPct = Math.max(leftPct, Math.min(100, (trimEnd / dur) * 100));
-
-  dimLeft.style.width = `${leftPct}%`;
-  dimRight.style.width = `${100 - rightPct}%`;
-  selectionBar.style.left = `${leftPct}%`;
-  selectionBar.style.width = `${rightPct - leftPct}%`;
-  handleLeft.style.left = `${leftPct}%`;
-  handleRight.style.left = `${rightPct}%`;
-
-  handleLeft.setAttribute('aria-valuenow', trimStart.toFixed(2));
-  handleLeft.setAttribute('aria-valuemax', dur.toFixed(2));
-  handleRight.setAttribute('aria-valuenow', trimEnd.toFixed(2));
-  handleRight.setAttribute('aria-valuemax', dur.toFixed(2));
-
-  // Render red striped overlays for excluded cut sections
-  cutOverlays.innerHTML = cutSegments
-    .map(c => {
-      const l = (Math.max(0, c.start) / dur) * 100;
-      const w = (Math.max(0, Math.min(dur, c.end) - Math.max(0, c.start)) / dur) * 100;
-      return `<div class="vt-cut-band" style="left:${l}%;width:${w}%;"></div>`;
+  clipsRow.innerHTML = clips
+    .map((c, idx) => {
+      const dur = c.srcEnd - c.srcStart;
+      const pct = total > 0 ? (dur / total) * 100 : 100;
+      const isSel = c.id === selectedClipId;
+      return `
+        <div class="vt-clip-item${isSel ? ' selected' : ''}" data-clip-id="${c.id}" role="listitem"
+             style="flex: 0 0 ${pct.toFixed(4)}%;" title="Clip ${idx + 1} (${dur.toFixed(2)}s) — Click to select">
+          <canvas class="vt-clip-canvas" data-clip-canvas="${c.id}" aria-hidden="true"></canvas>
+          <span class="vt-clip-label">Clip ${idx + 1} · ${dur.toFixed(1)}s</span>
+        </div>`;
     })
     .join('');
 
-  const keptDur = getSelectedDurationSec();
-  const startFmt = formatTime(trimStart);
-  const endFmt = formatTime(trimEnd);
-  statStartEl.textContent = startFmt;
-  statEndEl.textContent = endFmt;
-  statDurationEl.textContent = `${keptDur.toFixed(2)}s`;
-  if (tipLeft) tipLeft.textContent = startFmt;
-  if (tipRight) tipRight.textContent = endFmt;
+  paintAllClipCanvases();
 
-  if (document.activeElement !== startInput) startInput.value = formatTimeHMS(trimStart);
-  if (document.activeElement !== endInput) endInput.value = formatTimeHMS(trimEnd);
+  if (clipCountBadge) {
+    clipCountBadge.textContent = `${clips.length} Clip${clips.length === 1 ? '' : 's'} · ${formatTime(total)}`;
+  }
+  if (totalTimeEl) totalTimeEl.textContent = formatTime(total);
 
-  renderCutList();
-  syncModeAndSettingsUI();
+  updatePlayheadPositionUI();
+  syncToolbarStates();
 }
 
-function updatePlayheadUI() {
-  const dur = currentMeta.duration || 0;
-  const cur = videoEl ? videoEl.currentTime || 0 : 0;
-  const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
-  playhead.style.left = `${pct}%`;
-  timeReadout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+function updatePlayheadPositionUI() {
+  const total = getTotalTimelineDuration();
+  const pct = total > 0 ? Math.max(0, Math.min(100, (playheadTime / total) * 100)) : 0;
+  playheadEl.style.left = `${pct}%`;
+  playheadEl.setAttribute('aria-valuenow', playheadTime.toFixed(2));
+  playheadEl.setAttribute('aria-valuemax', total.toFixed(2));
+  if (curTimeEl) curTimeEl.textContent = formatTime(playheadTime);
+  if (totalTimeEl) totalTimeEl.textContent = formatTime(total);
 }
 
-function renderCutList() {
-  if (!cutListEl) return;
-  if (!cutSegments.length) {
-    cutListEl.innerHTML = '';
-    clearCutsBtn.hidden = true;
-    cutHintEl.textContent = 'Select a range on the timeline and click "Mark Range to Remove" to cut out unwanted middle sections.';
-    return;
+function seekTimelineTo(tSec, syncVideo = true) {
+  const total = getTotalTimelineDuration();
+  playheadTime = Math.max(0, Math.min(total, tSec));
+  const mapped = timelineToSource(playheadTime);
+  activePlayClipIdx = Math.max(0, mapped.clipIndex);
+  if (syncVideo && videoEl && mapped.clip) {
+    try { videoEl.currentTime = mapped.srcTime; } catch {}
   }
-  clearCutsBtn.hidden = false;
-  cutHintEl.textContent = `${cutSegments.length} unwanted section${cutSegments.length > 1 ? 's' : ''} marked in red will be removed and the remaining clips joined seamlessly.`;
-  cutListEl.innerHTML = cutSegments
-    .map(c => `
-      <div class="vt-cut-chip">
-        <span>Cut: ${formatTime(c.start)} → ${formatTime(c.end)} (-${(c.end - c.start).toFixed(1)}s)</span>
-        <button type="button" data-del-cut="${c.id}" aria-label="Remove cut segment">&times;</button>
-      </div>`)
-    .join('');
+  updatePlayheadPositionUI();
+  syncToolbarStates();
 }
 
-function syncModeAndSettingsUI() {
-  const hasCuts = cutSegments.length > 0;
-  const fmtMismatch = outFormatSelect.value === 'webm' && currentMeta.ext !== 'webm';
-  const resChanged = outResSelect.value !== 'original';
-  const qualChanged = outQualitySelect.value !== 'original';
+function syncToolbarStates() {
+  const total = getTotalTimelineDuration();
+  const hasFile = Boolean(currentFile) && total > 0;
+  const mapped = timelineToSource(playheadTime);
+  const canSplit = hasFile && !isProcessing && mapped.clip &&
+    mapped.offsetInClip >= MIN_CLIP_SEC &&
+    (mapped.clip.srcEnd - mapped.clip.srcStart - mapped.offsetInClip) >= MIN_CLIP_SEC;
 
-  // Multi-cut or format/resolution/quality changes require Precise Trim (re-encoding)
-  const mustPrecise = hasCuts || fmtMismatch || resChanged || qualChanged;
-  if (mustPrecise && trimMode === 'fast') {
-    trimMode = 'precise';
-  }
+  if (splitBtn) splitBtn.disabled = !hasFile || isProcessing;
+  if (deleteClipBtn) deleteClipBtn.disabled = !hasFile || isProcessing || clips.length <= 1 || !selectedClipId;
+  if (undoBtn) undoBtn.disabled = !undoStack.length || isProcessing;
+  if (redoBtn) redoBtn.disabled = !redoStack.length || isProcessing;
+  if (exportBtn) exportBtn.disabled = !hasFile || isProcessing;
 
-  modeButtons.forEach(b => {
-    const on = b.dataset.mode === trimMode;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-
-  const isFast = trimMode === 'fast';
-  if (reencodeControlsWrap) {
-    reencodeControlsWrap.hidden = isFast;
-  }
-  if (fastTrimSettingsNote) {
-    fastTrimSettingsNote.hidden = !isFast;
-  }
-
-  if (modeNote) {
-    if (hasCuts) {
-      modeNote.textContent = 'Multi-section removal automatically uses Precise Trim so retained clips splice together cleanly with locked audio sync.';
-      modeNote.hidden = false;
-    } else if (isFast) {
-      modeNote.textContent = 'Fast Trim uses lossless stream copying (no video re-encoding). Cuts complete in seconds with 100% original quality, aligned to nearest keyframes.';
-      modeNote.hidden = false;
+  if (selectionHint && hasFile) {
+    if (clips.length === 1) {
+      selectionHint.textContent = canSplit
+        ? 'Click Split (Scissors) to cut at the white playhead.'
+        : 'Drag the white playhead into the clip, then click Split (Scissors) to cut.';
     } else {
-      modeNote.textContent = 'Precise Trim re-encodes the selected clip for frame-accurate start and end boundaries and supports format, quality, and resolution controls.';
-      modeNote.hidden = false;
+      const idx = clips.findIndex(c => c.id === selectedClipId);
+      selectionHint.textContent = idx >= 0
+        ? `Clip ${idx + 1} selected — click Delete to remove it, or Split again.`
+        : 'Click any clip to select it, then press Delete to remove it.';
     }
   }
-
-  trimBtn.disabled = !currentFile || isProcessing || getSelectedDurationSec() < 0.1;
 }
 
 // ============================================================================
-// TIMELINE POINTER DRAGGING (Mouse + Touch)
+// CORE NLE ACTIONS: SPLIT (SCISSORS) & DELETE CLIP
+// ============================================================================
+function splitAtPlayhead() {
+  if (!currentFile || isProcessing) return;
+  const mapped = timelineToSource(playheadTime);
+  if (!mapped.clip) return;
+
+  const clipDur = mapped.clip.srcEnd - mapped.clip.srcStart;
+  if (mapped.offsetInClip < MIN_CLIP_SEC || clipDur - mapped.offsetInClip < MIN_CLIP_SEC) {
+    P.toast('Move the playhead inside a clip (at least 0.15s from edges) to split.', { type: 'warning' });
+    return;
+  }
+
+  pushUndoSnapshot();
+  const splitSrc = mapped.srcTime;
+  const leftClip = { id: `clip-${nextClipSeq++}`, srcStart: mapped.clip.srcStart, srcEnd: splitSrc };
+  const rightClip = { id: `clip-${nextClipSeq++}`, srcStart: splitSrc, srcEnd: mapped.clip.srcEnd };
+
+  clips.splice(mapped.clipIndex, 1, leftClip, rightClip);
+  selectedClipId = rightClip.id;
+  activePlayClipIdx = mapped.clipIndex + 1;
+
+  renderTimeline();
+  P.toast(`Split at ${formatTime(playheadTime)} (${clips.length} clips)`, { type: 'success' });
+}
+
+function deleteSelectedClip() {
+  if (!currentFile || isProcessing) return;
+  if (clips.length <= 1) {
+    P.toast('Split the video first so you have at least 2 clips before deleting.', { type: 'warning' });
+    return;
+  }
+  const idx = clips.findIndex(c => c.id === selectedClipId);
+  if (idx < 0) return;
+
+  videoEl.pause();
+  pushUndoSnapshot();
+
+  // Compute timeline start of deleted clip so playhead lands cleanly at the splice point
+  let spliceTimeline = 0;
+  for (let i = 0; i < idx; i++) spliceTimeline += clips[i].srcEnd - clips[i].srcStart;
+
+  clips.splice(idx, 1);
+  const nextSelIdx = Math.min(idx, clips.length - 1);
+  selectedClipId = clips[nextSelIdx].id;
+
+  const newTotal = getTotalTimelineDuration();
+  playheadTime = Math.max(0, Math.min(newTotal, spliceTimeline));
+  renderTimeline();
+  seekTimelineTo(playheadTime, true);
+  P.toast(`Clip deleted · ${clips.length} clip${clips.length === 1 ? '' : 's'} remaining (${formatTime(newTotal)})`, { type: 'info' });
+}
+
+function resetAllCuts() {
+  if (!currentFile || isProcessing) return;
+  if (clips.length === 1 && clips[0].srcStart === 0 && Math.abs(clips[0].srcEnd - currentMeta.duration) < 0.01) {
+    return;
+  }
+  videoEl.pause();
+  pushUndoSnapshot();
+  clips = [{ id: `clip-${nextClipSeq++}`, srcStart: 0, srcEnd: currentMeta.duration }];
+  selectedClipId = clips[0].id;
+  playheadTime = 0;
+  renderTimeline();
+  seekTimelineTo(0, true);
+  P.toast('Timeline restored to original video', { type: 'info' });
+}
+
+// ============================================================================
+// TIMELINE POINTER SCRUBBING & CLIP SELECTION (Mouse + Touch)
 // ============================================================================
 function timeFromClientX(clientX) {
   const rect = trackWrap.getBoundingClientRect();
   const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-  return ratio * (currentMeta.duration || 0);
+  return ratio * getTotalTimelineDuration();
 }
 
-function wireHandleDrag(handleEl, which) {
-  handleEl.addEventListener('pointerdown', e => {
-    if (!currentMeta.duration) return;
-    e.preventDefault();
-    e.stopPropagation();
-    handleEl.classList.add('dragging');
-    try { handleEl.setPointerCapture(e.pointerId); } catch {}
-    const onMove = ev => {
-      const t = timeFromClientX(ev.clientX);
-      if (which === 'left') {
-        trimStart = Math.max(0, Math.min(t, trimEnd - 0.1));
-        if (videoEl) videoEl.currentTime = trimStart;
-      } else {
-        trimEnd = Math.min(currentMeta.duration, Math.max(t, trimStart + 0.1));
-        if (videoEl) videoEl.currentTime = trimEnd;
-      }
-      updateTimelineUI();
-      updatePlayheadUI();
-    };
-    const onUp = ev => {
-      handleEl.classList.remove('dragging');
-      try { handleEl.releasePointerCapture(ev.pointerId); } catch {}
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-    };
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
-  });
-
-  // Keyboard accessibility for handles
-  handleEl.addEventListener('keydown', e => {
-    const step = e.shiftKey ? 1 : 0.1;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      const delta = e.key === 'ArrowLeft' ? -step : step;
-      if (which === 'left') {
-        trimStart = Math.max(0, Math.min(trimStart + delta, trimEnd - 0.1));
-        if (videoEl) videoEl.currentTime = trimStart;
-      } else {
-        trimEnd = Math.min(currentMeta.duration, Math.max(trimEnd + delta, trimStart + 0.1));
-        if (videoEl) videoEl.currentTime = trimEnd;
-      }
-      updateTimelineUI();
-      updatePlayheadUI();
-    }
-  });
-}
-
-wireHandleDrag(handleLeft, 'left');
-wireHandleDrag(handleRight, 'right');
-
-// Scrubbing on timeline track
-trackWrap.addEventListener('pointerdown', e => {
-  if (handleLeft.contains(e.target) || handleRight.contains(e.target)) return;
-  if (!currentMeta.duration) return;
+function startPlayheadScrub(e, selectClipOnClick = false) {
+  if (!currentFile || !getTotalTimelineDuration()) return;
   e.preventDefault();
-  try { trackWrap.setPointerCapture(e.pointerId); } catch {}
-  const seek = ev => {
-    const t = timeFromClientX(ev.clientX);
-    if (videoEl) videoEl.currentTime = t;
-    updatePlayheadUI();
+  videoEl.pause();
+  isScrubbing = true;
+
+  if (selectClipOnClick) {
+    const clipEl = e.target.closest('.vt-clip-item');
+    if (clipEl && clipEl.dataset.clipId) {
+      selectedClipId = clipEl.dataset.clipId;
+      clipsRow.querySelectorAll('.vt-clip-item').forEach(el => {
+        el.classList.toggle('selected', el.dataset.clipId === selectedClipId);
+      });
+    }
+  }
+
+  seekTimelineTo(timeFromClientX(e.clientX), true);
+
+  const onMove = ev => {
+    seekTimelineTo(timeFromClientX(ev.clientX), true);
   };
-  seek(e);
-  const onUp = ev => {
-    try { trackWrap.releasePointerCapture(ev.pointerId); } catch {}
-    window.removeEventListener('pointermove', seek);
+  const onUp = () => {
+    isScrubbing = false;
+    window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onUp);
   };
-  window.addEventListener('pointermove', seek);
+  window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', onUp);
+}
+
+playheadEl.addEventListener('pointerdown', e => {
+  e.stopPropagation();
+  startPlayheadScrub(e, false);
+});
+trackWrap.addEventListener('pointerdown', e => startPlayheadScrub(e, true));
+rulerEl.addEventListener('pointerdown', e => startPlayheadScrub(e, false));
+
+// Keyboard scrubbing on focused playhead
+playheadEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const delta = (e.shiftKey ? 1 : FRAME_STEP_SEC) * (e.key === 'ArrowLeft' ? -1 : 1);
+    seekTimelineTo(playheadTime + delta, true);
+  }
 });
 
 // ============================================================================
@@ -685,10 +688,9 @@ trackWrap.addEventListener('pointerdown', e => {
 // ============================================================================
 async function handleSelectedFile(file) {
   if (isProcessing) {
-    P.toast('Trimming is currently running. Cancel it before loading another video.', { type: 'warning' });
+    P.toast('Export is running. Cancel it before loading another video.', { type: 'warning' });
     return;
   }
-
   showAlert(errorBanner, '');
   showAlert(warnBanner, '');
 
@@ -698,11 +700,7 @@ async function handleSelectedFile(file) {
     return;
   }
   if (file.size > MAX_SIZE_BYTES) {
-    showAlert(
-      errorBanner,
-      `"${file.name}" (${P.formatBytes(file.size)}) exceeds the safe browser RAM limit (${IS_MOBILE ? '512 MB on mobile' : '1 GB on desktop'}). Please use a smaller file.`,
-      'error'
-    );
+    showAlert(errorBanner, `"${file.name}" (${P.formatBytes(file.size)}) exceeds the safe browser RAM limit (${IS_MOBILE ? '512 MB on mobile' : '1 GB on desktop'}).`, 'error');
     return;
   }
 
@@ -711,29 +709,17 @@ async function handleSelectedFile(file) {
   const mimeIsVideo = (file.type || '').toLowerCase().startsWith('video/');
 
   if (!magic && !mimeIsVideo) {
-    showAlert(
-      errorBanner,
-      `"${file.name}" does not appear to be a supported video file. Upload a valid MP4, MOV, WebM, M4V, AVI, or MKV video.`,
-      'error'
-    );
+    showAlert(errorBanner, `"${file.name}" does not appear to be a supported video file. Upload MP4, MOV, WebM, M4V, AVI, or MKV.`, 'error');
     return;
   }
   if (!magic && mimeIsVideo && !SUPPORTED_EXTS.has(ext)) {
-    showAlert(
-      errorBanner,
-      `"${file.name}" uses an unsupported container. Supported formats are MP4, MOV, WebM, M4V, AVI, and MKV.`,
-      'error'
-    );
+    showAlert(errorBanner, `"${file.name}" uses an unsupported container. Supported formats are MP4, MOV, WebM, M4V, AVI, and MKV.`, 'error');
     return;
   }
 
   const probe = await probeVideoBlob(file);
   if (!probe.playable && !magic) {
-    showAlert(
-      errorBanner,
-      `"${file.name}" could not be read. The file may be corrupted or not a valid video.`,
-      'error'
-    );
+    showAlert(errorBanner, `"${file.name}" could not be read. The file may be corrupted or not a valid video.`, 'error');
     return;
   }
 
@@ -755,36 +741,31 @@ async function handleSelectedFile(file) {
     ext: detectedExt
   };
 
-  trimStart = 0;
-  trimEnd = probe.duration || 0;
-  cutSegments = [];
-  trimMode = 'fast';
+  nextClipSeq = 1;
+  clips = [{ id: `clip-${nextClipSeq++}`, srcStart: 0, srcEnd: probe.duration || 0 }];
+  selectedClipId = clips[0].id;
+  playheadTime = 0;
+  activePlayClipIdx = 0;
+  undoStack = [];
+  redoStack = [];
+
   outFormatSelect.value = detectedExt === 'webm' ? 'webm' : 'mp4';
-  outQualitySelect.value = 'original';
   outResSelect.value = 'original';
   outAudioSelect.value = 'keep';
 
   fileNameEl.textContent = file.name;
   metaSizeEl.textContent = P.formatBytes(file.size);
   metaDurationEl.textContent = formatTime(probe.duration);
-  metaDimsEl.textContent = probe.width && probe.height ? `${probe.width} × ${probe.height}` : 'Detected on trim';
+  metaDimsEl.textContent = probe.width && probe.height ? `${probe.width} × ${probe.height}` : 'Auto';
   metaFormatEl.textContent = detectedFormat;
 
   videoEl.src = origObjectUrl;
   videoEl.load();
 
   if (file.size > WARN_SIZE_BYTES) {
-    showAlert(
-      warnBanner,
-      `Large file (${P.formatBytes(file.size)}). Use Fast Trim for instant lossless cutting with lower memory usage.`,
-      'warn'
-    );
+    showAlert(warnBanner, `Large file (${P.formatBytes(file.size)}). Keep splits minimal for fastest browser export.`, 'warn');
   } else if (!probe.playable && magic) {
-    showAlert(
-      warnBanner,
-      `Your browser cannot preview ${detectedFormat} natively, so timeline scrubbing may be limited. Enter Start/End times manually and use Precise Trim to export a playable MP4.`,
-      'warn'
-    );
+    showAlert(warnBanner, `Your browser cannot preview ${detectedFormat} natively, so thumbnail preview may be limited.`, 'warn');
   }
 
   dropzone.hidden = true;
@@ -793,18 +774,21 @@ async function handleSelectedFile(file) {
   progressCard.hidden = true;
 
   setTimelineZoom(1);
-  updateTimelineUI();
-  updatePlayheadUI();
+  renderTimeline();
+  seekTimelineTo(0, true);
+
   if (probe.playable && probe.duration > 0) {
-    generateFilmstripThumbnails(origObjectUrl, probe.duration);
-  } else {
-    clearFilmstrip('');
+    extractMasterFilmstrip(origObjectUrl, probe.duration);
+  } else if (filmstripStatus) {
+    filmstripStatus.classList.add('hidden');
   }
 }
 
 function resetAll(showDrop = true) {
   if (isProcessing) return;
-  clearFilmstrip('');
+  filmstripJobId++;
+  masterFilmstrip = null;
+  filmstripReady = false;
   revokeUrl(origObjectUrl);
   revokeUrl(outObjectUrl);
   origObjectUrl = null;
@@ -812,10 +796,11 @@ function resetAll(showDrop = true) {
   currentFile = null;
   outBlob = null;
   outFilename = '';
-  trimStart = 0;
-  trimEnd = 0;
-  cutSegments = [];
-  previewClipActive = false;
+  clips = [];
+  selectedClipId = null;
+  playheadTime = 0;
+  undoStack = [];
+  redoStack = [];
 
   videoEl.pause();
   videoEl.removeAttribute('src');
@@ -827,7 +812,7 @@ function resetAll(showDrop = true) {
   showAlert(warnBanner, '');
   resultsSection.hidden = true;
   progressCard.hidden = true;
-  trimBtn.disabled = true;
+  syncToolbarStates();
 
   if (showDrop) {
     workspace.classList.remove('active');
@@ -836,7 +821,7 @@ function resetAll(showDrop = true) {
 }
 
 // ============================================================================
-// FFMPEG.WASM LAZY INITIALIZATION (Reuses PIXNIVO Shared Vendor Workers)
+// FFMPEG.WASM LAZY LOADER & EXPORT COMMAND BUILDER
 // ============================================================================
 async function downloadWasmWithProgress(sources, cachedUrl, onProgress) {
   if (cachedUrl) return cachedUrl;
@@ -867,26 +852,19 @@ async function downloadWasmWithProgress(sources, cachedUrl, onProgress) {
       lastErr = e;
     }
   }
-  throw new Error(`Could not load the FFmpeg.wasm video engine (${lastErr ? lastErr.message : 'network error'}).`);
+  throw new Error(`Could not load FFmpeg.wasm (${lastErr ? lastErr.message : 'network error'}).`);
 }
 
-async function ensureFfmpegLoaded(onStatus, forceSingleThread = false) {
-  if (ffmpegInstance && ffmpegInstance.loaded && (!forceSingleThread || !ffmpegIsMt)) {
-    return ffmpegInstance;
-  }
-  if (ffmpegInstance && forceSingleThread && ffmpegIsMt) {
-    try { ffmpegInstance.terminate(); } catch {}
-    ffmpegInstance = null;
-    ffmpegIsMt = false;
-  }
+async function ensureFfmpegLoaded(onStatus) {
+  if (ffmpegInstance && ffmpegInstance.loaded) return ffmpegInstance;
   if (typeof WebAssembly === 'undefined' || typeof Worker === 'undefined') {
-    throw new Error('Your browser does not support WebAssembly Web Workers required for local video trimming.');
+    throw new Error('Your browser does not support WebAssembly Web Workers required for local video editing.');
   }
 
   onStatus('Loading local FFmpeg.wasm engine…', 0, true);
   const { FFmpeg } = await import('/assets/vendor/ffmpeg/index.js');
 
-  if (CAN_MULTITHREAD && !forceSingleThread) {
+  if (CAN_MULTITHREAD) {
     try {
       cachedWasmUrlMt = await downloadWasmWithProgress(WASM_SOURCES_MT, cachedWasmUrlMt, (loaded, total) => {
         if (total > 0) {
@@ -933,33 +911,55 @@ async function ensureFfmpegLoaded(onStatus, forceSingleThread = false) {
   return ff;
 }
 
-// ============================================================================
-// BUILD FFMPEG TRIM / MULTI-CUT COMMANDS
-// ============================================================================
-function buildTrimCommand(inputPath, outputName, keptSegments, options) {
-  const { mode, outFmt, crf, res, audioMode, includeAudio } = options;
+function appendEncoderArgs(args, outFmt, audioMode) {
+  if (outFmt === 'webm') {
+    args.push('-c:v', 'libvpx', '-crf', '26', '-b:v', '0', '-deadline', 'realtime', '-cpu-used', '8', '-auto-alt-ref', '0');
+    if (audioMode === 'none') args.push('-an');
+    else args.push('-c:a', 'libopus', '-b:a', '128k');
+  } else {
+    args.push('-c:v', 'libx264', '-preset', 'superfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
+    if (ffmpegIsMt && WORKER_THREADS > 1) args.push('-threads', String(WORKER_THREADS));
+    if (audioMode === 'none') args.push('-an');
+    else args.push('-c:a', 'aac', '-b:a', '128k');
+  }
+}
+
+function getMergedExportSegments() {
+  // Merge adjacent contiguous clips so splitting without deleting stays fast & lossless!
+  const merged = [];
+  for (const c of clips) {
+    if (merged.length && Math.abs(c.srcStart - merged[merged.length - 1].end) < 0.02) {
+      merged[merged.length - 1].end = c.srcEnd;
+    } else {
+      merged.push({ start: c.srcStart, end: c.srcEnd });
+    }
+  }
+  return merged;
+}
+
+function buildExportCommand(inputPath, outputName, segments, { forceReencode, outFmt, res, audioMode, includeAudio }) {
   const args = ['-y'];
   if (ffmpegIsMt) args.push('-threads', '1');
 
-  // CASE 1: FAST TRIM (Single segment, stream copy — instant & 100% lossless)
-  if (mode === 'fast' && keptSegments.length === 1) {
-    const seg = keptSegments[0];
+  const canStreamCopy = !forceReencode && segments.length === 1 && res === 'original' &&
+    ((outFmt === 'mp4' && ['mp4', 'mov', 'm4v'].includes(currentMeta.ext)) || (outFmt === 'webm' && currentMeta.ext === 'webm'));
+
+  // FAST LOSSLESS SINGLE-SEGMENT EXPORT
+  if (canStreamCopy) {
+    const seg = segments[0];
     args.push('-ss', seg.start.toFixed(3), '-to', seg.end.toFixed(3), '-i', inputPath);
     args.push('-map', '0:v:0');
-    if (audioMode === 'none') {
-      args.push('-an');
-    } else {
-      args.push('-map', '0:a:0?');
-    }
+    if (audioMode === 'none') args.push('-an');
+    else args.push('-map', '0:a:0?');
     args.push('-sn', '-dn', '-c', 'copy', '-avoid_negative_ts', 'make_zero');
     if (outFmt === 'mp4') args.push('-movflags', '+faststart');
     args.push(outputName);
     return args;
   }
 
-  // CASE 2: PRECISE SINGLE-SEGMENT TRIM (Frame-accurate re-encode)
-  if (keptSegments.length === 1) {
-    const seg = keptSegments[0];
+  // PRECISE SINGLE-SEGMENT EXPORT
+  if (segments.length === 1) {
+    const seg = segments[0];
     args.push('-i', inputPath);
     args.push('-ss', seg.start.toFixed(3), '-to', seg.end.toFixed(3));
     args.push('-map', '0:v:0');
@@ -969,26 +969,23 @@ function buildTrimCommand(inputPath, outputName, keptSegments, options) {
     const hasEven = currentMeta.width > 0 && currentMeta.height > 0 && currentMeta.width % 2 === 0 && currentMeta.height % 2 === 0;
     if (res !== 'original') {
       const targetH = parseInt(res, 10);
-      if (currentMeta.height > 0 && currentMeta.height <= targetH) {
-        if (!hasEven) args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
-      } else {
+      if (!(currentMeta.height > 0 && currentMeta.height <= targetH)) {
         args.push('-vf', `scale=-2:'min(${targetH},ih)':flags=fast_bilinear`);
+      } else if (!hasEven) {
+        args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
       }
     } else if (!hasEven) {
       args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
     }
-
-    appendEncoderArgs(args, outFmt, crf, audioMode);
+    appendEncoderArgs(args, outFmt, audioMode);
     args.push(outputName);
     return args;
   }
 
-  // CASE 3: MULTI-SEGMENT CUT (Remove unwanted middle sections & splice cleanly)
+  // MULTI-CLIP RIPPLE-JOIN CONCAT EXPORT
   args.push('-i', inputPath);
-  const n = keptSegments.length;
   const filterParts = [];
   const concatInputs = [];
-
   const scaleFilter = (() => {
     const hasEven = currentMeta.width > 0 && currentMeta.height > 0 && currentMeta.width % 2 === 0 && currentMeta.height % 2 === 0;
     if (res !== 'original') {
@@ -1001,7 +998,7 @@ function buildTrimCommand(inputPath, outputName, keptSegments, options) {
   })();
 
   const withAudio = includeAudio && audioMode !== 'none';
-  keptSegments.forEach((seg, idx) => {
+  segments.forEach((seg, idx) => {
     filterParts.push(`[0:v]trim=start=${seg.start.toFixed(3)}:end=${seg.end.toFixed(3)},setpts=PTS-STARTPTS${scaleFilter}[v${idx}]`);
     if (withAudio) {
       filterParts.push(`[0:a]atrim=start=${seg.start.toFixed(3)}:end=${seg.end.toFixed(3)},asetpts=PTS-STARTPTS[a${idx}]`);
@@ -1012,33 +1009,20 @@ function buildTrimCommand(inputPath, outputName, keptSegments, options) {
   });
 
   if (withAudio) {
-    filterParts.push(`${concatInputs.join('')}concat=n=${n}:v=1:a=1[outv][outa]`);
+    filterParts.push(`${concatInputs.join('')}concat=n=${segments.length}:v=1:a=1[outv][outa]`);
     args.push('-filter_complex', filterParts.join(';'), '-map', '[outv]', '-map', '[outa]');
   } else {
-    filterParts.push(`${concatInputs.join('')}concat=n=${n}:v=1:a=0[outv]`);
+    filterParts.push(`${concatInputs.join('')}concat=n=${segments.length}:v=1:a=0[outv]`);
     args.push('-filter_complex', filterParts.join(';'), '-map', '[outv]');
   }
 
-  appendEncoderArgs(args, outFmt, crf, withAudio ? audioMode : 'none');
+  appendEncoderArgs(args, outFmt, withAudio ? audioMode : 'none');
   args.push(outputName);
   return args;
 }
 
-function appendEncoderArgs(args, outFmt, crf, audioMode) {
-  if (outFmt === 'webm') {
-    args.push('-c:v', 'libvpx', '-crf', String(crf), '-b:v', '0', '-deadline', 'realtime', '-cpu-used', '8', '-auto-alt-ref', '0');
-    if (audioMode === 'none') args.push('-an');
-    else args.push('-c:a', 'libopus', '-b:a', '128k');
-  } else {
-    args.push('-c:v', 'libx264', '-preset', 'superfast', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
-    if (ffmpegIsMt && WORKER_THREADS > 1) args.push('-threads', String(WORKER_THREADS));
-    if (audioMode === 'none') args.push('-an');
-    else args.push('-c:a', 'aac', '-b:a', '128k');
-  }
-}
-
 // ============================================================================
-// MAIN TRIM EXECUTION
+// MAIN EXPORT EXECUTION
 // ============================================================================
 function setProgressUI(statusText, pct, indeterminate = false) {
   progressCard.hidden = false;
@@ -1055,51 +1039,46 @@ function setProgressUI(statusText, pct, indeterminate = false) {
   }
 }
 
-async function runTrim() {
+async function runExport() {
   if (!currentFile || isProcessing) return;
-
-  const keptSegments = getRetainedSegments();
-  const targetDur = getSelectedDurationSec();
-  if (!keptSegments.length || targetDur < 0.1) {
-    showAlert(errorBanner, 'Your selection is empty. Make sure End Time is greater than Start Time and at least 0.1s remains.', 'error');
+  const segments = getMergedExportSegments();
+  const targetDur = getTotalTimelineDuration();
+  if (!segments.length || targetDur < 0.1) {
+    showAlert(errorBanner, 'Timeline is empty. Please keep at least one clip to export.', 'error');
     return;
   }
 
+  videoEl.pause();
   isProcessing = true;
   cancelRequested = false;
   showAlert(errorBanner, '');
   resultsSection.hidden = true;
-  trimBtn.disabled = true;
+  cancelBtn.hidden = false;
   replaceBtn.disabled = true;
   removeBtn.disabled = true;
-  cancelBtn.hidden = false;
+  syncToolbarStates();
 
   const startTime = Date.now();
-  const effectiveMode = keptSegments.length > 1 ? 'precise' : trimMode;
-  const outFmt = effectiveMode === 'fast'
-    ? (['mp4', 'mov', 'm4v', 'webm', 'mkv'].includes(currentMeta.ext) ? (currentMeta.ext === 'webm' ? 'webm' : 'mp4') : 'mp4')
-    : (outFormatSelect.value === 'webm' ? 'webm' : 'mp4');
-
-  const crf = outQualitySelect.value === 'high' ? 20 : (outQualitySelect.value === 'custom' ? parseInt(outCrfRange.value, 10) || 24 : 24);
+  const outFmt = outFormatSelect.value === 'webm' ? 'webm' : 'mp4';
   const res = outResSelect.value;
   const audioMode = outAudioSelect.value;
 
-  progressMetaLeft.textContent = `Mode: ${effectiveMode === 'fast' ? 'Fast Trim (Stream Copy)' : 'Precise Trim'} · Target: ${targetDur.toFixed(1)}s`;
+  progressMetaLeft.textContent = `${clips.length} clip${clips.length === 1 ? '' : 's'} · Output: ${formatTime(targetDur)} (${outFmt.toUpperCase()})`;
   progressMetaRight.textContent = 'Elapsed: 0s';
   elapsedTimer = setInterval(() => {
     progressMetaRight.textContent = `Elapsed: ${Math.floor((Date.now() - startTime) / 1000)}s`;
   }, 500);
 
   const inName = `input.${currentMeta.ext || 'mp4'}`;
-  const outName = `trimmed.${outFmt}`;
+  const outName = `edited.${outFmt}`;
   let ffmpeg = null;
   let lastLogs = [];
 
   try {
-    ffmpeg = await ensureFfmpegLoaded((msg, pct, indet) => setProgressUI(msg, pct, indet), false);
+    ffmpeg = await ensureFfmpegLoaded((msg, pct, indet) => setProgressUI(msg, pct, indet));
     if (cancelRequested) throw new Error('CANCELLED');
 
-    setProgressUI('Loading video into local workspace…', 0, true);
+    setProgressUI('Loading video into local FFmpeg workspace…', 0, true);
     const fileBuf = new Uint8Array(await currentFile.arrayBuffer());
     if (cancelRequested) throw new Error('CANCELLED');
     await ffmpeg.writeFile(inName, fileBuf);
@@ -1117,7 +1096,7 @@ async function runTrim() {
       if (curSec !== null && targetDur > 0) {
         const pct = Math.min(99, Math.round((curSec / targetDur) * 100));
         lastPct = Math.max(lastPct, pct);
-        setProgressUI(`Trimming video (${formatTime(curSec)} / ${formatTime(targetDur)})…`, lastPct, false);
+        setProgressUI(`Exporting edited video (${formatTime(curSec)} / ${formatTime(targetDur)})…`, lastPct, false);
       }
     };
 
@@ -1133,54 +1112,41 @@ async function runTrim() {
     }, 2000);
 
     setProgressUI(
-      effectiveMode === 'fast' ? 'Fast trimming (lossless stream copy)…' : 'Precise trimming (frame-accurate encoding)…',
+      segments.length > 1 ? `Joining ${segments.length} timeline clips…` : 'Exporting video…',
       0,
       true
     );
 
     let exitCode;
     try {
-      const cmd = buildTrimCommand(inName, outName, keptSegments, {
-        mode: effectiveMode,
+      const cmd = buildExportCommand(inName, outName, segments, {
+        forceReencode: false,
         outFmt,
-        crf,
         res,
         audioMode,
         includeAudio: true
       });
       exitCode = await ffmpeg.exec(cmd);
 
-      // If multi-cut failed because input has no audio stream (0:a missing), retry video-only multi-cut!
-      if (exitCode !== 0 && !cancelRequested && !stalled && keptSegments.length > 1) {
+      // Multi-clip video-only fallback if source has no audio track
+      if (exitCode !== 0 && !cancelRequested && !stalled && segments.length > 1) {
         const noAudioErr = lastLogs.some(l => /Stream specifier :a|matches no streams|Invalid argument/i.test(l));
         if (noAudioErr) {
-          setProgressUI('Video-only track detected — splicing video segments…', 0, true);
+          setProgressUI('Video-only track detected — joining video clips…', 0, true);
           try { await ffmpeg.deleteFile(outName); } catch {}
-          const videoOnlyCmd = buildTrimCommand(inName, outName, keptSegments, {
-            mode: 'precise',
-            outFmt,
-            crf,
-            res,
-            audioMode: 'none',
-            includeAudio: false
-          });
-          exitCode = await ffmpeg.exec(videoOnlyCmd);
+          exitCode = await ffmpeg.exec(buildExportCommand(inName, outName, segments, {
+            forceReencode: true, outFmt, res, audioMode: 'none', includeAudio: false
+          }));
         }
       }
 
-      // If Fast Trim stream-copy failed due to incompatible codec/container, auto-fallback to Precise Trim!
-      if (exitCode !== 0 && !cancelRequested && !stalled && effectiveMode === 'fast') {
-        setProgressUI('Stream copy incompatible with container — switching to Precise Trim…', 0, true);
+      // Single-clip stream copy fallback to clean H.264 re-encode
+      if (exitCode !== 0 && !cancelRequested && !stalled && segments.length === 1) {
+        setProgressUI('Re-encoding for frame-accurate compatibility…', 0, true);
         try { await ffmpeg.deleteFile(outName); } catch {}
-        const fallbackCmd = buildTrimCommand(inName, outName, keptSegments, {
-          mode: 'precise',
-          outFmt,
-          crf,
-          res,
-          audioMode,
-          includeAudio: true
-        });
-        exitCode = await ffmpeg.exec(fallbackCmd);
+        exitCode = await ffmpeg.exec(buildExportCommand(inName, outName, segments, {
+          forceReencode: true, outFmt, res, audioMode, includeAudio: true
+        }));
       }
     } finally {
       clearInterval(watchdog);
@@ -1188,53 +1154,48 @@ async function runTrim() {
     }
 
     if (cancelRequested) throw new Error('CANCELLED');
-    if (stalled) throw new Error('Video trimming stalled. Try Fast Trim or a shorter clip.');
+    if (stalled) throw new Error('Video export stalled. Try a shorter video or reload the page.');
     if (exitCode !== 0) {
       const tail = lastLogs.slice(-3).join(' | ');
-      throw new Error(`Could not trim this video (exit code ${exitCode}). ${tail || 'Unsupported codec or damaged file.'}`);
+      throw new Error(`Could not export this video (exit code ${exitCode}). ${tail || 'Unsupported codec or damaged file.'}`);
     }
 
-    setProgressUI('Verifying trimmed video…', 99, false);
+    setProgressUI('Verifying exported video…', 99, false);
     const outData = await ffmpeg.readFile(outName);
     const mime = outFmt === 'webm' ? 'video/webm' : 'video/mp4';
     const blob = new Blob([outData.buffer], { type: mime });
-
-    if (!blob || blob.size === 0) {
-      throw new Error('Trimming produced an empty file. Try Precise Trim mode.');
-    }
+    if (!blob || blob.size === 0) throw new Error('Export produced an empty file.');
 
     const outProbe = await probeVideoBlob(blob);
 
     revokeUrl(outObjectUrl);
     outBlob = blob;
     outObjectUrl = URL.createObjectURL(blob);
-    outFilename = `${P.baseName(currentFile.name)}-trimmed.${outFmt}`;
+    outFilename = `${P.baseName(currentFile.name)}-edited.${outFmt}`;
 
     const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-    doneBadge.textContent = `Trimmed in ${elapsedSec}s (${effectiveMode === 'fast' ? 'Fast Trim' : 'Precise Trim'})`;
+    doneBadge.textContent = `Exported in ${elapsedSec}s`;
     resOrigDur.textContent = formatTime(currentMeta.duration);
     resOutDur.textContent = formatTime(outProbe.duration || targetDur);
     resSizes.textContent = `${P.formatBytes(currentFile.size)} → ${P.formatBytes(blob.size)}`;
-    resRange.textContent = cutSegments.length
-      ? `${formatTime(trimStart)}–${formatTime(trimEnd)} (-${cutSegments.length} cut${cutSegments.length > 1 ? 's' : ''}) · ${outFmt.toUpperCase()}`
-      : `${formatTime(trimStart)} → ${formatTime(trimEnd)} · ${outFmt.toUpperCase()}`;
+    resRange.textContent = `${segments.length} joined clip${segments.length === 1 ? '' : 's'} · ${outFmt.toUpperCase()}`;
 
     compareOrigVideo.src = origObjectUrl;
     compareOutVideo.src = outObjectUrl;
     compareOrigMeta.textContent = `${formatTime(currentMeta.duration)} · ${P.formatBytes(currentFile.size)}`;
     compareOutMeta.textContent = `${formatTime(outProbe.duration || targetDur)} · ${P.formatBytes(blob.size)}`;
 
-    setProgressUI(`Trimming complete in ${elapsedSec}s!`, 100, false);
+    setProgressUI(`Export complete in ${elapsedSec}s!`, 100, false);
     resultsSection.hidden = false;
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    P.toast('Video trimmed successfully!', { type: 'success' });
+    P.toast('Edited video is ready to download!', { type: 'success' });
   } catch (err) {
     if (cancelRequested || (err && err.message === 'CANCELLED')) {
-      showAlert(errorBanner, 'Trimming was cancelled. Your selection is still preserved.', 'warn');
+      showAlert(errorBanner, 'Export cancelled. Your timeline edits are preserved.', 'warn');
       progressCard.hidden = true;
     } else {
-      const msg = (err && err.message) ? err.message : 'Unexpected error while trimming video.';
-      showAlert(errorBanner, /memory|oom|allocation/i.test(msg) ? 'Browser ran out of memory. Try Fast Trim or a shorter clip.' : msg, 'error');
+      const msg = (err && err.message) ? err.message : 'Unexpected error during export.';
+      showAlert(errorBanner, /memory|oom|allocation/i.test(msg) ? 'Browser ran out of memory. Try a shorter clip.' : msg, 'error');
       progressCard.hidden = true;
     }
   } finally {
@@ -1249,45 +1210,35 @@ async function runTrim() {
     cancelBtn.hidden = true;
     replaceBtn.disabled = false;
     removeBtn.disabled = false;
-    syncModeAndSettingsUI();
+    syncToolbarStates();
   }
 }
 
 // ============================================================================
-// WIRE EVENTS & TRANSPORT CONTROLS
+// PLAYBACK ENGINE (Continuous Seamless Playback Across Remaining Clips)
 // ============================================================================
-P.wireDropzone(dropzone, fileInput, files => {
-  if (files && files[0]) handleSelectedFile(files[0]);
-});
-
-browseBtn?.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
-replaceBtn?.addEventListener('click', () => { if (!isProcessing) fileInput.click(); });
-removeBtn?.addEventListener('click', () => resetAll(true));
-anotherBtn?.addEventListener('click', () => { resetAll(true); fileInput.click(); });
-editAgainBtn?.addEventListener('click', () => {
-  resultsSection.hidden = true;
-  progressCard.hidden = true;
-  workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-resetBtn?.addEventListener('click', () => resetAll(true));
-
-// Video player events
 videoEl.addEventListener('timeupdate', () => {
-  updatePlayheadUI();
-  if (previewClipActive) {
-    const cur = videoEl.currentTime;
-    // Automatically jump over any excluded cut section during Preview Selected Clip!
-    for (const c of cutSegments) {
-      if (cur >= c.start && cur < c.end - 0.04) {
-        videoEl.currentTime = c.end;
-        return;
-      }
-    }
-    if (cur >= trimEnd) {
+  if (isScrubbing || !clips.length) return;
+  const clip = clips[activePlayClipIdx];
+  if (!clip) return;
+
+  const cur = videoEl.currentTime;
+  if (!videoEl.paused && cur >= clip.srcEnd - 0.03) {
+    if (activePlayClipIdx + 1 < clips.length) {
+      activePlayClipIdx += 1;
+      const nextClip = clips[activePlayClipIdx];
+      videoEl.currentTime = nextClip.srcStart;
+      playheadTime = sourceToTimeline(activePlayClipIdx, nextClip.srcStart);
+    } else {
       videoEl.pause();
-      previewClipActive = false;
+      playheadTime = getTotalTimelineDuration();
     }
+    updatePlayheadPositionUI();
+    return;
   }
+
+  playheadTime = sourceToTimeline(activePlayClipIdx, cur);
+  updatePlayheadPositionUI();
 });
 
 videoEl.addEventListener('play', () => {
@@ -1297,31 +1248,49 @@ videoEl.addEventListener('pause', () => {
   playPauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Play</span>';
 });
 
-playPauseBtn?.addEventListener('click', () => {
-  previewClipActive = false;
-  if (videoEl.paused) videoEl.play().catch(() => {});
-  else videoEl.pause();
+function togglePlayPause() {
+  if (!currentFile || !clips.length) return;
+  if (videoEl.paused) {
+    if (playheadTime >= getTotalTimelineDuration() - 0.04) {
+      seekTimelineTo(0, true);
+    } else {
+      seekTimelineTo(playheadTime, true);
+    }
+    videoEl.play().catch(() => {});
+  } else {
+    videoEl.pause();
+  }
+}
+
+// ============================================================================
+// WIRE UI CONTROLS & KEYBOARD SHORTCUTS
+// ============================================================================
+P.wireDropzone(dropzone, fileInput, files => {
+  if (files && files[0]) handleSelectedFile(files[0]);
 });
 
-videoWrap?.addEventListener('click', () => {
-  if (!currentFile) return;
-  previewClipActive = false;
-  if (videoEl.paused) videoEl.play().catch(() => {});
-  else videoEl.pause();
+browseBtn?.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+replaceBtn?.addEventListener('click', () => { if (!isProcessing) fileInput.click(); });
+removeBtn?.addEventListener('click', () => resetAll(true));
+resetTimelineBtn?.addEventListener('click', resetAllCuts);
+anotherBtn?.addEventListener('click', () => { resetAll(true); fileInput.click(); });
+editAgainBtn?.addEventListener('click', () => {
+  resultsSection.hidden = true;
+  progressCard.hidden = true;
+  workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+resetBtn?.addEventListener('click', () => resetAll(true));
 
-zoomOutBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom - 1));
-zoomInBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom + 1));
+playPauseBtn?.addEventListener('click', togglePlayPause);
+videoWrap?.addEventListener('click', togglePlayPause);
 
-stepBackBtn?.addEventListener('click', () => {
+prevFrameBtn?.addEventListener('click', () => {
   videoEl.pause();
-  videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - FRAME_STEP_SEC);
-  updatePlayheadUI();
+  seekTimelineTo(playheadTime - FRAME_STEP_SEC, true);
 });
-stepFwdBtn?.addEventListener('click', () => {
+nextFrameBtn?.addEventListener('click', () => {
   videoEl.pause();
-  videoEl.currentTime = Math.min(currentMeta.duration || 0, (videoEl.currentTime || 0) + FRAME_STEP_SEC);
-  updatePlayheadUI();
+  seekTimelineTo(playheadTime + FRAME_STEP_SEC, true);
 });
 
 muteBtn?.addEventListener('click', () => {
@@ -1345,143 +1314,15 @@ fullscreenBtn?.addEventListener('click', () => {
   else if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
 });
 
-// Start / End manual inputs & buttons
-setStartBtn?.addEventListener('click', () => {
-  const cur = videoEl.currentTime || 0;
-  if (cur < trimEnd - 0.1) {
-    trimStart = cur;
-    updateTimelineUI();
-  } else {
-    showAlert(errorBanner, 'Start Time must be earlier than End Time.', 'warn');
-  }
-});
-setEndBtn?.addEventListener('click', () => {
-  const cur = videoEl.currentTime || 0;
-  if (cur > trimStart + 0.1) {
-    trimEnd = cur;
-    updateTimelineUI();
-  } else {
-    showAlert(errorBanner, 'End Time must be later than Start Time.', 'warn');
-  }
-});
+// Bottom NLE Toolbar
+splitBtn?.addEventListener('click', splitAtPlayhead);
+deleteClipBtn?.addEventListener('click', deleteSelectedClip);
+undoBtn?.addEventListener('click', undoEdit);
+redoBtn?.addEventListener('click', redoEdit);
+zoomOutBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom - 1));
+zoomInBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom + 1));
 
-function applyManualTime(which) {
-  showAlert(errorBanner, '');
-  const dur = currentMeta.duration || 0;
-  let val = parseTimeString(which === 'start' ? startInput.value : endInput.value);
-  if (!isFinite(val)) {
-    showAlert(errorBanner, 'Invalid time format. Use HH:MM:SS or MM:SS (for example 00:00:05.00).', 'error');
-    updateTimelineUI();
-    return;
-  }
-  // Tolerance for centisecond display rounding (e.g. 10.006s shown as 00:00:10.01)
-  if (val < 0 && val >= -0.05) val = 0;
-  if (val > dur && val <= dur + 0.05) val = dur;
-  if (val < 0 || val > dur) {
-    showAlert(errorBanner, `Timestamp must be between 00:00.00 and ${formatTime(dur)}.`, 'error');
-    updateTimelineUI();
-    return;
-  }
-  if (which === 'start') {
-    if (val >= trimEnd - 0.05) {
-      showAlert(errorBanner, 'Start Time must be less than End Time.', 'error');
-      updateTimelineUI();
-      return;
-    }
-    trimStart = val;
-    videoEl.currentTime = trimStart;
-  } else {
-    if (val <= trimStart + 0.05) {
-      showAlert(errorBanner, 'End Time must be greater than Start Time.', 'error');
-      updateTimelineUI();
-      return;
-    }
-    trimEnd = val;
-    videoEl.currentTime = trimEnd;
-  }
-  updateTimelineUI();
-  updatePlayheadUI();
-}
-
-startInput?.addEventListener('change', () => applyManualTime('start'));
-endInput?.addEventListener('change', () => applyManualTime('end'));
-
-previewClipBtn?.addEventListener('click', () => {
-  if (!currentMeta.duration) return;
-  const kept = getRetainedSegments();
-  if (!kept.length) return;
-  previewClipActive = true;
-  videoEl.currentTime = kept[0].start;
-  videoEl.play().catch(() => {});
-});
-
-resetSelBtn?.addEventListener('click', () => {
-  trimStart = 0;
-  trimEnd = currentMeta.duration || 0;
-  cutSegments = [];
-  showAlert(errorBanner, '');
-  updateTimelineUI();
-});
-
-// Multi-cut: Mark current selection range to REMOVE from full video
-addCutBtn?.addEventListener('click', () => {
-  const dur = currentMeta.duration || 0;
-  if (dur <= 0) return;
-  if (trimEnd - trimStart < 0.1 || (trimStart <= 0.05 && trimEnd >= dur - 0.05)) {
-    showAlert(errorBanner, 'Drag the Start and End handles around the unwanted section you want to remove (not the entire video).', 'warn');
-    return;
-  }
-  cutSegments.push({ id: String(Date.now() + Math.random()), start: trimStart, end: trimEnd });
-  // Reset outer trim handles back to full video so user sees the red removed section clearly
-  trimStart = 0;
-  trimEnd = dur;
-  showAlert(errorBanner, '');
-  updateTimelineUI();
-  P.toast('Unwanted section marked for removal!', { type: 'info' });
-});
-
-clearCutsBtn?.addEventListener('click', () => {
-  cutSegments = [];
-  updateTimelineUI();
-});
-
-cutListEl?.addEventListener('click', e => {
-  const btn = e.target.closest('[data-del-cut]');
-  if (!btn) return;
-  cutSegments = cutSegments.filter(c => c.id !== btn.dataset.delCut);
-  updateTimelineUI();
-});
-
-// Processing mode buttons
-modeButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.mode === 'fast' && cutSegments.length > 0) {
-      showAlert(errorBanner, 'Multi-section removal requires Precise Trim. Clear removed sections to use Fast Trim.', 'warn');
-      return;
-    }
-    trimMode = btn.dataset.mode;
-    if (trimMode === 'fast') {
-      outQualitySelect.value = 'original';
-      outResSelect.value = 'original';
-      outFormatSelect.value = currentMeta.ext === 'webm' ? 'webm' : 'mp4';
-    }
-    showAlert(errorBanner, '');
-    syncModeAndSettingsUI();
-  });
-});
-
-outQualitySelect?.addEventListener('change', () => {
-  outCrfField.hidden = outQualitySelect.value !== 'custom';
-  syncModeAndSettingsUI();
-});
-outCrfRange?.addEventListener('input', () => {
-  outCrfVal.textContent = `CRF ${outCrfRange.value}`;
-});
-[outFormatSelect, outResSelect, outAudioSelect].forEach(sel => {
-  sel?.addEventListener('change', () => syncModeAndSettingsUI());
-});
-
-trimBtn?.addEventListener('click', runTrim);
+exportBtn?.addEventListener('click', runExport);
 cancelBtn?.addEventListener('click', () => {
   if (!isProcessing) return;
   cancelRequested = true;
@@ -1495,6 +1336,30 @@ downloadBtn?.addEventListener('click', () => {
   if (!outBlob || !outFilename) return;
   P.downloadBlob(outBlob, outFilename);
   P.toast(`Downloading ${outFilename} (${P.formatBytes(outBlob.size)})`, { type: 'success' });
+});
+
+// Professional NLE Keyboard Shortcuts (Space, S, Delete, Ctrl+Z, Ctrl+Y)
+document.addEventListener('keydown', e => {
+  if (!currentFile || !workspace.classList.contains('active')) return;
+  if (/INPUT|TEXTAREA|SELECT/i.test((e.target && e.target.tagName) || '')) return;
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    if (e.shiftKey) redoEdit();
+    else undoEdit();
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+    e.preventDefault();
+    redoEdit();
+  } else if (e.key === ' ' && e.target === document.body) {
+    e.preventDefault();
+    togglePlayPause();
+  } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault();
+    splitAtPlayhead();
+  } else if ((e.key === 'Delete' || e.key === 'Backspace') && clips.length > 1) {
+    e.preventDefault();
+    deleteSelectedClip();
+  }
 });
 
 window.addEventListener('beforeunload', () => {
