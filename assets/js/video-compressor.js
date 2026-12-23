@@ -25,8 +25,9 @@ const CAN_MULTITHREAD =
   window.crossOriginIsolated === true &&
   typeof SharedArrayBuffer !== 'undefined';
 
+// Cap encoder threads at 4 (with decoder fixed at 1 thread) so @ffmpeg/core-mt never starves its Emscripten pthread pool
 const WORKER_THREADS = CAN_MULTITHREAD
-  ? Math.max(2, Math.min(navigator.hardwareConcurrency || 4, IS_MOBILE ? 4 : 8))
+  ? Math.max(2, Math.min(navigator.hardwareConcurrency || 4, 4))
   : 1;
 
 const WASM_SOURCES_MT = [
@@ -523,8 +524,15 @@ async function downloadWasmWithProgress(sources, cachedUrl, onProgress) {
   throw new Error(`Could not load the FFmpeg.wasm video engine (${lastErr ? lastErr.message : 'network error'}). Check your connection and try again.`);
 }
 
-async function ensureFfmpegLoaded(onStatus) {
-  if (ffmpegInstance && ffmpegInstance.loaded) return ffmpegInstance;
+async function ensureFfmpegLoaded(onStatus, forceSingleThread = false) {
+  if (ffmpegInstance && ffmpegInstance.loaded && (!forceSingleThread || !ffmpegIsMt)) {
+    return ffmpegInstance;
+  }
+  if (ffmpegInstance && forceSingleThread && ffmpegIsMt) {
+    try { ffmpegInstance.terminate(); } catch {}
+    ffmpegInstance = null;
+    ffmpegIsMt = false;
+  }
 
   if (typeof WebAssembly === 'undefined' || typeof Worker === 'undefined') {
     throw new Error('Your browser does not support WebAssembly Web Workers required for local video compression.');
@@ -534,7 +542,7 @@ async function ensureFfmpegLoaded(onStatus) {
   const { FFmpeg } = await import('/assets/vendor/ffmpeg/index.js');
 
   // Prefer multithreaded core when Cross-Origin Isolation (SharedArrayBuffer) is active
-  if (CAN_MULTITHREAD) {
+  if (CAN_MULTITHREAD && !forceSingleThread) {
     try {
       cachedWasmBlobUrlMt = await downloadWasmWithProgress(WASM_SOURCES_MT, cachedWasmBlobUrlMt, (loaded, total) => {
         if (total > 0) {
@@ -604,10 +612,14 @@ function buildFfmpegCommand(inputPath, outputName, forceReencodeAudio = false) {
       : 'superfast';
 
   const args = ['-y'];
-  if (ffmpegIsMt && WORKER_THREADS > 1) {
-    args.push('-threads', String(WORKER_THREADS));
+  // CRITICAL: Keep input decoder single-threaded (-threads 1) in MT WASM so decoder + libx264 never deadlock Emscripten's pthread pool!
+  if (ffmpegIsMt) {
+    args.push('-threads', '1');
   }
   args.push('-i', inputPath);
+
+  // Map only primary video + optional primary audio; strip camera timecode/data/subtitle tracks that can stall MP4 muxing
+  args.push('-map', '0:v:0', '-map', '0:a:0?', '-sn', '-dn');
 
   // Skip swscale completely when resolution is Original AND dimensions are already even!
   const hasEvenSource =
@@ -747,18 +759,29 @@ async function runCompression() {
   let detectedDuration = currentMeta.duration || 0;
   let lastLogs = [];
 
-  try {
-    ffmpeg = await ensureFfmpegLoaded((msg, pct, indet) => setProgressUI(msg, pct, indet));
+  async function runSingleAttempt(forceSingleThread) {
+    usedMount = false;
+    inputPath = inFallbackName;
+    lastLogs = [];
+    lastPct = 0;
+
+    ffmpeg = await ensureFfmpegLoaded((msg, pct, indet) => setProgressUI(msg, pct, indet), forceSingleThread);
     if (cancelRequested) throw new Error('CANCELLED');
 
-    // Zero-copy WORKERFS mount avoids duplicating large videos in JS + WASM RAM
-    setProgressUI('Attaching video to local encoder…', 0, true);
-    try {
-      try { await ffmpeg.createDir(mountDir); } catch {}
-      await ffmpeg.mount('WORKERFS', { files: [currentFile] }, mountDir);
-      usedMount = true;
-      inputPath = `${mountDir}/${currentFile.name}`;
-    } catch {
+    // Load video into FFmpeg FS.
+    // NOTE: In @ffmpeg/core-mt (pthreads), WORKERFS can deadlock pthread reads, so always use writeFile in MT mode.
+    setProgressUI('Loading video into local encoder…', 0, true);
+    if (!ffmpegIsMt) {
+      try {
+        try { await ffmpeg.createDir(mountDir); } catch {}
+        await ffmpeg.mount('WORKERFS', { files: [currentFile] }, mountDir);
+        usedMount = true;
+        inputPath = `${mountDir}/${currentFile.name}`;
+      } catch {
+        usedMount = false;
+      }
+    }
+    if (!usedMount) {
       const fileBuf = new Uint8Array(await currentFile.arrayBuffer());
       if (cancelRequested) throw new Error('CANCELLED');
       await ffmpeg.writeFile(inFallbackName, fileBuf);
@@ -766,9 +789,12 @@ async function runCompression() {
     }
 
     encodeStartTime = Date.now();
+    let lastActivityAt = Date.now();
+    let stalled = false;
 
     const onLog = ({ message }) => {
       if (!message) return;
+      lastActivityAt = Date.now();
       lastLogs.push(message);
       if (lastLogs.length > 40) lastLogs.shift();
 
@@ -788,6 +814,7 @@ async function runCompression() {
     };
 
     const onProgress = ({ progress }) => {
+      lastActivityAt = Date.now();
       if (typeof progress === 'number' && isFinite(progress) && progress > 0 && progress <= 1) {
         const pct = Math.min(99, Math.round(progress * 100));
         lastPct = Math.max(lastPct, pct);
@@ -798,21 +825,60 @@ async function runCompression() {
     ffmpeg.on('log', onLog);
     ffmpeg.on('progress', onProgress);
 
+    // Stall watchdog: never allow an infinite spinner if a worker thread deadlocks
+    const stallLimitMs = ffmpegIsMt ? 35000 : 60000;
+    const watchdog = setInterval(() => {
+      if (Date.now() - lastActivityAt > stallLimitMs) {
+        stalled = true;
+        clearInterval(watchdog);
+        try { ffmpeg.terminate(); } catch {}
+        ffmpegInstance = null;
+      }
+    }, 2000);
+
     setProgressUI(`Encoding ${outFmt.toUpperCase()} (${ffmpegIsMt ? WORKER_THREADS + ' threads' : 'local'})…`, 0, detectedDuration <= 0);
 
-    let exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, false));
-
-    // Automatic fallback to AAC/Opus re-encode if stream-copied audio wasn't compatible with target container
-    if (exitCode !== 0 && !cancelRequested && audioSelect.value === 'keep') {
-      setProgressUI('Audio codec not directly copyable — retrying with re-encoded audio…', 0, true);
-      try { await ffmpeg.deleteFile(outName); } catch {}
-      lastPct = 0;
-      encodeStartTime = Date.now();
-      exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, true));
+    let exitCode;
+    try {
+      exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, false));
+      // Automatic fallback to AAC/Opus re-encode if stream-copied audio wasn't compatible
+      if (exitCode !== 0 && !cancelRequested && !stalled && audioSelect.value === 'keep') {
+        setProgressUI('Audio codec not directly copyable — retrying with re-encoded audio…', 0, true);
+        try { await ffmpeg.deleteFile(outName); } catch {}
+        lastPct = 0;
+        encodeStartTime = Date.now();
+        lastActivityAt = Date.now();
+        exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, true));
+      }
+    } catch (execErr) {
+      if (stalled) throw new Error('STALLED');
+      throw execErr;
+    } finally {
+      clearInterval(watchdog);
+      try {
+        ffmpeg.off('log', onLog);
+        ffmpeg.off('progress', onProgress);
+      } catch {}
     }
 
-    ffmpeg.off('log', onLog);
-    ffmpeg.off('progress', onProgress);
+    if (stalled) throw new Error('STALLED');
+    return exitCode;
+  }
+
+  try {
+    let exitCode;
+    try {
+      exitCode = await runSingleAttempt(false);
+    } catch (firstErr) {
+      if (!cancelRequested && firstErr && firstErr.message === 'STALLED' && ffmpegIsMt) {
+        setProgressUI('Multi-core worker stalled — switching to single-thread mode…', 0, true);
+        exitCode = await runSingleAttempt(true);
+      } else if (firstErr && firstErr.message === 'STALLED') {
+        throw new Error('Video encoding stalled without progress. Try a lower resolution (720p or 480p), a shorter clip, or MP4 (H.264) output.');
+      } else {
+        throw firstErr;
+      }
+    }
 
     if (cancelRequested) throw new Error('CANCELLED');
     if (exitCode !== 0) {
