@@ -109,6 +109,16 @@ try:
 except Exception as e:
     print(f"[PIXNIVO Backend] Warning: PDF router failed to mount: {e}")
 
+# ------------------------------------------------------------------------------
+# PIXNIVO NATIVE FAST VIDEO COMPRESSOR ROUTER MOUNT
+# ------------------------------------------------------------------------------
+try:
+    from video.router import router as video_router
+    app.include_router(video_router, prefix="/api/v1/video", tags=["Video Tools"])
+    print("[PIXNIVO Backend] Successfully mounted Native Video API at /api/v1/video")
+except Exception as e:
+    print(f"[PIXNIVO Backend] Warning: Video router failed to mount: {e}")
+
 
 @app.get('/api/health')
 def health_check():

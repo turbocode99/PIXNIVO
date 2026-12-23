@@ -13,7 +13,7 @@
  * - Honest Progress & ETA: Calculates real remaining time only after >= 8% progress & >= 2s elapsed.
  */
 
-import { isWebCodecsAvailable, compressWithWebCodecs } from '/assets/js/webcodecs-compressor.js?v=20261223_gpu';
+import { isWebCodecsAvailable, compressWithWebCodecs } from '/assets/js/webcodecs-compressor.js?v=20261223_mobile';
 
 const P = window.Pixnivo;
 const $ = id => document.getElementById(id);
@@ -101,6 +101,7 @@ let cachedWasmBlobUrlMt = null;
 let cachedWasmBlobUrlSt = null;
 let isCompressing = false;
 let cancelRequested = false;
+let activeXhr = null;
 let elapsedTimer = null;
 
 // DOM refs
@@ -908,7 +909,64 @@ async function runCompression() {
       }
     }
 
-    // FALLBACK PATH: Multi-Core / Single-Thread FFmpeg.wasm (for WebM/AVI/MKV/WebM output or unsupported codecs)
+    // TIER 2 FAST PATH: Native Server FFmpeg (/api/v1/video/compress — zero storage, ~3-6s on ANY phone!)
+    // Used automatically when WebCodecs cannot handle the device/codec (e.g. mobile HEVC/Safari) and file <= 240 MB
+    if (!blob && currentFile.size <= 240 * 1024 * 1024) {
+      try {
+        setProgressUI('Using fast native FFmpeg encoder…', 5, false);
+        blob = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          activeXhr = xhr;
+          xhr.open('POST', '/api/v1/video/compress', true);
+          xhr.responseType = 'blob';
+          xhr.timeout = 180000;
+
+          xhr.upload.onprogress = ev => {
+            if (ev.lengthComputable && ev.total > 0) {
+              const upPct = Math.min(60, Math.round((ev.loaded / ev.total) * 60));
+              lastPct = Math.max(lastPct, upPct);
+              setProgressUI(`Sending to fast native encoder (${Math.round((ev.loaded / ev.total) * 100)}%)…`, lastPct, false);
+            }
+          };
+          xhr.upload.onload = () => {
+            setProgressUI('Compressing with native FFmpeg (zero storage)…', 70, true);
+          };
+          xhr.onload = () => {
+            activeXhr = null;
+            if (xhr.status >= 200 && xhr.status < 300 && xhr.response && xhr.response.size > 0) {
+              resolve(xhr.response);
+            } else {
+              reject(new Error(`Server fast encoder returned HTTP ${xhr.status}`));
+            }
+          };
+          xhr.onerror = () => { activeXhr = null; reject(new Error('Network error reaching fast encoder')); };
+          xhr.ontimeout = () => { activeXhr = null; reject(new Error('Fast encoder timed out')); };
+          xhr.onabort = () => { activeXhr = null; reject(new Error('CANCELLED')); };
+
+          const fd = new FormData();
+          fd.append('file', currentFile);
+          fd.append('preset', activePreset);
+          fd.append('crf', String(parseInt(crfRange.value, 10) || 28));
+          fd.append('resolution', resSelect.value);
+          fd.append('fps', fpsSelect.value);
+          fd.append('format', formatSelect.value);
+          fd.append('audio', audioSelect.value);
+          xhr.send(fd);
+        });
+        if (blob && engineBadge) {
+          engineBadge.textContent = 'Fast Native FFmpeg (Zero Storage)';
+        }
+      } catch (srvErr) {
+        if (cancelRequested || (srvErr && srvErr.message === 'CANCELLED')) {
+          throw new Error('CANCELLED');
+        }
+        console.warn('Fast native FFmpeg unavailable, falling back to local FFmpeg.wasm:', srvErr && srvErr.message);
+        lastPct = 0;
+        encodeStartTime = 0;
+      }
+    }
+
+    // TIER 3 FALLBACK PATH: Multi-Core / Single-Thread FFmpeg.wasm (offline or >240 MB)
     if (!blob) {
       let exitCode;
       try {
@@ -1025,6 +1083,10 @@ async function runCompression() {
 function cancelCompression() {
   if (!isCompressing) return;
   cancelRequested = true;
+  if (activeXhr) {
+    try { activeXhr.abort(); } catch {}
+    activeXhr = null;
+  }
   if (ffmpegInstance) {
     try { ffmpegInstance.terminate(); } catch {}
     ffmpegInstance = null;

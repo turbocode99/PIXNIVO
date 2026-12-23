@@ -127,30 +127,30 @@ function computeTargetBitrate({ outW, outH, targetFps, crf, presetKey, srcVideoB
  */
 async function pickBestH264EncoderConfig(width, height, bitrate, framerate) {
   const maxDim = Math.max(width, height);
-  // Level 5.1 (33) for 4K, Level 4.2 (2a) for 1080p60, Level 4.0 (28) for 1080p30
+  const fps = Math.max(1, Math.min(60, Math.round(framerate || 30)));
+  // Include Main & Baseline profiles favored by Android MediaCodec & iOS VideoToolbox
   const codecs = maxDim > 1920
     ? ['avc1.640033', 'avc1.4d0033', 'avc1.420033']
-    : ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a', 'avc1.4d0028', 'avc1.42001f'];
+    : ['avc1.4d002a', 'avc1.64002a', 'avc1.42002a', 'avc1.4d0028', 'avc1.420028', 'avc1.42e01f', 'avc1.42001f'];
+
+  // First try hardware-preferred minimal config (Android/iOS MediaCodec often rejects latencyMode/bitrateMode)
+  const variants = [
+    hw => ({ codec: null, width, height, bitrate, framerate: fps, hardwareAcceleration: hw, avc: { format: 'avc' } }),
+    hw => ({ codec: null, width, height, bitrate, framerate: fps, hardwareAcceleration: hw }),
+    () => ({ codec: null, width, height, bitrate, framerate: fps })
+  ];
 
   for (const hw of ['prefer-hardware', 'no-preference']) {
-    for (const codec of codecs) {
-      const cfg = {
-        codec,
-        width,
-        height,
-        bitrate,
-        framerate: Math.max(1, Math.min(60, Math.round(framerate || 30))),
-        hardwareAcceleration: hw,
-        latencyMode: 'quality',
-        bitrateMode: 'variable',
-        avc: { format: 'avc' }
-      };
-      try {
-        const sup = await VideoEncoder.isConfigSupported(cfg);
-        if (sup && sup.supported) {
-          return { config: sup.config || cfg, hwMode: hw };
-        }
-      } catch {}
+    for (const makeCfg of variants) {
+      for (const codec of codecs) {
+        const cfg = { ...makeCfg(hw), codec };
+        try {
+          const sup = await VideoEncoder.isConfigSupported(cfg);
+          if (sup && sup.supported) {
+            return { config: sup.config || cfg, hwMode: hw };
+          }
+        } catch {}
+      }
     }
   }
   return null;
@@ -246,25 +246,28 @@ export async function compressWithWebCodecs(file, opts) {
     throw new Error('FALLBACK_TO_FFMPEG');
   }
 
-  // 2. Verify VideoDecoder supports source video codec
+  // 2. Verify VideoDecoder supports source video codec (try prefer-hardware, then no-preference for mobile)
   const srcW = videoTrack.video?.width || videoTrack.track_width;
   const srcH = videoTrack.video?.height || videoTrack.track_height;
   const description = extractVideoDescription(MP4Box, mp4boxfile, videoTrack.id);
-  const decoderConfig = {
-    codec: videoTrack.codec,
-    codedWidth: srcW,
-    codedHeight: srcH,
-    description,
-    hardwareAcceleration: 'prefer-hardware'
-  };
-
-  let decSupport;
-  try {
-    decSupport = await VideoDecoder.isConfigSupported(decoderConfig);
-  } catch {
-    decSupport = { supported: false };
+  let decoderConfig = null;
+  for (const hw of ['prefer-hardware', 'no-preference']) {
+    const candidate = {
+      codec: videoTrack.codec,
+      codedWidth: srcW,
+      codedHeight: srcH,
+      description,
+      hardwareAcceleration: hw
+    };
+    try {
+      const sup = await VideoDecoder.isConfigSupported(candidate);
+      if (sup && sup.supported) {
+        decoderConfig = sup.config || candidate;
+        break;
+      }
+    } catch {}
   }
-  if (!decSupport || !decSupport.supported) {
+  if (!decoderConfig) {
     throw new Error('FALLBACK_TO_FFMPEG');
   }
 
@@ -438,13 +441,13 @@ export async function compressWithWebCodecs(file, opts) {
         const a = audioSamples[i];
         const ts = Math.round((a.cts * 1_000_000) / a.timescale);
         const dur = Math.round((a.duration * 1_000_000) / a.timescale);
-        const rawChunk = new EncodedAudioChunk({
-          type: 'key',
-          timestamp: ts,
-          duration: dur,
-          data: a.data
-        });
-        muxer.addAudioChunk(rawChunk, i === 0 ? audioMeta : undefined);
+        // Use addAudioChunkRaw so iOS Safari / mobile browsers without EncodedAudioChunk work cleanly!
+        if (typeof muxer.addAudioChunkRaw === 'function') {
+          muxer.addAudioChunkRaw(a.data, 'key', ts, dur, i === 0 ? audioMeta : undefined);
+        } else if (typeof EncodedAudioChunk === 'function') {
+          const rawChunk = new EncodedAudioChunk({ type: 'key', timestamp: ts, duration: dur, data: a.data });
+          muxer.addAudioChunk(rawChunk, i === 0 ? audioMeta : undefined);
+        }
       }
     }
 
