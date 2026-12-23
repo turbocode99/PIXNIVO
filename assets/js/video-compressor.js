@@ -1,13 +1,16 @@
 /**
- * PIXNIVO Video Compressor — 100% Browser-Based FFmpeg.wasm Engine
+ * PIXNIVO Video Compressor — Optimized 100% Browser-Based FFmpeg.wasm Engine
  *
- * - Processes videos locally inside a same-origin Web Worker via FFmpeg.wasm (@ffmpeg/ffmpeg 0.12 + @ffmpeg/core 0.12).
- * - Never uploads user videos to any external server.
- * - Lazy-loads the WASM binary only when the user starts compression.
- * - Supports MP4, MOV, WebM, AVI, MKV, M4V input with magic-byte validation.
- * - Provides 5 real encoding presets + expandable Advanced Settings (CRF, resolution without upscaling,
- *   output format MP4/WebM, frame rate without increasing FPS, and audio bitrate/removal).
- * - Cleans up virtual FS files and Object URLs to avoid browser memory leaks.
+ * Speed & Architecture Highlights:
+ * - Automatic Multithreading: Uses @ffmpeg/core-mt (pthreads + SharedArrayBuffer) when
+ *   cross-origin isolation is active, with automatic single-thread fallback on Safari/mobile.
+ * - Zero-Copy Input (WORKERFS): Mounts the selected File directly into FFmpeg's worker FS
+ *   without duplicating gigabytes into JS + MEMFS RAM.
+ * - Smart Fast Encoding: Uses tuned ultrafast/superfast H.264 presets, skips redundant
+ *   swscale filters when resolution is original & already even, and stream-copies compatible
+ *   audio by default on Recommended & High Quality.
+ * - Fast WebM Option: Supports both WebM (VP8 — Fast) and WebM (VP9 — Smaller).
+ * - Honest Progress & ETA: Calculates real remaining time only after >= 8% progress & >= 2s elapsed.
  */
 
 const P = window.Pixnivo;
@@ -17,8 +20,21 @@ const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent ||
 const WARN_SIZE_BYTES = (IS_MOBILE ? 200 : 500) * 1024 * 1024;
 const MAX_SIZE_BYTES = (IS_MOBILE ? 512 : 1024) * 1024 * 1024;
 
-const WASM_SOURCES = [
-  '/assets/vendor/ffmpeg/ffmpeg-core.wasm',
+const CAN_MULTITHREAD =
+  typeof window !== 'undefined' &&
+  window.crossOriginIsolated === true &&
+  typeof SharedArrayBuffer !== 'undefined';
+
+const WORKER_THREADS = CAN_MULTITHREAD
+  ? Math.max(2, Math.min(navigator.hardwareConcurrency || 4, IS_MOBILE ? 4 : 8))
+  : 1;
+
+const WASM_SOURCES_MT = [
+  'https://cdn.jsdelivr.net/npm/@ffmpeg/core-mt@0.12.10/dist/esm/ffmpeg-core.wasm',
+  'https://unpkg.com/@ffmpeg/core-mt@0.12.10/dist/esm/ffmpeg-core.wasm'
+];
+
+const WASM_SOURCES_ST = [
   'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm',
   'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm'
 ];
@@ -28,17 +44,17 @@ const SUPPORTED_EXTS = new Set(['mp4', 'mov', 'webm', 'avi', 'mkv', 'm4v']);
 const PRESETS = {
   recommended: {
     label: 'Recommended',
-    crf: 26,
-    speed: 'veryfast',
+    crf: 28,
+    speed: 'superfast',
     resolution: 'original',
     format: 'mp4',
     fps: 'original',
-    audio: 'aac-128'
+    audio: 'keep'
   },
   max: {
     label: 'Maximum Compression',
     crf: 32,
-    speed: 'veryfast',
+    speed: 'superfast',
     resolution: '720',
     format: 'mp4',
     fps: '30',
@@ -46,8 +62,8 @@ const PRESETS = {
   },
   high: {
     label: 'High Quality',
-    crf: 21,
-    speed: 'fast',
+    crf: 22,
+    speed: 'superfast',
     resolution: 'original',
     format: 'mp4',
     fps: 'original',
@@ -55,8 +71,8 @@ const PRESETS = {
   },
   small: {
     label: 'Small File',
-    crf: 36,
-    speed: 'veryfast',
+    crf: 35,
+    speed: 'ultrafast',
     resolution: '480',
     format: 'mp4',
     fps: '24',
@@ -77,7 +93,9 @@ let outFilename = '';
 let activePreset = 'recommended';
 
 let ffmpegInstance = null;
-let cachedWasmBlobUrl = null;
+let ffmpegIsMt = false;
+let cachedWasmBlobUrlMt = null;
+let cachedWasmBlobUrlSt = null;
 let isCompressing = false;
 let cancelRequested = false;
 let elapsedTimer = null;
@@ -88,6 +106,7 @@ const fileInput = $('vcFileInput');
 const browseBtn = $('vcBrowseBtn');
 const errorBanner = $('vcErrorBanner');
 const warnBanner = $('vcWarnBanner');
+const engineBadge = $('vcEngineBadge');
 const workspace = $('vcWorkspace');
 const previewVideo = $('vcPreviewVideo');
 const fileNameEl = $('vcFileName');
@@ -136,6 +155,13 @@ const downloadBtn = $('vcDownloadBtn');
 const anotherBtn = $('vcAnotherBtn');
 const resetBtn = $('vcResetBtn');
 
+// Update engine badge with real runtime capability
+if (engineBadge) {
+  engineBadge.textContent = CAN_MULTITHREAD
+    ? `Multi-Core FFmpeg (${WORKER_THREADS} threads)`
+    : 'On-Device FFmpeg';
+}
+
 // ============================================================================
 // UTILITIES
 // ============================================================================
@@ -161,6 +187,14 @@ function formatDuration(sec) {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+function formatEta(sec) {
+  if (!isFinite(sec) || sec < 1) return '';
+  if (sec < 60) return `~${Math.round(sec)}s left`;
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  return `~${m}m ${s}s left`;
+}
+
 function parseFfmpegTime(line) {
   const m = /time=(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(line);
   if (!m) return null;
@@ -182,41 +216,33 @@ async function inspectVideoMagic(file) {
   const b = new Uint8Array(buf);
   if (b.length < 12) return null;
 
-  // ISO BMFF: MP4 / MOV / M4V -> "ftyp" at offset 4..7
   if (b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
     const brand = String.fromCharCode(b[8], b[9], b[10], b[11]).toLowerCase();
     if (brand.startsWith('qt')) return { container: 'MOV', ext: 'mov' };
     if (brand.startsWith('m4v')) return { container: 'M4V', ext: 'm4v' };
     return { container: 'MP4', ext: 'mp4' };
   }
-  // QuickTime older atoms (moov / mdat / wide / free) at offset 4..7
   const atom = String.fromCharCode(b[4], b[5], b[6], b[7]);
   if (atom === 'moov' || atom === 'mdat' || atom === 'wide' || atom === 'free') {
     return { container: 'MOV', ext: 'mov' };
   }
-  // EBML: WebM or Matroska (MKV) -> 1A 45 DF A3
   if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) {
     const ascii = String.fromCharCode(...b);
     if (ascii.toLowerCase().includes('webm')) return { container: 'WebM', ext: 'webm' };
     return { container: 'MKV', ext: 'mkv' };
   }
-  // AVI: "RIFF" .... "AVI "
   if (
     b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
     b[8] === 0x41 && b[9] === 0x56 && b[10] === 0x49 && b[11] === 0x20
   ) {
     return { container: 'AVI', ext: 'avi' };
   }
-  // Ogg video fallback
   if (b[0] === 0x4f && b[1] === 0x67 && b[2] === 0x67 && b[3] === 0x53) {
     return { container: 'OGV', ext: 'ogv' };
   }
   return null;
 }
 
-/**
- * Probe video dimensions & duration via an off-DOM <video> element.
- */
 function probeVideoBlob(blob) {
   return new Promise(resolve => {
     const url = URL.createObjectURL(blob);
@@ -262,15 +288,15 @@ function updateSettingsWarning() {
     notes.push('High CRF values (34+) prioritize tiny file sizes and may introduce visible compression artifacts.');
   }
   if (res === '480' || res === '360') {
-    notes.push(`Downscaling to ${res}p reduces fine detail but significantly lowers file size.`);
+    notes.push(`Downscaling to ${res}p reduces fine detail but significantly lowers file size and speeds up encoding.`);
   }
   if (audio === 'none') {
     notes.push('Audio track will be completely removed from the output video.');
   } else if (audio === 'aac-64') {
     notes.push('64 kbps audio lowers music fidelity while remaining clear for speech.');
   }
-  if (fmt === 'webm') {
-    notes.push('WebM (VP9) encoding runs slower in WebAssembly than MP4 (H.264), especially on mobile.');
+  if (fmt === 'webm-vp9') {
+    notes.push('WebM (VP9) encodes slower in WebAssembly than MP4 (H.264) or WebM (VP8 Fast).');
   }
 
   if (notes.length) {
@@ -297,9 +323,9 @@ function applyPreset(presetKey) {
   const p = PRESETS[presetKey];
   if (!p) return;
 
-  if (p.crf <= 22) qualitySelect.value = 'high';
-  else if (p.crf <= 28) qualitySelect.value = 'medium';
-  else if (p.crf <= 34) qualitySelect.value = 'low';
+  if (p.crf <= 23) qualitySelect.value = 'high';
+  else if (p.crf <= 29) qualitySelect.value = 'medium';
+  else if (p.crf <= 33) qualitySelect.value = 'low';
   else qualitySelect.value = 'custom';
 
   crfRange.value = String(p.crf);
@@ -349,7 +375,6 @@ async function handleSelectedFile(file) {
     return;
   }
 
-  // Validate actual magic bytes + MIME type
   const magic = await inspectVideoMagic(file);
   const ext = (file.name.includes('.') ? file.name.split('.').pop() : '').toLowerCase();
   const mimeIsVideo = (file.type || '').toLowerCase().startsWith('video/');
@@ -372,7 +397,6 @@ async function handleSelectedFile(file) {
     return;
   }
 
-  // Probe metadata in browser
   const probe = await probeVideoBlob(file);
   if (!probe.playable && !magic) {
     showAlert(
@@ -383,7 +407,6 @@ async function handleSelectedFile(file) {
     return;
   }
 
-  // Clean up previous state
   revokeUrl(origObjectUrl);
   revokeUrl(outObjectUrl);
   origObjectUrl = URL.createObjectURL(file);
@@ -402,7 +425,6 @@ async function handleSelectedFile(file) {
     ext: detectedExt
   };
 
-  // Update UI
   fileNameEl.textContent = file.name;
   metaSizeEl.textContent = P.formatBytes(file.size);
   metaDurationEl.textContent = formatDuration(probe.duration);
@@ -415,13 +437,13 @@ async function handleSelectedFile(file) {
   if (file.size > WARN_SIZE_BYTES) {
     showAlert(
       warnBanner,
-      `Large file detected (${P.formatBytes(file.size)}). Local browser compression may take several minutes and use extra RAM. Keep this tab open until encoding finishes.`,
+      `Large file detected (${P.formatBytes(file.size)}). Local browser compression may take a minute or more depending on your CPU. Keep this tab active until encoding finishes.`,
       'warn'
     );
   } else if (!probe.playable && magic) {
     showAlert(
       warnBanner,
-      `Your browser cannot preview ${detectedFormat} natively, but FFmpeg will still attempt to decode and compress it to ${formatSelect.value.toUpperCase()}.`,
+      `Your browser cannot preview ${detectedFormat} natively, but FFmpeg will still attempt to decode and compress it to ${formatSelect.value.startsWith('webm') ? 'WEBM' : 'MP4'}.`,
       'warn'
     );
   }
@@ -462,13 +484,13 @@ function resetTool(keepDropzone = true) {
 }
 
 // ============================================================================
-// FFMPEG.WASM LAZY INITIALIZATION (Single-Thread Web Worker — Zero COOP Needed)
+// FFMPEG.WASM LAZY LOADER (Multithreaded when COI enabled, Single-Thread Fallback)
 // ============================================================================
-async function downloadWasmWithProgress(onProgress) {
-  if (cachedWasmBlobUrl) return cachedWasmBlobUrl;
+async function downloadWasmWithProgress(sources, cachedUrl, onProgress) {
+  if (cachedUrl) return cachedUrl;
   let lastErr = null;
 
-  for (const url of WASM_SOURCES) {
+  for (const url of sources) {
     try {
       const resp = await fetch(url);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -487,13 +509,11 @@ async function downloadWasmWithProgress(onProgress) {
           onProgress(loaded, total);
         }
         const blob = new Blob(chunks, { type: 'application/wasm' });
-        cachedWasmBlobUrl = URL.createObjectURL(blob);
-        return cachedWasmBlobUrl;
+        return URL.createObjectURL(blob);
       } else {
         const buf = await resp.arrayBuffer();
         const blob = new Blob([buf], { type: 'application/wasm' });
-        cachedWasmBlobUrl = URL.createObjectURL(blob);
-        return cachedWasmBlobUrl;
+        return URL.createObjectURL(blob);
       }
     } catch (e) {
       if (e && e.message === 'CANCELLED') throw e;
@@ -513,7 +533,39 @@ async function ensureFfmpegLoaded(onStatus) {
   onStatus('Loading local FFmpeg.wasm engine…', 0, true);
   const { FFmpeg } = await import('/assets/vendor/ffmpeg/index.js');
 
-  const wasmURL = await downloadWasmWithProgress((loaded, total) => {
+  // Prefer multithreaded core when Cross-Origin Isolation (SharedArrayBuffer) is active
+  if (CAN_MULTITHREAD) {
+    try {
+      cachedWasmBlobUrlMt = await downloadWasmWithProgress(WASM_SOURCES_MT, cachedWasmBlobUrlMt, (loaded, total) => {
+        if (total > 0) {
+          const pct = Math.min(99, Math.round((loaded / total) * 100));
+          onStatus(`Downloading multi-core video engine (${P.formatBytes(loaded)} / ${P.formatBytes(total)})…`, pct, false);
+        } else {
+          onStatus(`Downloading multi-core video engine (${P.formatBytes(loaded)})…`, 0, true);
+        }
+      });
+      if (cancelRequested) throw new Error('CANCELLED');
+
+      const ffmpeg = new FFmpeg();
+      onStatus(`Initializing multi-core FFmpeg (${WORKER_THREADS} threads)…`, 0, true);
+      await ffmpeg.load({
+        classWorkerURL: '/assets/vendor/ffmpeg/worker.js',
+        coreURL: '/assets/vendor/ffmpeg-mt/ffmpeg-core.js',
+        wasmURL: cachedWasmBlobUrlMt,
+        workerURL: '/assets/vendor/ffmpeg-mt/ffmpeg-core.worker.js'
+      });
+      ffmpegInstance = ffmpeg;
+      ffmpegIsMt = true;
+      if (engineBadge) engineBadge.textContent = `Multi-Core FFmpeg (${WORKER_THREADS} threads)`;
+      return ffmpeg;
+    } catch (mtErr) {
+      if (mtErr && mtErr.message === 'CANCELLED') throw mtErr;
+      // Clean fallback to single-threaded core
+      console.warn('Multi-thread FFmpeg init failed, falling back to single-thread:', mtErr);
+    }
+  }
+
+  cachedWasmBlobUrlSt = await downloadWasmWithProgress(WASM_SOURCES_ST, cachedWasmBlobUrlSt, (loaded, total) => {
     if (total > 0) {
       const pct = Math.min(99, Math.round((loaded / total) * 100));
       onStatus(`Downloading video engine (${P.formatBytes(loaded)} / ${P.formatBytes(total)})…`, pct, false);
@@ -521,78 +573,109 @@ async function ensureFfmpegLoaded(onStatus) {
       onStatus(`Downloading video engine (${P.formatBytes(loaded)})…`, 0, true);
     }
   });
-
   if (cancelRequested) throw new Error('CANCELLED');
 
   const ffmpeg = new FFmpeg();
   onStatus('Initializing FFmpeg WebAssembly worker…', 0, true);
-
   await ffmpeg.load({
     classWorkerURL: '/assets/vendor/ffmpeg/worker.js',
     coreURL: '/assets/vendor/ffmpeg/ffmpeg-core.js',
-    wasmURL
+    wasmURL: cachedWasmBlobUrlSt
   });
-
   ffmpegInstance = ffmpeg;
+  ffmpegIsMt = false;
+  if (engineBadge) engineBadge.textContent = 'Single-Thread FFmpeg';
   return ffmpeg;
 }
 
 // ============================================================================
-// BUILD ACTUAL FFMPEG COMMAND FROM PRESET + ADVANCED SETTINGS
+// BUILD OPTIMIZED FFMPEG COMMAND (No Redundant Scale / Fast Presets / Audio Copy)
 // ============================================================================
-function buildFfmpegCommand(inputName, outputName, forceReencodeAudio = false) {
-  const fmt = formatSelect.value; // 'mp4' | 'webm'
-  const crf = Math.max(18, Math.min(42, parseInt(crfRange.value, 10) || 26));
+function buildFfmpegCommand(inputPath, outputName, forceReencodeAudio = false) {
+  const fmt = formatSelect.value; // 'mp4' | 'webm' | 'webm-vp9'
+  const crf = Math.max(18, Math.min(42, parseInt(crfRange.value, 10) || 28));
   const res = resSelect.value; // 'original' | '2160' | '1080' | '720' | '480' | '360'
   const fps = fpsSelect.value; // 'original' | '60' | '30' | '24'
   const audio = audioSelect.value; // 'keep' | 'aac-128' | 'aac-96' | 'aac-64' | 'none'
 
-  const speed = activePreset === 'high' ? 'fast' : 'veryfast';
-  const args = ['-y', '-i', inputName];
+  const presetSpeed =
+    activePreset === 'small'
+      ? 'ultrafast'
+      : 'superfast';
 
-  // Video filter: NEVER upscale original video; always ensure even dimensions for H.264/VP9
+  const args = ['-y'];
+  if (ffmpegIsMt && WORKER_THREADS > 1) {
+    args.push('-threads', String(WORKER_THREADS));
+  }
+  args.push('-i', inputPath);
+
+  // Skip swscale completely when resolution is Original AND dimensions are already even!
+  const hasEvenSource =
+    currentMeta.width > 0 && currentMeta.height > 0 &&
+    currentMeta.width % 2 === 0 && currentMeta.height % 2 === 0;
+
   if (res !== 'original') {
     const targetH = parseInt(res, 10);
     if (currentMeta.height > 0 && currentMeta.height <= targetH) {
-      // Source is already <= targetH -> do NOT upscale
-      args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
+      // Never upscale; only apply even-dimension fix if source has odd dims
+      if (!hasEvenSource) args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
     } else {
-      args.push('-vf', `scale=-2:'min(${targetH},ih)'`);
+      args.push('-vf', `scale=-2:'min(${targetH},ih)':flags=fast_bilinear`);
     }
-  } else {
+  } else if (!hasEvenSource) {
     args.push('-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2');
   }
 
-  // Frame rate: apply cap cleanly without forcing unnecessary upsampling
+  // Preserve exact original timestamps on VFR videos (prevents 1000-fps frame duplication in MP4!)
   if (fps !== 'original') {
     args.push('-r', fps);
+  } else {
+    args.push('-fps_mode', 'vfr');
   }
 
   if (fmt === 'webm') {
+    // Fast WebM (VP8) — 4-8x faster than VP9 in WebAssembly
+    args.push(
+      '-c:v', 'libvpx',
+      '-crf', String(Math.min(42, Math.max(18, crf))),
+      '-b:v', '0',
+      '-deadline', 'realtime',
+      '-cpu-used', '8',
+      '-auto-alt-ref', '0'
+    );
+  } else if (fmt === 'webm-vp9') {
     args.push(
       '-c:v', 'libvpx-vp9',
       '-crf', String(crf),
       '-b:v', '0',
       '-deadline', 'realtime',
-      '-cpu-used', '5',
+      '-cpu-used', '8',
       '-row-mt', '1'
     );
   } else {
     args.push(
       '-c:v', 'libx264',
-      '-preset', speed,
+      '-preset', presetSpeed,
       '-crf', String(crf),
       '-pix_fmt', 'yuv420p',
       '-movflags', '+faststart'
     );
+    if (ffmpegIsMt && WORKER_THREADS > 1) {
+      args.push('-threads', String(WORKER_THREADS));
+    }
   }
 
-  // Audio handling
+  // Audio handling: prefer zero-CPU stream copy whenever compatible
+  const isWebmOut = fmt === 'webm' || fmt === 'webm-vp9';
   if (audio === 'none') {
     args.push('-an');
-  } else if (fmt === 'webm') {
-    const br = audio === 'aac-64' ? '64k' : (audio === 'aac-96' ? '96k' : '128k');
-    args.push('-c:a', 'libopus', '-b:a', br);
+  } else if (isWebmOut) {
+    if (audio === 'keep' && !forceReencodeAudio && currentMeta.ext === 'webm') {
+      args.push('-c:a', 'copy');
+    } else {
+      const br = audio === 'aac-64' ? '64k' : (audio === 'aac-96' ? '96k' : '128k');
+      args.push('-c:a', 'libopus', '-b:a', br);
+    }
   } else if (audio === 'keep' && !forceReencodeAudio && ['mp4', 'mov', 'm4v'].includes(currentMeta.ext)) {
     args.push('-c:a', 'copy');
   } else {
@@ -605,7 +688,7 @@ function buildFfmpegCommand(inputName, outputName, forceReencodeAudio = false) {
 }
 
 // ============================================================================
-// MAIN COMPRESSION EXECUTION
+// MAIN COMPRESSION EXECUTION (Zero-Copy WORKERFS + Real Progress + Honest ETA)
 // ============================================================================
 function setProgressUI(statusText, pct, indeterminate = false) {
   progressCard.hidden = false;
@@ -635,18 +718,32 @@ async function runCompression() {
   cancelBtn.hidden = false;
 
   const startTime = Date.now();
+  let encodeStartTime = 0;
+  let lastPct = 0;
+
   progressMetaLeft.textContent = `Original size: ${P.formatBytes(currentFile.size)}`;
   progressMetaRight.textContent = 'Elapsed: 0s';
 
   elapsedTimer = setInterval(() => {
     const sec = Math.floor((Date.now() - startTime) / 1000);
-    progressMetaRight.textContent = `Elapsed: ${sec}s`;
-  }, 1000);
+    let etaPart = '';
+    if (encodeStartTime > 0 && lastPct >= 8 && lastPct < 99) {
+      const encElapsed = (Date.now() - encodeStartTime) / 1000;
+      if (encElapsed >= 2) {
+        const remaining = (encElapsed * (100 - lastPct)) / lastPct;
+        etaPart = ` · ${formatEta(remaining)}`;
+      }
+    }
+    progressMetaRight.textContent = `Elapsed: ${sec}s${etaPart}`;
+  }, 500);
 
-  const inName = `input.${currentMeta.ext || 'mp4'}`;
-  const outFmt = formatSelect.value === 'webm' ? 'webm' : 'mp4';
+  const inFallbackName = `input.${currentMeta.ext || 'mp4'}`;
+  const mountDir = '/in';
+  const outFmt = formatSelect.value.startsWith('webm') ? 'webm' : 'mp4';
   const outName = `output.${outFmt}`;
   let ffmpeg = null;
+  let usedMount = false;
+  let inputPath = inFallbackName;
   let detectedDuration = currentMeta.duration || 0;
   let lastLogs = [];
 
@@ -654,19 +751,27 @@ async function runCompression() {
     ffmpeg = await ensureFfmpegLoaded((msg, pct, indet) => setProgressUI(msg, pct, indet));
     if (cancelRequested) throw new Error('CANCELLED');
 
-    setProgressUI('Reading video into local memory…', 0, true);
-    const fileBuf = new Uint8Array(await currentFile.arrayBuffer());
-    if (cancelRequested) throw new Error('CANCELLED');
+    // Zero-copy WORKERFS mount avoids duplicating large videos in JS + WASM RAM
+    setProgressUI('Attaching video to local encoder…', 0, true);
+    try {
+      try { await ffmpeg.createDir(mountDir); } catch {}
+      await ffmpeg.mount('WORKERFS', { files: [currentFile] }, mountDir);
+      usedMount = true;
+      inputPath = `${mountDir}/${currentFile.name}`;
+    } catch {
+      const fileBuf = new Uint8Array(await currentFile.arrayBuffer());
+      if (cancelRequested) throw new Error('CANCELLED');
+      await ffmpeg.writeFile(inFallbackName, fileBuf);
+      inputPath = inFallbackName;
+    }
 
-    await ffmpeg.writeFile(inName, fileBuf);
+    encodeStartTime = Date.now();
 
-    // Attach real progress & log listeners
     const onLog = ({ message }) => {
       if (!message) return;
       lastLogs.push(message);
       if (lastLogs.length > 40) lastLogs.shift();
 
-      // Parse duration from FFmpeg stream info if <video> couldn't probe it (e.g. MKV/AVI)
       if (!detectedDuration) {
         const dm = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(message);
         if (dm) {
@@ -677,29 +782,33 @@ async function runCompression() {
       const curSec = parseFfmpegTime(message);
       if (curSec !== null && detectedDuration > 0) {
         const pct = Math.min(99, Math.round((curSec / detectedDuration) * 100));
-        setProgressUI(`Compressing video (${formatDuration(curSec)} / ${formatDuration(detectedDuration)})…`, pct, false);
+        lastPct = Math.max(lastPct, pct);
+        setProgressUI(`Compressing (${formatDuration(curSec)} / ${formatDuration(detectedDuration)})…`, lastPct, false);
       }
     };
 
     const onProgress = ({ progress }) => {
       if (typeof progress === 'number' && isFinite(progress) && progress > 0 && progress <= 1) {
         const pct = Math.min(99, Math.round(progress * 100));
-        setProgressUI(`Encoding ${outFmt.toUpperCase()} locally…`, pct, false);
+        lastPct = Math.max(lastPct, pct);
+        setProgressUI(`Encoding ${outFmt.toUpperCase()} (${ffmpegIsMt ? WORKER_THREADS + ' threads' : 'local'})…`, lastPct, false);
       }
     };
 
     ffmpeg.on('log', onLog);
     ffmpeg.on('progress', onProgress);
 
-    setProgressUI(`Encoding ${outFmt.toUpperCase()} locally…`, 0, detectedDuration <= 0);
+    setProgressUI(`Encoding ${outFmt.toUpperCase()} (${ffmpegIsMt ? WORKER_THREADS + ' threads' : 'local'})…`, 0, detectedDuration <= 0);
 
-    let exitCode = await ffmpeg.exec(buildFfmpegCommand(inName, outName, false));
+    let exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, false));
 
-    // If audio stream copy failed due to incompatible codec in container, retry with AAC re-encode
-    if (exitCode !== 0 && !cancelRequested && audioSelect.value === 'keep' && outFmt === 'mp4') {
-      setProgressUI('Audio codec not MP4-copyable — retrying with AAC audio…', 0, true);
+    // Automatic fallback to AAC/Opus re-encode if stream-copied audio wasn't compatible with target container
+    if (exitCode !== 0 && !cancelRequested && audioSelect.value === 'keep') {
+      setProgressUI('Audio codec not directly copyable — retrying with re-encoded audio…', 0, true);
       try { await ffmpeg.deleteFile(outName); } catch {}
-      exitCode = await ffmpeg.exec(buildFfmpegCommand(inName, outName, true));
+      lastPct = 0;
+      encodeStartTime = Date.now();
+      exitCode = await ffmpeg.exec(buildFfmpegCommand(inputPath, outName, true));
     }
 
     ffmpeg.off('log', onLog);
@@ -720,7 +829,6 @@ async function runCompression() {
       throw new Error('Compression produced an empty output file. Please try MP4 (H.264) or a different source video.');
     }
 
-    // Verify compressed video metadata & playability
     const outProbe = await probeVideoBlob(blob);
 
     revokeUrl(outObjectUrl);
@@ -728,7 +836,6 @@ async function runCompression() {
     outObjectUrl = URL.createObjectURL(blob);
     outFilename = `${P.baseName(currentFile.name)}-compressed.${outFmt}`;
 
-    // Populate real calculated results
     const origBytes = currentFile.size;
     const outBytes = blob.size;
     const savedBytes = origBytes - outBytes;
@@ -751,7 +858,7 @@ async function runCompression() {
       savingsBadge.textContent = 'Output larger than original';
       showAlert(
         resultsNotice,
-        'The compressed file ended up larger than the original because your source video is already heavily compressed or uses a lower bitrate than the chosen quality setting. Try Maximum Compression, Small File, or a lower resolution for a smaller output.',
+        'The output file is larger than the original because your video is already tightly compressed. Try Maximum Compression, Small File, or a lower resolution to reduce its size further.',
         'warn'
       );
     }
@@ -762,16 +869,16 @@ async function runCompression() {
     resDuration.textContent = formatDuration(outProbe.duration || detectedDuration);
     resFormat.textContent = outFmt.toUpperCase();
 
-    // Update side-by-side comparison players
     compareOrigVideo.src = origObjectUrl;
     compareOutVideo.src = outObjectUrl;
     compareOrigMeta.textContent = `${P.formatBytes(origBytes)} · ${origDimStr}`;
     compareOutMeta.textContent = `${P.formatBytes(outBytes)} · ${outDimStr}`;
 
-    setProgressUI('Compression complete!', 100, false);
+    const totalSec = ((Date.now() - startTime) / 1000).toFixed(1);
+    setProgressUI(`Compression complete in ${totalSec}s!`, 100, false);
     resultsSection.hidden = false;
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    P.toast('Video compression complete!', { type: 'success' });
+    P.toast(`Compressed in ${totalSec}s!`, { type: 'success' });
   } catch (err) {
     if (cancelRequested || (err && err.message === 'CANCELLED')) {
       showAlert(errorBanner, 'Compression was cancelled. You can adjust settings and try again anytime.', 'warn');
@@ -779,7 +886,7 @@ async function runCompression() {
     } else {
       const msg = (err && err.message) ? err.message : 'An unexpected error occurred during video compression.';
       const friendly = /memory|oom|allocation/i.test(msg)
-        ? 'Your browser ran out of memory while encoding this video. Try a lower resolution (720p or 480p), close other browser tabs, or use a shorter clip.'
+        ? 'Your browser ran out of memory while encoding this video. Try a lower resolution (720p or 480p), close other tabs, or use a shorter clip.'
         : msg;
       showAlert(errorBanner, friendly, 'error');
       progressCard.hidden = true;
@@ -787,9 +894,12 @@ async function runCompression() {
   } finally {
     clearInterval(elapsedTimer);
     elapsedTimer = null;
-    // Always clean up virtual FS files to release RAM
     if (ffmpeg && ffmpeg.loaded && !cancelRequested) {
-      try { await ffmpeg.deleteFile(inName); } catch {}
+      if (usedMount) {
+        try { await ffmpeg.unmount(mountDir); } catch {}
+      } else {
+        try { await ffmpeg.deleteFile(inFallbackName); } catch {}
+      }
       try { await ffmpeg.deleteFile(outName); } catch {}
     }
     isCompressing = false;
@@ -842,8 +952,8 @@ presetButtons.forEach(btn => {
 
 qualitySelect?.addEventListener('change', () => {
   const v = qualitySelect.value;
-  if (v === 'high') { crfRange.value = '21'; crfField.hidden = true; }
-  else if (v === 'medium') { crfRange.value = '26'; crfField.hidden = true; }
+  if (v === 'high') { crfRange.value = '22'; crfField.hidden = true; }
+  else if (v === 'medium') { crfRange.value = '28'; crfField.hidden = true; }
   else if (v === 'low') { crfRange.value = '33'; crfField.hidden = true; }
   else { crfField.hidden = false; }
   crfVal.textContent = `CRF ${crfRange.value}`;
@@ -870,12 +980,11 @@ downloadBtn?.addEventListener('click', () => {
   P.toast(`Downloading ${outFilename} (${P.formatBytes(outBlob.size)})`, { type: 'success' });
 });
 
-// Clean up Object URLs on page unload
 window.addEventListener('beforeunload', () => {
   revokeUrl(origObjectUrl);
   revokeUrl(outObjectUrl);
-  revokeUrl(cachedWasmBlobUrl);
+  revokeUrl(cachedWasmBlobUrlMt);
+  revokeUrl(cachedWasmBlobUrlSt);
 });
 
-// Initialize default preset
 applyPreset('recommended');

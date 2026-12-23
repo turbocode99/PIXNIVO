@@ -285,7 +285,7 @@
             <h2>Compress Video Locally</h2>
             <p>Real open-source FFmpeg encoding inside your browser — zero server uploads and zero account required.</p>
           </div>
-          <span class="badge badge-success">
+          <span class="badge badge-success" id="vcEngineBadge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             On-Device FFmpeg
           </span>
@@ -375,8 +375,8 @@
               <div class="panel-section-title">Compression Preset</div>
               <div class="vc-presets-grid" role="group" aria-label="Compression presets">
                 <button type="button" class="vc-preset-btn active" data-preset="recommended" aria-pressed="true">
-                  <span class="vc-preset-name">Recommended <span class="vc-preset-tag">Balanced</span></span>
-                  <span class="vc-preset-desc">Sharp quality with noticeable size reduction (CRF 26).</span>
+                  <span class="vc-preset-name">Recommended <span class="vc-preset-tag">Fast &amp; Balanced</span></span>
+                  <span class="vc-preset-desc">Fast encoding with good quality &amp; reduced size (CRF 28).</span>
                 </button>
                 <button type="button" class="vc-preset-btn" data-preset="max" aria-pressed="false">
                   <span class="vc-preset-name">Maximum Compression</span>
@@ -433,8 +433,9 @@
                   <div class="field">
                     <label for="vcFormatSelect">Output Format</label>
                     <select id="vcFormatSelect">
-                      <option value="mp4" selected>MP4 (H.264)</option>
-                      <option value="webm">WebM (VP9)</option>
+                      <option value="mp4" selected>MP4 (H.264 — Fast &amp; Universal)</option>
+                      <option value="webm">WebM (VP8 — Fast Web)</option>
+                      <option value="webm-vp9">WebM (VP9 — Smaller, Slower)</option>
                     </select>
                   </div>
                 </div>
@@ -713,6 +714,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/assets/js/video-compressor.js?v=20261223"></script>
+  <script type="module" src="/assets/js/video-compressor.js?v=20261223_fast"></script>
 </body>
 </html>
