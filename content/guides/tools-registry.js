@@ -10,7 +10,8 @@ module.exports = {
     { id: 'pdf-edit-ai', name: 'PDF Edit, Sign & AI', description: 'Edit text, sign contracts, add watermarks, repair files, run OCR, and summarize PDFs.' },
     { id: 'ai-ocr', name: 'AI OCR', description: 'Extract editable text from images, scans, receipts, and multi-page PDFs.' },
     { id: 'barcode-qr', name: 'Barcode & QR Tools', description: 'Generate retail, logistics, GS1, and QR barcodes individually or in bulk.' },
-    { id: 'exif-privacy', name: 'EXIF & Privacy Tools', description: 'Inspect camera settings, GPS coordinates, and strip private EXIF metadata locally.' }
+    { id: 'exif-privacy', name: 'EXIF & Privacy Tools', description: 'Inspect camera settings, GPS coordinates, and strip private EXIF metadata locally.' },
+    { id: 'video-tools', name: 'Video Tools', description: 'Compress MP4, MOV, WebM, AVI, and MKV videos with fast quality, resolution, and audio controls.' }
   ],
   tools: {
     // --- IMAGE TOOLS ---
@@ -73,6 +74,16 @@ module.exports = {
       ctaLabel: 'Open EXIF Viewer & Remover',
       pageGroup: 'exif-metadata-viewer-remover',
       summary: 'Inspect camera settings, timestamps, and GPS coordinates, and remove private EXIF metadata losslessly in your browser.'
+    },
+    'video-compressor': {
+      id: 'video-compressor',
+      name: 'Video Compressor',
+      category: 'Video Tools',
+      categoryId: 'video-tools',
+      url: '/video-compressor',
+      ctaLabel: 'Open Video Compressor',
+      pageGroup: 'video-compressor',
+      summary: 'Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls.'
     },
 
     // --- PDF ORGANIZE & SECURITY ---

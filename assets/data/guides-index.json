@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 143,
+  "totalGuides": 147,
   "categories": [
     {
       "id": "image-tools",
@@ -36,6 +36,11 @@
       "id": "exif-privacy",
       "name": "EXIF & Privacy Tools",
       "description": "Inspect camera settings, GPS coordinates, and strip private EXIF metadata locally."
+    },
+    {
+      "id": "video-tools",
+      "name": "Video Tools",
+      "description": "Compress MP4, MOV, WebM, AVI, and MKV videos with fast quality, resolution, and audio controls."
     }
   ],
   "tools": {
@@ -98,6 +103,16 @@
       "ctaLabel": "Open EXIF Viewer & Remover",
       "pageGroup": "exif-metadata-viewer-remover",
       "summary": "Inspect camera settings, timestamps, and GPS coordinates, and remove private EXIF metadata losslessly in your browser."
+    },
+    "video-compressor": {
+      "id": "video-compressor",
+      "name": "Video Compressor",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "url": "/video-compressor",
+      "ctaLabel": "Open Video Compressor",
+      "pageGroup": "video-compressor",
+      "summary": "Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls."
     },
     "pdf-merge": {
       "id": "pdf-merge",
@@ -2819,6 +2834,82 @@
       "readTime": "3 min read",
       "words": 581,
       "updatedDate": "2026-12-18",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-compress-video-without-losing-quality",
+      "slug": "compress-video-without-losing-quality",
+      "url": "/guides/compress-video-without-losing-quality/",
+      "title": "How to Compress a Video Without Losing Quality: A Complete Guide",
+      "metaTitle": "How to Compress a Video Without Losing Quality | PIXNIVO",
+      "excerpt": "Learn how to compress video without losing quality. Understand codecs, bitrate, CRF, and resolution, then follow step-by-step compression tips online.",
+      "toolId": "video-compressor",
+      "toolName": "Video Compressor",
+      "toolUrl": "/video-compressor",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "8 min read",
+      "words": 1657,
+      "updatedDate": "2026-12-23",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-reduce-video-file-size-whatsapp-email",
+      "slug": "reduce-video-file-size-whatsapp-email",
+      "url": "/guides/reduce-video-file-size-whatsapp-email/",
+      "title": "How to Reduce Video File Size for WhatsApp, Email and Online Sharing",
+      "metaTitle": "Reduce Video File Size for WhatsApp & Email | PIXNIVO",
+      "excerpt": "Need to compress video for WhatsApp or email? Learn practical file size limits, best resolutions, MP4 tips, and step-by-step steps to shrink videos fast.",
+      "toolId": "video-compressor",
+      "toolName": "Video Compressor",
+      "toolUrl": "/video-compressor",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "7 min read",
+      "words": 1372,
+      "updatedDate": "2026-12-23",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-mp4-video-compression-explained",
+      "slug": "mp4-video-compression-explained",
+      "url": "/guides/mp4-video-compression-explained/",
+      "title": "MP4 Video Compression Explained: How to Make MP4 Files Smaller",
+      "metaTitle": "MP4 Video Compression Explained: Shrink MP4s | PIXNIVO",
+      "excerpt": "Understand how MP4 video compression works, H.264 vs H.265, CRF, bitrate, and why some MP4s barely shrink—plus how to reduce MP4 file size cleanly.",
+      "toolId": "video-compressor",
+      "toolName": "Video Compressor",
+      "toolUrl": "/video-compressor",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "6 min read",
+      "words": 1298,
+      "updatedDate": "2026-12-23",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-best-video-compression-settings",
+      "slug": "best-video-compression-settings",
+      "url": "/guides/best-video-compression-settings/",
+      "title": "Best Video Compression Settings: Resolution, Bitrate, FPS and Quality Explained",
+      "metaTitle": "Best Video Compression Settings: CRF, FPS & Size | PIXNIVO",
+      "excerpt": "Master the best video compression settings. Compare 4K, 1080p, 720p, and 480p, understand bitrate, FPS, CRF, H.264 vs VP9, and pick ideal settings fast.",
+      "toolId": "video-compressor",
+      "toolName": "Video Compressor",
+      "toolUrl": "/video-compressor",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": false,
+      "readTime": "5 min read",
+      "words": 1135,
+      "updatedDate": "2026-12-23",
       "isLegacyRoot": false
     },
     {
