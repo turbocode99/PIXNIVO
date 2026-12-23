@@ -13,6 +13,8 @@
  * - Honest Progress & ETA: Calculates real remaining time only after >= 8% progress & >= 2s elapsed.
  */
 
+import { isWebCodecsAvailable, compressWithWebCodecs } from '/assets/js/webcodecs-compressor.js?v=20261223_gpu';
+
 const P = window.Pixnivo;
 const $ = id => document.getElementById(id);
 
@@ -158,9 +160,9 @@ const resetBtn = $('vcResetBtn');
 
 // Update engine badge with real runtime capability
 if (engineBadge) {
-  engineBadge.textContent = CAN_MULTITHREAD
-    ? `Multi-Core FFmpeg (${WORKER_THREADS} threads)`
-    : 'On-Device FFmpeg';
+  engineBadge.textContent = isWebCodecsAvailable()
+    ? 'Hardware WebCodecs + FFmpeg'
+    : (CAN_MULTITHREAD ? `Multi-Core FFmpeg (${WORKER_THREADS} threads)` : 'On-Device FFmpeg');
 }
 
 // ============================================================================
@@ -866,36 +868,79 @@ async function runCompression() {
   }
 
   try {
-    let exitCode;
-    try {
-      exitCode = await runSingleAttempt(false);
-    } catch (firstErr) {
-      if (!cancelRequested && firstErr && firstErr.message === 'STALLED' && ffmpegIsMt) {
-        setProgressUI('Multi-core worker stalled — switching to single-thread mode…', 0, true);
-        exitCode = await runSingleAttempt(true);
-      } else if (firstErr && firstErr.message === 'STALLED') {
-        throw new Error('Video encoding stalled without progress. Try a lower resolution (720p or 480p), a shorter clip, or MP4 (H.264) output.');
-      } else {
-        throw firstErr;
+    let blob = null;
+    let outProbe = null;
+
+    // FAST PATH: Hardware-accelerated WebCodecs GPU encoding for MP4/MOV/M4V -> MP4
+    const canTryWebCodecs =
+      isWebCodecsAvailable() &&
+      outFmt === 'mp4' &&
+      ['mp4', 'mov', 'm4v'].includes(currentMeta.ext);
+
+    if (canTryWebCodecs) {
+      try {
+        encodeStartTime = Date.now();
+        const wcResult = await compressWithWebCodecs(currentFile, {
+          presetKey: activePreset,
+          crf: parseInt(crfRange.value, 10) || 28,
+          resolution: resSelect.value,
+          fps: fpsSelect.value,
+          audioMode: audioSelect.value,
+          onStatus: (msg, pct, indet) => {
+            if (!indet && typeof pct === 'number') lastPct = Math.max(lastPct, pct);
+            setProgressUI(msg, pct, indet);
+          },
+          isCancelled: () => cancelRequested
+        });
+        if (wcResult && wcResult.blob && wcResult.blob.size > 0) {
+          blob = wcResult.blob;
+          detectedDuration = wcResult.duration || detectedDuration;
+          if (engineBadge && wcResult.engineLabel) engineBadge.textContent = wcResult.engineLabel;
+        }
+      } catch (wcErr) {
+        if (cancelRequested || (wcErr && wcErr.message === 'CANCELLED')) {
+          throw new Error('CANCELLED');
+        }
+        // Seamless fallback to FFmpeg.wasm if WebCodecs doesn't support this specific codec/container
+        console.warn('WebCodecs fallback to FFmpeg.wasm:', wcErr && wcErr.message ? wcErr.message : wcErr);
+        lastPct = 0;
+        encodeStartTime = 0;
       }
     }
 
-    if (cancelRequested) throw new Error('CANCELLED');
-    if (exitCode !== 0) {
-      const tail = lastLogs.slice(-4).join(' | ');
-      throw new Error(`FFmpeg could not encode this video (exit code ${exitCode}). ${tail ? 'Details: ' + tail : 'The codec or file may be unsupported or corrupted.'}`);
-    }
+    // FALLBACK PATH: Multi-Core / Single-Thread FFmpeg.wasm (for WebM/AVI/MKV/WebM output or unsupported codecs)
+    if (!blob) {
+      let exitCode;
+      try {
+        exitCode = await runSingleAttempt(false);
+      } catch (firstErr) {
+        if (!cancelRequested && firstErr && firstErr.message === 'STALLED' && ffmpegIsMt) {
+          setProgressUI('Multi-core worker stalled — switching to single-thread mode…', 0, true);
+          exitCode = await runSingleAttempt(true);
+        } else if (firstErr && firstErr.message === 'STALLED') {
+          throw new Error('Video encoding stalled without progress. Try a lower resolution (720p or 480p), a shorter clip, or MP4 (H.264) output.');
+        } else {
+          throw firstErr;
+        }
+      }
 
-    setProgressUI('Finalizing compressed video…', 99, false);
-    const outData = await ffmpeg.readFile(outName);
-    const mime = outFmt === 'webm' ? 'video/webm' : 'video/mp4';
-    const blob = new Blob([outData.buffer], { type: mime });
+      if (cancelRequested) throw new Error('CANCELLED');
+      if (exitCode !== 0) {
+        const tail = lastLogs.slice(-4).join(' | ');
+        throw new Error(`FFmpeg could not encode this video (exit code ${exitCode}). ${tail ? 'Details: ' + tail : 'The codec or file may be unsupported or corrupted.'}`);
+      }
+
+      setProgressUI('Finalizing compressed video…', 99, false);
+      const outData = await ffmpeg.readFile(outName);
+      const mime = outFmt === 'webm' ? 'video/webm' : 'video/mp4';
+      blob = new Blob([outData.buffer], { type: mime });
+    }
 
     if (!blob || blob.size === 0) {
       throw new Error('Compression produced an empty output file. Please try MP4 (H.264) or a different source video.');
     }
 
-    const outProbe = await probeVideoBlob(blob);
+    outProbe = await probeVideoBlob(blob);
 
     revokeUrl(outObjectUrl);
     outBlob = blob;
