@@ -85,6 +85,16 @@ module.exports = {
       pageGroup: 'video-compressor',
       summary: 'Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls.'
     },
+    'video-trimmer': {
+      id: 'video-trimmer',
+      name: 'Video Trimmer & Cutter',
+      category: 'Video Tools',
+      categoryId: 'video-tools',
+      url: '/video-trimmer',
+      ctaLabel: 'Open Video Trimmer & Cutter',
+      pageGroup: 'video-trimmer',
+      summary: 'Trim videos, remove unwanted middle sections, step frame by frame, and export losslessly or frame-accurately in your browser.'
+    },
 
     // --- PDF ORGANIZE & SECURITY ---
     'pdf-merge': {

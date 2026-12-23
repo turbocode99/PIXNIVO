@@ -73,6 +73,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 ### Video Tools
 
 - [Video Compressor](https://pixnivo.app/video-compressor): Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls.
+- [Video Trimmer & Cutter](https://pixnivo.app/video-trimmer): Trim videos, cut out unwanted middle sections, preview clips with frame stepping, and export losslessly or frame-accurately in your browser.
 
 ## Published Guides (147 Unique Guides)
 

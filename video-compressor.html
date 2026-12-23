@@ -81,6 +81,7 @@
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
   <link rel="stylesheet" href="/assets/css/video-compressor.css?v=20261223" />
+  <link rel="stylesheet" href="/assets/css/video-trimmer.css?v=20261223" />
   <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
   <script src="/assets/js/site.js?v=20261010"></script>
 
@@ -270,6 +271,18 @@
       <span aria-hidden="true">&rsaquo;</span>
       <span aria-current="page">Video Compressor</span>
     </nav>
+
+    <!-- Video Tools Category Switcher -->
+    <div class="vt-suite-bar" role="navigation" aria-label="Video Tools">
+      <a class="vt-suite-pill active" href="/video-compressor" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        Video Compressor
+      </a>
+      <a class="vt-suite-pill" href="/video-trimmer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+        Video Trimmer &amp; Cutter
+      </a>
+    </div>
 
     <section class="hero" style="padding-top:20px; padding-bottom:22px;">
       <div class="badge-privacy">
@@ -636,6 +649,10 @@
     <section class="vc-rel-section" aria-label="Related PIXNIVO tools">
       <h2>Related PIXNIVO Tools</h2>
       <div class="vc-rel-grid">
+        <a class="vc-rel-card" href="/video-trimmer">
+          <h3>Video Trimmer &amp; Cutter</h3>
+          <p>Trim clips, cut out unwanted middle sections, and export losslessly or frame-accurately in your browser.</p>
+        </a>
         <a class="vc-rel-card" href="/compress-image">
           <h3>Compress Image</h3>
           <p>Shrink JPG, PNG, and WebP photos in your browser with live quality comparison.</p>
@@ -673,6 +690,7 @@
         <ul>
           <li><a href="/compress-image">Compress Image</a></li>
           <li><a href="/video-compressor">Video Compressor</a></li>
+          <li><a href="/video-trimmer">Video Trimmer &amp; Cutter</a></li>
           <li><a href="/quick-photo-editor">Quick Photo Editor</a></li>
           <li><a href="/remove-background">AI Background Remover</a></li>
           <li><a href="/image-upscaler">Image Upscaler</a></li>
