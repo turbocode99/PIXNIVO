@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 147,
+  "totalGuides": 150,
   "categories": [
     {
       "id": "image-tools",
@@ -113,6 +113,16 @@
       "ctaLabel": "Open Video Compressor",
       "pageGroup": "video-compressor",
       "summary": "Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls."
+    },
+    "video-trimmer": {
+      "id": "video-trimmer",
+      "name": "Video Trimmer & Cutter",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "url": "/video-trimmer",
+      "ctaLabel": "Try Pixnivo Video Trimmer",
+      "pageGroup": "video-trimmer",
+      "summary": "Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser."
     },
     "pdf-merge": {
       "id": "pdf-merge",
@@ -2910,6 +2920,63 @@
       "readTime": "5 min read",
       "words": 1135,
       "updatedDate": "2026-12-23",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-trim-videos-online-without-losing-quality",
+      "slug": "trim-videos-online-without-losing-quality",
+      "url": "/guides/trim-videos-online-without-losing-quality/",
+      "title": "How to Trim Videos Online Without Losing Quality",
+      "metaTitle": "How to Trim Videos Online Without Losing Quality | PIXNIVO",
+      "excerpt": "Learn how to trim videos online without losing quality. Understand lossless cutting, pick exact frames on a timeline, and export crisp MP4s free.",
+      "toolId": "video-trimmer",
+      "toolName": "Video Trimmer & Cutter",
+      "toolUrl": "/video-trimmer",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "6 min read",
+      "words": 1296,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-cut-and-remove-unwanted-parts-from-video",
+      "slug": "cut-and-remove-unwanted-parts-from-video",
+      "url": "/guides/cut-and-remove-unwanted-parts-from-video/",
+      "title": "How to Cut and Remove Unwanted Parts from a Video",
+      "metaTitle": "How to Cut and Remove Unwanted Parts from a Video | PIXNIVO",
+      "excerpt": "Cut out dead air, mistakes, pauses, and unwanted middle sections from any video online. Learn split-and-delete timeline editing with Pixnivo Video Trimmer.",
+      "toolId": "video-trimmer",
+      "toolName": "Video Trimmer & Cutter",
+      "toolUrl": "/video-trimmer",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 1071,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-trim-videos-for-instagram-youtube-tiktok-whatsapp",
+      "slug": "trim-videos-for-instagram-youtube-tiktok-whatsapp",
+      "url": "/guides/trim-videos-for-instagram-youtube-tiktok-whatsapp/",
+      "title": "How to Trim Videos for Instagram, YouTube, TikTok and WhatsApp",
+      "metaTitle": "Trim Videos for Reels, Shorts, TikTok & WhatsApp | PIXNIVO",
+      "excerpt": "Trim videos to ideal lengths for Instagram Reels, YouTube Shorts, TikTok, and WhatsApp. Practical duration targets, pacing tips, and online steps.",
+      "toolId": "video-trimmer",
+      "toolName": "Video Trimmer & Cutter",
+      "toolUrl": "/video-trimmer",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 1140,
+      "updatedDate": "2026-12-24",
       "isLegacyRoot": false
     },
     {

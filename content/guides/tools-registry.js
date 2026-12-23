@@ -91,9 +91,9 @@ module.exports = {
       category: 'Video Tools',
       categoryId: 'video-tools',
       url: '/video-trimmer',
-      ctaLabel: 'Open Video Trimmer & Cutter',
+      ctaLabel: 'Try Pixnivo Video Trimmer',
       pageGroup: 'video-trimmer',
-      summary: 'Trim videos, remove unwanted middle sections, step frame by frame, and export losslessly or frame-accurately in your browser.'
+      summary: 'Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser.'
     },
 
     // --- PDF ORGANIZE & SECURITY ---

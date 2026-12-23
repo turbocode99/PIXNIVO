@@ -9,7 +9,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [PIXNIVO Home — Image Studio](https://pixnivo.app/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.
 - [EXIF Metadata Viewer & Remover](https://pixnivo.app/exif-metadata-viewer-remover): 100% browser-based EXIF viewer and lossless metadata remover for JPG, PNG, WebP, TIFF, and HEIC/HEIF photos.
 - [PDF Tools Suite Hub](https://pixnivo.app/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).
-- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 147 practical guides, search, category filters, and tool collections.
+- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 150 practical guides, search, category filters, and tool collections.
 - [PIXNIVO Blog](https://pixnivo.app/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.
 - [About PIXNIVO](https://pixnivo.app/about): Overview of PIXNIVO's privacy-first architecture and tool processing model.
 - [Contact & Support](https://pixnivo.app/contact): Technical support, bug reports, advertising inquiries, and data privacy contacts.
@@ -73,9 +73,9 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 ### Video Tools
 
 - [Video Compressor](https://pixnivo.app/video-compressor): Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls.
-- [Video Trimmer & Cutter](https://pixnivo.app/video-trimmer): Trim videos, cut out unwanted middle sections, preview clips with frame stepping, and export losslessly or frame-accurately in your browser.
+- [Video Trimmer & Cutter](https://pixnivo.app/video-trimmer): Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser.
 
-## Published Guides (147 Unique Guides)
+## Published Guides (150 Unique Guides)
 
 ### Image Tools (35 guides)
 
@@ -241,9 +241,12 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [How to Check Photo Location and Camera Settings Using EXIF Data](https://pixnivo.app/guides/how-to-check-photo-location-and-camera-settings-exif/): See how to read GPS coordinates, ISO, aperture, shutter speed, and focal length from any photo using a private browser-based EXIF metadata viewer.
 - [EXIF vs IPTC vs XMP: Understanding Image Metadata](https://pixnivo.app/guides/exif-vs-iptc-vs-xmp-image-metadata/): Learn the differences between EXIF, IPTC, and XMP image metadata, what each format stores, and why stripping EXIF alone can leave hidden tags behind.
 
-### Video Tools (4 guides)
+### Video Tools (7 guides)
 
 - [How to Compress a Video Without Losing Quality: A Complete Guide](https://pixnivo.app/guides/compress-video-without-losing-quality/): Learn how to compress video without losing quality. Understand codecs, bitrate, CRF, and resolution, then follow step-by-step compression tips online.
 - [How to Reduce Video File Size for WhatsApp, Email and Online Sharing](https://pixnivo.app/guides/reduce-video-file-size-whatsapp-email/): Need to compress video for WhatsApp or email? Learn practical file size limits, best resolutions, MP4 tips, and step-by-step steps to shrink videos fast.
 - [MP4 Video Compression Explained: How to Make MP4 Files Smaller](https://pixnivo.app/guides/mp4-video-compression-explained/): Understand how MP4 video compression works, H.264 vs H.265, CRF, bitrate, and why some MP4s barely shrink—plus how to reduce MP4 file size cleanly.
 - [Best Video Compression Settings: Resolution, Bitrate, FPS and Quality Explained](https://pixnivo.app/guides/best-video-compression-settings/): Master the best video compression settings. Compare 4K, 1080p, 720p, and 480p, understand bitrate, FPS, CRF, H.264 vs VP9, and pick ideal settings fast.
+- [How to Trim Videos Online Without Losing Quality](https://pixnivo.app/guides/trim-videos-online-without-losing-quality/): Learn how to trim videos online without losing quality. Understand lossless cutting, pick exact frames on a timeline, and export crisp MP4s free.
+- [How to Cut and Remove Unwanted Parts from a Video](https://pixnivo.app/guides/cut-and-remove-unwanted-parts-from-video/): Cut out dead air, mistakes, pauses, and unwanted middle sections from any video online. Learn split-and-delete timeline editing with Pixnivo Video Trimmer.
+- [How to Trim Videos for Instagram, YouTube, TikTok and WhatsApp](https://pixnivo.app/guides/trim-videos-for-instagram-youtube-tiktok-whatsapp/): Trim videos to ideal lengths for Instagram Reels, YouTube Shorts, TikTok, and WhatsApp. Practical duration targets, pacing tips, and online steps.

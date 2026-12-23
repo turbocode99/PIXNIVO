@@ -1203,5 +1203,23 @@
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
+  <url>
+    <loc>https://pixnivo.app/guides/trim-videos-online-without-losing-quality/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://pixnivo.app/guides/cut-and-remove-unwanted-parts-from-video/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://pixnivo.app/guides/trim-videos-for-instagram-youtube-tiktok-whatsapp/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
   <!-- End Generated Guides Knowledge Center -->
 </urlset>
