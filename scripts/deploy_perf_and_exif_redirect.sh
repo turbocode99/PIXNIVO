@@ -1,15 +1,9 @@
 #!/bin/bash
 set -e
-cd /var/www/html
+sudo rm -f /etc/nginx/conf.d/pixnivo-perf.conf
 
-PREV_REV=$(git rev-parse HEAD 2>/dev/null || echo "")
-sudo git fetch
-sudo git reset --hard origin/main
-CURR_REV=$(git rev-parse HEAD 2>/dev/null || echo "")
-
-# 1. Enable high-efficiency gzip compression for CSS, JS, JSON, SVG, XML, fonts
+# Add gzip_types / gzip_comp_level / gzip_min_length into conf.d WITHOUT duplicating "gzip on;"
 sudo tee /etc/nginx/conf.d/pixnivo-perf.conf > /dev/null <<'EOF'
-gzip on;
 gzip_vary on;
 gzip_proxied any;
 gzip_comp_level 6;
@@ -30,8 +24,8 @@ gzip_types
     application/vnd.ms-fontobject;
 EOF
 
-# 2. Add 301 redirect /exif-viewer-remover -> /exif-metadata-viewer-remover in site vhost if not present
-VHOST=$(grep -rl "pixnivo.app" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | head -n 1 || true)
+# Find active vhost containing server_name or /var/www/html
+VHOST=$(grep -rl "/var/www/html" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | head -n 1 || true)
 echo "Detected Nginx vhost: $VHOST"
 if [ -n "$VHOST" ] && ! grep -q "location = /exif-viewer-remover" "$VHOST"; then
   sudo python3 - "$VHOST" <<'PY'
@@ -46,11 +40,6 @@ if "location / {" in txt:
 PY
 fi
 
-# 3. Validate Nginx syntax before reloading
 sudo nginx -t
 sudo systemctl reload nginx
-echo "Nginx reloaded cleanly!"
-
-if [ -n "$PREV_REV" ] && [ -n "$CURR_REV" ] && [ "$PREV_REV" != "$CURR_REV" ]; then
-  python3 scripts/submit_indexnow.py --diff "$PREV_REV" "$CURR_REV" || true
-fi
+echo "Nginx reloaded cleanly with full gzip + /exif-viewer-remover 301!"

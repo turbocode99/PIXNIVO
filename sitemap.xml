@@ -958,6 +958,12 @@
 
   <!-- Dedicated Tool Pages -->
   <url>
+    <loc>https://pixnivo.app/video-compressor</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://pixnivo.app/compress-image</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>

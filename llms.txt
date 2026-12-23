@@ -8,6 +8,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 
 - [PIXNIVO Home — Image Studio](https://pixnivo.app/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.
 - [EXIF Metadata Viewer & Remover](https://pixnivo.app/exif-metadata-viewer-remover): 100% browser-based EXIF viewer and lossless metadata remover for JPG, PNG, WebP, TIFF, and HEIC/HEIF photos.
+- [Video Compressor](https://pixnivo.app/video-compressor): 100% browser-based FFmpeg.wasm video compressor for MP4, MOV, WebM, AVI, MKV, and M4V with presets, CRF quality, resolution, FPS, and audio controls.
 - [PDF Tools Suite Hub](https://pixnivo.app/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).
 - [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 143 practical guides, search, category filters, and tool collections.
 - [PIXNIVO Blog](https://pixnivo.app/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.
