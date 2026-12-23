@@ -55,6 +55,8 @@ let trimEnd = 0;
 let cutSegments = []; // [{ id, start, end }] — unwanted middle ranges to remove
 let trimMode = 'fast'; // 'fast' | 'precise'
 let previewClipActive = false;
+let timelineZoom = 1; // 1 | 2 | 3 | 4
+let filmstripJobId = 0;
 
 let ffmpegInstance = null;
 let ffmpegIsMt = false;
@@ -74,6 +76,7 @@ const engineBadge = $('vtEngineBadge');
 const workspace = $('vtWorkspace');
 
 const videoEl = $('vtVideo');
+const videoWrap = $('vtVideoWrap');
 const fileNameEl = $('vtFileName');
 const replaceBtn = $('vtReplaceBtn');
 const removeBtn = $('vtRemoveBtn');
@@ -96,14 +99,23 @@ const fullscreenBtn = $('vtFullscreenBtn');
 const statStartEl = $('vtStatStart');
 const statEndEl = $('vtStatEnd');
 const statDurationEl = $('vtStatDuration');
+const zoomOutBtn = $('vtZoomOutBtn');
+const zoomInBtn = $('vtZoomInBtn');
+const zoomLabelEl = $('vtZoomLabel');
+const timelineScroll = $('vtTimelineScroll');
+const timelineInner = $('vtTimelineInner');
 const rulerEl = $('vtRuler');
 const trackWrap = $('vtTrackWrap');
+const filmstripCanvas = $('vtFilmstripCanvas');
+const filmstripStatus = $('vtFilmstripStatus');
 const dimLeft = $('vtDimLeft');
 const dimRight = $('vtDimRight');
 const selectionBar = $('vtSelectionBar');
 const cutOverlays = $('vtCutOverlays');
 const handleLeft = $('vtHandleLeft');
 const handleRight = $('vtHandleRight');
+const tipLeft = $('vtTipLeft');
+const tipRight = $('vtTipRight');
 const playhead = $('vtPlayhead');
 
 // Manual inputs & actions
@@ -194,9 +206,11 @@ function formatTime(sec, includeHours = false) {
 
 function formatTimeHMS(sec) {
   if (!isFinite(sec) || sec < 0) sec = 0;
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
+  // Floor to centiseconds so formatted End Time never rounds above actual video duration
+  const floored = Math.floor(sec * 100 + 1e-6) / 100;
+  const h = Math.floor(floored / 3600);
+  const m = Math.floor((floored % 3600) / 60);
+  const s = floored % 60;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
 }
 
@@ -326,12 +340,141 @@ function getSelectedDurationSec() {
 }
 
 // ============================================================================
+// REAL VIDEO FRAME THUMBNAIL FILMSTRIP GENERATOR
+// ============================================================================
+function clearFilmstrip(msg = '') {
+  filmstripJobId++;
+  if (filmstripCanvas) {
+    const ctx = filmstripCanvas.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, filmstripCanvas.width, filmstripCanvas.height);
+  }
+  if (filmstripStatus) {
+    filmstripStatus.textContent = msg;
+    filmstripStatus.classList.toggle('hidden', !msg);
+  }
+}
+
+async function generateFilmstripThumbnails(url, duration) {
+  if (!filmstripCanvas || !url || !isFinite(duration) || duration <= 0) {
+    clearFilmstrip('');
+    return;
+  }
+  const jobId = ++filmstripJobId;
+  const frameCount = IS_MOBILE ? 10 : 14;
+  const tileW = 128;
+  const tileH = 76;
+  filmstripCanvas.width = tileW * frameCount;
+  filmstripCanvas.height = tileH;
+
+  const ctx = filmstripCanvas.getContext('2d');
+  if (!ctx) return;
+  ctx.fillStyle = '#141720';
+  ctx.fillRect(0, 0, filmstripCanvas.width, filmstripCanvas.height);
+
+  if (filmstripStatus) {
+    filmstripStatus.textContent = 'Generating video frames…';
+    filmstripStatus.classList.remove('hidden');
+  }
+
+  const extractor = document.createElement('video');
+  extractor.muted = true;
+  extractor.playsInline = true;
+  extractor.preload = 'auto';
+  extractor.crossOrigin = 'anonymous';
+  extractor.src = url;
+
+  const waitLoaded = new Promise(resolve => {
+    const t = setTimeout(() => resolve(false), 6000);
+    extractor.onloadeddata = () => { clearTimeout(t); resolve(true); };
+    extractor.onerror = () => { clearTimeout(t); resolve(false); };
+  });
+  extractor.load();
+  const ready = await waitLoaded;
+  if (!ready || jobId !== filmstripJobId || extractor.videoWidth === 0) {
+    extractor.removeAttribute('src');
+    extractor.load();
+    if (jobId === filmstripJobId && filmstripStatus) {
+      filmstripStatus.textContent = '';
+      filmstripStatus.classList.add('hidden');
+    }
+    return;
+  }
+
+  const vw = extractor.videoWidth;
+  const vh = extractor.videoHeight;
+  const srcAspect = vw / Math.max(1, vh);
+  const dstAspect = tileW / tileH;
+
+  let sx = 0, sy = 0, sw = vw, sh = vh;
+  if (srcAspect > dstAspect) {
+    sw = vh * dstAspect;
+    sx = (vw - sw) / 2;
+  } else {
+    sh = vw / dstAspect;
+    sy = (vh - sh) / 2;
+  }
+
+  const seekTo = tSec => new Promise(resolve => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      extractor.removeEventListener('seeked', onSeeked);
+      resolve();
+    };
+    const onSeeked = () => finish();
+    extractor.addEventListener('seeked', onSeeked, { once: true });
+    setTimeout(finish, 900);
+    try {
+      extractor.currentTime = Math.max(0, Math.min(duration - 0.02, tSec));
+    } catch {
+      finish();
+    }
+  });
+
+  for (let i = 0; i < frameCount; i++) {
+    if (jobId !== filmstripJobId) break;
+    const sampleTime = frameCount === 1 ? 0 : (duration * (i + 0.5)) / frameCount;
+    await seekTo(sampleTime);
+    if (jobId !== filmstripJobId) break;
+    try {
+      ctx.drawImage(extractor, sx, sy, sw, sh, i * tileW, 0, tileW, tileH);
+      if (i > 0) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.fillRect(i * tileW, 0, 1, tileH);
+      }
+      if (i === 0 && filmstripStatus) {
+        filmstripStatus.classList.add('hidden');
+      }
+    } catch {}
+  }
+
+  extractor.pause();
+  extractor.removeAttribute('src');
+  extractor.load();
+  if (jobId === filmstripJobId && filmstripStatus) {
+    filmstripStatus.classList.add('hidden');
+  }
+}
+
+// ============================================================================
 // TIMELINE & UI SYNCHRONIZATION
 // ============================================================================
+function setTimelineZoom(nextZoom) {
+  timelineZoom = Math.max(1, Math.min(4, nextZoom));
+  if (timelineInner) {
+    timelineInner.style.width = `${timelineZoom * 100}%`;
+  }
+  if (zoomLabelEl) zoomLabelEl.textContent = `${timelineZoom}×`;
+  if (zoomOutBtn) zoomOutBtn.disabled = timelineZoom <= 1;
+  if (zoomInBtn) zoomInBtn.disabled = timelineZoom >= 4;
+  renderRuler();
+}
+
 function renderRuler() {
   if (!rulerEl) return;
   const dur = currentMeta.duration || 0;
-  const ticks = 6;
+  const ticks = (IS_MOBILE ? 4 : 6) * timelineZoom;
   const labels = [];
   for (let i = 0; i <= ticks; i++) {
     labels.push(`<span>${formatTime((dur * i) / ticks)}</span>`);
@@ -368,9 +511,13 @@ function updateTimelineUI() {
     .join('');
 
   const keptDur = getSelectedDurationSec();
-  statStartEl.textContent = formatTime(trimStart);
-  statEndEl.textContent = formatTime(trimEnd);
+  const startFmt = formatTime(trimStart);
+  const endFmt = formatTime(trimEnd);
+  statStartEl.textContent = startFmt;
+  statEndEl.textContent = endFmt;
   statDurationEl.textContent = `${keptDur.toFixed(2)}s`;
+  if (tipLeft) tipLeft.textContent = startFmt;
+  if (tipRight) tipRight.textContent = endFmt;
 
   if (document.activeElement !== startInput) startInput.value = formatTimeHMS(trimStart);
   if (document.activeElement !== endInput) endInput.value = formatTimeHMS(trimEnd);
@@ -459,9 +606,11 @@ function timeFromClientX(clientX) {
 
 function wireHandleDrag(handleEl, which) {
   handleEl.addEventListener('pointerdown', e => {
+    if (!currentMeta.duration) return;
     e.preventDefault();
     e.stopPropagation();
-    handleEl.setPointerCapture(e.pointerId);
+    handleEl.classList.add('dragging');
+    try { handleEl.setPointerCapture(e.pointerId); } catch {}
     const onMove = ev => {
       const t = timeFromClientX(ev.clientX);
       if (which === 'left') {
@@ -475,14 +624,15 @@ function wireHandleDrag(handleEl, which) {
       updatePlayheadUI();
     };
     const onUp = ev => {
-      handleEl.releasePointerCapture(ev.pointerId);
-      handleEl.removeEventListener('pointermove', onMove);
-      handleEl.removeEventListener('pointerup', onUp);
-      handleEl.removeEventListener('pointercancel', onUp);
+      handleEl.classList.remove('dragging');
+      try { handleEl.releasePointerCapture(ev.pointerId); } catch {}
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
-    handleEl.addEventListener('pointermove', onMove);
-    handleEl.addEventListener('pointerup', onUp);
-    handleEl.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
   });
 
   // Keyboard accessibility for handles
@@ -509,10 +659,10 @@ wireHandleDrag(handleRight, 'right');
 
 // Scrubbing on timeline track
 trackWrap.addEventListener('pointerdown', e => {
-  if (e.target === handleLeft || e.target === handleRight) return;
+  if (handleLeft.contains(e.target) || handleRight.contains(e.target)) return;
   if (!currentMeta.duration) return;
   e.preventDefault();
-  trackWrap.setPointerCapture(e.pointerId);
+  try { trackWrap.setPointerCapture(e.pointerId); } catch {}
   const seek = ev => {
     const t = timeFromClientX(ev.clientX);
     if (videoEl) videoEl.currentTime = t;
@@ -520,14 +670,14 @@ trackWrap.addEventListener('pointerdown', e => {
   };
   seek(e);
   const onUp = ev => {
-    trackWrap.releasePointerCapture(ev.pointerId);
-    trackWrap.removeEventListener('pointermove', seek);
-    trackWrap.removeEventListener('pointerup', onUp);
-    trackWrap.removeEventListener('pointercancel', onUp);
+    try { trackWrap.releasePointerCapture(ev.pointerId); } catch {}
+    window.removeEventListener('pointermove', seek);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
   };
-  trackWrap.addEventListener('pointermove', seek);
-  trackWrap.addEventListener('pointerup', onUp);
-  trackWrap.addEventListener('pointercancel', onUp);
+  window.addEventListener('pointermove', seek);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 });
 
 // ============================================================================
@@ -642,13 +792,19 @@ async function handleSelectedFile(file) {
   resultsSection.hidden = true;
   progressCard.hidden = true;
 
-  renderRuler();
+  setTimelineZoom(1);
   updateTimelineUI();
   updatePlayheadUI();
+  if (probe.playable && probe.duration > 0) {
+    generateFilmstripThumbnails(origObjectUrl, probe.duration);
+  } else {
+    clearFilmstrip('');
+  }
 }
 
 function resetAll(showDrop = true) {
   if (isProcessing) return;
+  clearFilmstrip('');
   revokeUrl(origObjectUrl);
   revokeUrl(outObjectUrl);
   origObjectUrl = null;
@@ -1147,6 +1303,16 @@ playPauseBtn?.addEventListener('click', () => {
   else videoEl.pause();
 });
 
+videoWrap?.addEventListener('click', () => {
+  if (!currentFile) return;
+  previewClipActive = false;
+  if (videoEl.paused) videoEl.play().catch(() => {});
+  else videoEl.pause();
+});
+
+zoomOutBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom - 1));
+zoomInBtn?.addEventListener('click', () => setTimelineZoom(timelineZoom + 1));
+
 stepBackBtn?.addEventListener('click', () => {
   videoEl.pause();
   videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - FRAME_STEP_SEC);
@@ -1202,12 +1368,15 @@ setEndBtn?.addEventListener('click', () => {
 function applyManualTime(which) {
   showAlert(errorBanner, '');
   const dur = currentMeta.duration || 0;
-  const val = parseTimeString(which === 'start' ? startInput.value : endInput.value);
+  let val = parseTimeString(which === 'start' ? startInput.value : endInput.value);
   if (!isFinite(val)) {
     showAlert(errorBanner, 'Invalid time format. Use HH:MM:SS or MM:SS (for example 00:00:05.00).', 'error');
     updateTimelineUI();
     return;
   }
+  // Tolerance for centisecond display rounding (e.g. 10.006s shown as 00:00:10.01)
+  if (val < 0 && val >= -0.05) val = 0;
+  if (val > dur && val <= dur + 0.05) val = dur;
   if (val < 0 || val > dur) {
     showAlert(errorBanner, `Timestamp must be between 00:00.00 and ${formatTime(dur)}.`, 'error');
     updateTimelineUI();

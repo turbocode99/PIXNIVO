@@ -60,6 +60,7 @@ http://admin.pixnivo.app               /admin.html                              
 # Dedicated Tool Pages
 /video-compressor                    /video-compressor.html                  200
 /video-trimmer                       /video-trimmer.html                     200
+/video-trim                          /video-trimmer                          301!
 /exif-viewer-remover                 /exif-metadata-viewer-remover           301!
 /compress-image                       /compress-image.html                   200
 /quick-photo-editor                   /quick-photo-editor.html               200

@@ -80,7 +80,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261218_nav" />
   <link rel="stylesheet" href="/assets/css/guides.css?v=20261217" />
-  <link rel="stylesheet" href="/assets/css/video-trimmer.css?v=20261223" />
+  <link rel="stylesheet" href="/assets/css/video-trimmer.css?v=20261223_v2" />
   <script defer src="/assets/js/guides-widget.js?v=20261217"></script>
   <script src="/assets/js/site.js?v=20261010"></script>
 
@@ -304,8 +304,8 @@
       <section class="studio-card active" id="stage-video-trim" aria-label="Video Trimmer &amp; Cutter Workspace">
         <div class="studio-header">
           <div>
-            <h2>Video Trimmer &amp; Multi-Cut Studio</h2>
-            <p>Drag timeline handles, step frame by frame, remove unwanted middle segments, or export losslessly in seconds.</p>
+            <h2>Visual Video Trimmer</h2>
+            <p>Drag the timeline handles to pick your exact clip, preview it live, and export in seconds.</p>
           </div>
           <span class="badge badge-success" id="vtEngineBadge">On-Device FFmpeg</span>
         </div>
@@ -318,12 +318,12 @@
           <div class="dropzone-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
           </div>
-          <h3>Drop your video here, or <span class="link">browse</span></h3>
+          <h3>Drop your video here, or <span class="link">browse files</span></h3>
           <p>Supports MP4, MOV, WebM, M4V, AVI, and MKV &middot; Zero uploads, zero watermarks</p>
           <div style="margin:12px 0 8px;">
             <button type="button" class="btn btn-primary" id="vtBrowseBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Upload Video
+              Browse Files
             </button>
           </div>
           <span class="formats-badge">
@@ -333,215 +333,253 @@
           <input type="file" id="vtFileInput" accept="video/mp4,video/quicktime,video/webm,video/x-m4v,video/x-msvideo,video/x-matroska,.mp4,.mov,.webm,.m4v,.avi,.mkv" />
         </div>
 
-        <!-- Active NLE Workspace -->
+        <!-- Active Visual Trimming Studio -->
         <div class="vt-workspace" id="vtWorkspace">
-          <!-- Left: Player + Interactive Timeline -->
-          <div>
-            <div class="viewport-bar">
+          <!-- 1. Compact File Header Bar -->
+          <div class="vt-file-bar">
+            <div class="vt-file-info">
               <div class="file-chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                 <span class="name" id="vtFileName">—</span>
               </div>
-              <div class="viewport-actions">
-                <button class="btn btn-sm btn-ghost" type="button" id="vtReplaceBtn">Replace video</button>
-                <button class="btn btn-sm btn-ghost" type="button" id="vtRemoveBtn">Remove</button>
+              <div class="vt-file-meta-pills" aria-label="Video details">
+                <span class="vt-meta-pill" id="vtMetaSize">—</span>
+                <span class="vt-meta-pill" id="vtMetaDuration">—</span>
+                <span class="vt-meta-pill" id="vtMetaDims">—</span>
+                <span class="vt-meta-pill" id="vtMetaFormat">—</span>
               </div>
             </div>
-
-            <!-- Video Player + Custom Transport -->
-            <div class="vt-player-card">
-              <div class="vt-video-wrap">
-                <video id="vtVideo" playsinline preload="metadata" aria-label="Video trimming preview player"></video>
-              </div>
-              <div class="vt-transport" aria-label="Playback controls">
-                <div class="vt-transport-group">
-                  <button type="button" class="vt-tbtn primary" id="vtPlayPauseBtn" aria-label="Play or pause video">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>Play</span>
-                  </button>
-                  <button type="button" class="vt-tbtn" id="vtStepBackBtn" title="Step back 1 frame" aria-label="Step back one frame">-1f</button>
-                  <button type="button" class="vt-tbtn" id="vtStepFwdBtn" title="Step forward 1 frame" aria-label="Step forward one frame">+1f</button>
-                  <span class="vt-time-readout" id="vtTimeReadout">00:00.00 / 00:00.00</span>
-                </div>
-                <div class="vt-transport-group">
-                  <button type="button" class="vt-tbtn" id="vtMuteBtn" aria-pressed="false">Mute</button>
-                  <input type="range" id="vtVolSlider" class="vt-vol-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
-                  <select id="vtSpeedSelect" class="vt-speed-select" aria-label="Playback speed">
-                    <option value="0.5">0.5&times;</option>
-                    <option value="1" selected>1&times;</option>
-                    <option value="1.25">1.25&times;</option>
-                    <option value="1.5">1.5&times;</option>
-                    <option value="2">2&times;</option>
-                  </select>
-                  <button type="button" class="vt-tbtn" id="vtFullscreenBtn" aria-label="Fullscreen">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                  </button>
-                </div>
-              </div>
+            <div class="viewport-actions">
+              <button class="btn btn-sm btn-ghost" type="button" id="vtReplaceBtn">Replace</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="vtRemoveBtn">Remove</button>
             </div>
+          </div>
 
-            <!-- Interactive Trimming Timeline -->
-            <div class="vt-timeline-panel" aria-label="Interactive video trimming timeline">
-              <div class="vt-timeline-stats">
-                <span class="vt-timeline-stat">Start Time: <strong id="vtStatStart">00:00.00</strong></span>
-                <span class="vt-timeline-stat">End Time: <strong id="vtStatEnd">00:00.00</strong></span>
-                <span class="vt-timeline-stat accent">Selected Duration: <strong id="vtStatDuration">0.00s</strong></span>
-              </div>
-
-              <div class="vt-ruler" id="vtRuler" aria-hidden="true"></div>
-
-              <div class="vt-track-wrap" id="vtTrackWrap" aria-label="Timeline scrub track">
-                <div class="vt-track-bg"></div>
-                <div class="vt-dim-left" id="vtDimLeft"></div>
-                <div class="vt-dim-right" id="vtDimRight"></div>
-                <div class="vt-selection-bar" id="vtSelectionBar"></div>
-                <div class="vt-cut-overlays" id="vtCutOverlays"></div>
-                <div class="vt-handle" id="vtHandleLeft" role="slider" tabindex="0" aria-label="Trim start handle" aria-valuemin="0"></div>
-                <div class="vt-handle" id="vtHandleRight" role="slider" tabindex="0" aria-label="Trim end handle" aria-valuemin="0"></div>
-                <div class="vt-playhead" id="vtPlayhead"></div>
-              </div>
-
-              <!-- Precise Time Inputs -->
-              <div class="vt-time-controls">
-                <div class="vt-time-box">
-                  <label for="vtStartInput">Start Time (HH:MM:SS.cc)</label>
-                  <div class="vt-time-input-row">
-                    <input type="text" id="vtStartInput" value="00:00:00.00" aria-label="Start time" />
-                    <button type="button" class="btn btn-sm btn-ghost" id="vtSetStartBtn" title="Set Start to current playhead">Set Start</button>
-                  </div>
-                </div>
-                <div class="vt-time-box">
-                  <label for="vtEndInput">End Time (HH:MM:SS.cc)</label>
-                  <div class="vt-time-input-row">
-                    <input type="text" id="vtEndInput" value="00:00:00.00" aria-label="End time" />
-                    <button type="button" class="btn btn-sm btn-ghost" id="vtSetEndBtn" title="Set End to current playhead">Set End</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="vt-timeline-actions">
-                <button type="button" class="btn btn-sm btn-primary" id="vtPreviewClipBtn">Preview Selected Clip</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="vtResetSelBtn">Reset Selection</button>
-              </div>
+          <!-- 2. Prominent Video Preview Player -->
+          <div class="vt-player-card">
+            <div class="vt-video-wrap" id="vtVideoWrap">
+              <video id="vtVideo" playsinline preload="metadata" aria-label="Video trimming preview player"></video>
             </div>
-
-            <!-- Metadata Strip -->
-            <div class="vt-meta-strip" aria-label="Video details">
-              <div class="vt-meta-item"><span>File Size</span><strong id="vtMetaSize">—</strong></div>
-              <div class="vt-meta-item"><span>Duration</span><strong id="vtMetaDuration">—</strong></div>
-              <div class="vt-meta-item"><span>Resolution</span><strong id="vtMetaDims">—</strong></div>
-              <div class="vt-meta-item"><span>Format</span><strong id="vtMetaFormat">—</strong></div>
-            </div>
-
-            <!-- Progress Card -->
-            <div class="vt-progress-card" id="vtProgressCard" role="status" aria-live="polite" hidden>
-              <div class="vt-progress-top">
-                <span class="vt-progress-status" id="vtProgressStatus">Preparing…</span>
-                <span class="vt-progress-pct" id="vtProgressPct">0%</span>
+            <div class="vt-transport" aria-label="Playback controls">
+              <div class="vt-transport-group">
+                <button type="button" class="vt-tbtn primary" id="vtPlayPauseBtn" aria-label="Play or pause video">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Play</span>
+                </button>
+                <span class="vt-time-readout" id="vtTimeReadout">00:00.00 / 00:00.00</span>
               </div>
-              <div class="vt-progress-track">
-                <div class="vt-progress-fill" id="vtProgressFill"></div>
-              </div>
-              <div class="vt-progress-meta">
-                <span id="vtProgressMetaLeft">Mode: Fast Trim</span>
-                <span id="vtProgressMetaRight">Elapsed: 0s</span>
+              <div class="vt-transport-group">
+                <button type="button" class="vt-tbtn" id="vtMuteBtn" aria-pressed="false">Mute</button>
+                <input type="range" id="vtVolSlider" class="vt-vol-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+                <select id="vtSpeedSelect" class="vt-speed-select" aria-label="Playback speed">
+                  <option value="0.5">0.5&times;</option>
+                  <option value="1" selected>1&times;</option>
+                  <option value="1.25">1.25&times;</option>
+                  <option value="1.5">1.5&times;</option>
+                  <option value="2">2&times;</option>
+                </select>
+                <button type="button" class="vt-tbtn" id="vtFullscreenBtn" aria-label="Fullscreen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- Right: Mode, Multi-Cut Removal, Output Settings & Export -->
-          <aside class="control-panel" aria-label="Trimming mode and export controls">
-            <div class="panel-section">
-              <div class="panel-section-title">Trimming Mode</div>
-              <div class="vt-mode-grid" role="group" aria-label="Processing mode">
-                <button type="button" class="vt-mode-btn active" data-mode="fast" aria-pressed="true">
-                  <span class="vt-mode-title">Fast Trim <span class="vt-mode-badge">Instant</span></span>
-                  <span class="vt-mode-desc">Lossless stream copy — zero re-encoding, cuts align to keyframes.</span>
-                </button>
-                <button type="button" class="vt-mode-btn" data-mode="precise" aria-pressed="false">
-                  <span class="vt-mode-title">Precise Trim <span class="vt-mode-badge">Frame-Exact</span></span>
-                  <span class="vt-mode-desc">Re-encodes for exact cut boundaries, format &amp; resolution control.</span>
-                </button>
+          <!-- 3. Centerpiece Visual Filmstrip Timeline -->
+          <div class="vt-timeline-panel" aria-label="Interactive visual video trimming timeline">
+            <div class="vt-timeline-head">
+              <div class="vt-timeline-stats">
+                <span class="vt-stat-pill">Start <strong id="vtStatStart">00:00.00</strong></span>
+                <span class="vt-stat-pill">End <strong id="vtStatEnd">00:00.00</strong></span>
+                <span class="vt-stat-pill accent">Selected <strong id="vtStatDuration">0.00s</strong></span>
               </div>
-              <div id="vtModeNote" class="vt-alert info" style="margin-top:10px;"></div>
-            </div>
-
-            <!-- Remove Unwanted Video Sections (Multi-Cut) -->
-            <div class="panel-section">
-              <div class="panel-section-title">Remove Unwanted Sections (Optional)</div>
-              <div class="vt-cuts-box">
-                <p id="vtCutHint" class="hint" style="margin:0 0 8px;">Select a range on the timeline and click "Mark Range to Remove" to cut out unwanted middle sections.</p>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-sm btn-ghost" id="vtAddCutBtn">Mark Range to Remove</button>
-                  <button type="button" class="btn btn-sm btn-ghost" id="vtClearCutsBtn" hidden>Clear Cuts</button>
-                </div>
-                <div class="vt-cut-chip-list" id="vtCutList"></div>
+              <div class="vt-zoom-bar" aria-label="Timeline zoom">
+                <button type="button" class="vt-zoom-btn" id="vtZoomOutBtn" aria-label="Zoom out timeline" disabled>&minus;</button>
+                <span class="vt-zoom-label" id="vtZoomLabel">1&times;</span>
+                <button type="button" class="vt-zoom-btn" id="vtZoomInBtn" aria-label="Zoom in timeline">+</button>
               </div>
             </div>
 
-            <!-- Expandable Output Settings -->
-            <details class="vt-advanced" id="vtOutputSettings">
-              <summary>
-                <span>Output Settings</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </summary>
-              <div class="vt-advanced-body">
-                <div class="field">
-                  <label for="vtOutAudio">Audio</label>
-                  <select id="vtOutAudio">
-                    <option value="keep" selected>Preserve original audio</option>
-                    <option value="none">Remove audio</option>
-                  </select>
-                </div>
+            <div class="vt-timeline-scroll" id="vtTimelineScroll">
+              <div class="vt-timeline-inner" id="vtTimelineInner">
+                <div class="vt-ruler" id="vtRuler" aria-hidden="true"></div>
 
-                <div id="vtFastTrimNote" class="vt-alert info">
-                  Fast Trim preserves original format, resolution, and quality without re-encoding. Switch to <strong>Precise Trim</strong> above to change format, quality, or resolution.
+                <div class="vt-track-wrap" id="vtTrackWrap" aria-label="Visual filmstrip trim track">
+                  <div class="vt-filmstrip-clip">
+                    <canvas id="vtFilmstripCanvas" class="vt-filmstrip-canvas" aria-hidden="true"></canvas>
+                    <div class="vt-filmstrip-status" id="vtFilmstripStatus">Generating video frames…</div>
+                  </div>
+                  <div class="vt-dim-left" id="vtDimLeft"></div>
+                  <div class="vt-dim-right" id="vtDimRight"></div>
+                  <div class="vt-selection-bar" id="vtSelectionBar"></div>
+                  <div class="vt-cut-overlays" id="vtCutOverlays"></div>
+                  <div class="vt-handle vt-handle-left" id="vtHandleLeft" role="slider" tabindex="0" aria-label="Trim start handle" aria-valuemin="0">
+                    <span class="vt-handle-tip" id="vtTipLeft">00:00.00</span>
+                  </div>
+                  <div class="vt-handle vt-handle-right" id="vtHandleRight" role="slider" tabindex="0" aria-label="Trim end handle" aria-valuemin="0">
+                    <span class="vt-handle-tip" id="vtTipRight">00:00.00</span>
+                  </div>
+                  <div class="vt-playhead" id="vtPlayhead"></div>
                 </div>
+              </div>
+            </div>
 
-                <div id="vtReencodeControls" hidden style="display:grid; gap:10px;">
-                  <div class="vt-adv-row">
-                    <div class="field">
-                      <label for="vtOutFormat">Output Format</label>
-                      <select id="vtOutFormat">
-                        <option value="mp4" selected>MP4 (H.264)</option>
-                        <option value="webm">WebM (VP8 Fast)</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="vtOutRes">Resolution</label>
-                      <select id="vtOutRes">
-                        <option value="original" selected>Original</option>
-                        <option value="1080">1080p (Full HD)</option>
-                        <option value="720">720p (HD)</option>
-                        <option value="480">480p</option>
-                      </select>
+            <div class="vt-timeline-hint">
+              <span>Drag the orange handles to trim start &amp; end, or click anywhere on the filmstrip to seek.</span>
+            </div>
+          </div>
+
+          <!-- 4. Clean Primary Action Bar -->
+          <div class="vt-action-bar">
+            <div class="vt-action-left">
+              <button type="button" class="btn btn-ghost" id="vtPreviewClipBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Preview Selected Clip
+              </button>
+              <button type="button" class="btn btn-ghost" id="vtResetSelBtn">Reset Selection</button>
+            </div>
+            <div class="vt-action-right">
+              <button class="btn btn-ghost" type="button" id="vtCancelBtn" hidden>Cancel</button>
+              <button class="btn btn-primary btn-lg vt-trim-cta" type="button" id="vtTrimBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                <span>Trim &amp; Export</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Card -->
+          <div class="vt-progress-card" id="vtProgressCard" role="status" aria-live="polite" hidden>
+            <div class="vt-progress-top">
+              <span class="vt-progress-status" id="vtProgressStatus">Preparing…</span>
+              <span class="vt-progress-pct" id="vtProgressPct">0%</span>
+            </div>
+            <div class="vt-progress-track">
+              <div class="vt-progress-fill" id="vtProgressFill"></div>
+            </div>
+            <div class="vt-progress-meta">
+              <span id="vtProgressMetaLeft">Mode: Fast Trim</span>
+              <span id="vtProgressMetaRight">Elapsed: 0s</span>
+            </div>
+          </div>
+
+          <!-- 5. Optional Advanced Options (Collapsed by Default) -->
+          <details class="vt-advanced" id="vtAdvancedOptions">
+            <summary>
+              <span class="vt-advanced-summary-left">
+                <span>Advanced Options</span>
+                <span class="vt-advanced-summary-tag">Timestamps &middot; Frame Step &middot; Fast/Precise Mode &middot; Multi-Cut &middot; Output</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+
+            <div class="vt-advanced-body">
+              <!-- Manual Timestamps & Frame Stepping -->
+              <div>
+                <div class="vt-adv-section-title">Manual Timestamps &amp; Frame Stepping</div>
+                <div class="vt-time-controls">
+                  <div class="vt-time-box">
+                    <label for="vtStartInput">Start Time (HH:MM:SS.cc)</label>
+                    <div class="vt-time-input-row">
+                      <input type="text" id="vtStartInput" value="00:00:00.00" aria-label="Start time" />
+                      <button type="button" class="btn btn-sm btn-ghost" id="vtSetStartBtn" title="Set Start to current playhead">Set Start</button>
                     </div>
                   </div>
-                  <div class="field">
-                    <label for="vtOutQuality">Video Quality</label>
-                    <select id="vtOutQuality">
-                      <option value="original" selected>Balanced (CRF 24)</option>
-                      <option value="high">High Quality (CRF 20)</option>
-                      <option value="custom">Custom CRF</option>
+                  <div class="vt-time-box">
+                    <label for="vtEndInput">End Time (HH:MM:SS.cc)</label>
+                    <div class="vt-time-input-row">
+                      <input type="text" id="vtEndInput" value="00:00:00.00" aria-label="End time" />
+                      <button type="button" class="btn btn-sm btn-ghost" id="vtSetEndBtn" title="Set End to current playhead">Set End</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="vt-frame-step-row">
+                  <button type="button" class="btn btn-sm btn-ghost" id="vtStepBackBtn" aria-label="Step back one frame">&lsaquo; Step -1 Frame</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="vtStepFwdBtn" aria-label="Step forward one frame">Step +1 Frame &rsaquo;</button>
+                </div>
+              </div>
+
+              <!-- Trimming Mode & Multi-Cut -->
+              <div class="vt-adv-grid-2">
+                <div>
+                  <div class="vt-adv-section-title">Trimming Mode</div>
+                  <div class="vt-mode-grid" role="group" aria-label="Processing mode">
+                    <button type="button" class="vt-mode-btn active" data-mode="fast" aria-pressed="true">
+                      <span class="vt-mode-title">Fast Trim <span class="vt-mode-badge">Instant</span></span>
+                      <span class="vt-mode-desc">Lossless stream copy — zero re-encoding, snaps to keyframes.</span>
+                    </button>
+                    <button type="button" class="vt-mode-btn" data-mode="precise" aria-pressed="false">
+                      <span class="vt-mode-title">Precise Trim <span class="vt-mode-badge">Exact</span></span>
+                      <span class="vt-mode-desc">Frame-accurate re-encode with format &amp; resolution control.</span>
+                    </button>
+                  </div>
+                  <div id="vtModeNote" class="vt-alert info" style="margin-top:8px;"></div>
+                </div>
+
+                <div>
+                  <div class="vt-adv-section-title">Remove Unwanted Middle Sections</div>
+                  <div class="vt-cuts-box">
+                    <p id="vtCutHint" class="hint" style="margin:0 0 8px;">Select a range on the timeline and click "Mark Range to Remove" to cut out unwanted middle sections.</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm btn-ghost" id="vtAddCutBtn">Mark Range to Remove</button>
+                      <button type="button" class="btn btn-sm btn-ghost" id="vtClearCutsBtn" hidden>Clear Cuts</button>
+                    </div>
+                    <div class="vt-cut-chip-list" id="vtCutList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output Settings -->
+              <div>
+                <div class="vt-adv-section-title">Output Settings</div>
+                <div style="display:grid; gap:10px;">
+                  <div class="field" style="max-width:280px;">
+                    <label for="vtOutAudio">Audio</label>
+                    <select id="vtOutAudio">
+                      <option value="keep" selected>Preserve original audio</option>
+                      <option value="none">Remove audio</option>
                     </select>
                   </div>
-                  <div class="field" id="vtOutCrfField" hidden>
-                    <label for="vtOutCrfRange">Custom CRF <span class="val" id="vtOutCrfVal">CRF 24</span></label>
-                    <input type="range" id="vtOutCrfRange" min="18" max="38" value="24" />
+
+                  <div id="vtFastTrimNote" class="vt-alert info">
+                    Fast Trim keeps your original format, resolution, and quality without re-encoding. Switch to <strong>Precise Trim</strong> above to change format, quality, or resolution.
+                  </div>
+
+                  <div id="vtReencodeControls" hidden style="display:grid; gap:10px;">
+                    <div class="vt-adv-row">
+                      <div class="field">
+                        <label for="vtOutFormat">Output Format</label>
+                        <select id="vtOutFormat">
+                          <option value="mp4" selected>MP4 (H.264)</option>
+                          <option value="webm">WebM (VP8 Fast)</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="vtOutRes">Resolution</label>
+                        <select id="vtOutRes">
+                          <option value="original" selected>Original</option>
+                          <option value="1080">1080p (Full HD)</option>
+                          <option value="720">720p (HD)</option>
+                          <option value="480">480p</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="vtOutQuality">Video Quality</label>
+                        <select id="vtOutQuality">
+                          <option value="original" selected>Balanced (CRF 24)</option>
+                          <option value="high">High Quality (CRF 20)</option>
+                          <option value="custom">Custom CRF</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field" id="vtOutCrfField" hidden style="max-width:300px;">
+                      <label for="vtOutCrfRange">Custom CRF <span class="val" id="vtOutCrfVal">CRF 24</span></label>
+                      <input type="range" id="vtOutCrfRange" min="18" max="38" value="24" />
+                    </div>
                   </div>
                 </div>
               </div>
-            </details>
-
-            <div class="panel-actions" style="margin-top:14px;">
-              <button class="btn btn-primary btn-lg btn-block" type="button" id="vtTrimBtn" disabled>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-                <span>Trim Video</span>
-              </button>
-              <button class="btn btn-ghost btn-block" type="button" id="vtCancelBtn" hidden>Cancel Trimming</button>
             </div>
-            <p class="hint" style="margin-top:8px;">FFmpeg.wasm loads only when you click Trim Video (~31 MB cached once in your browser).</p>
-          </aside>
+          </details>
         </div>
 
         <!-- Results & Download Panel -->
@@ -765,6 +803,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/assets/js/video-trimmer.js?v=20261223"></script>
+  <script type="module" src="/assets/js/video-trimmer.js?v=20261223_v2"></script>
 </body>
 </html>
