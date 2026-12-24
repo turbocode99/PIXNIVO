@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 153,
+  "totalGuides": 156,
   "categories": [
     {
       "id": "image-tools",
@@ -133,6 +133,16 @@
       "ctaLabel": "Open AI Subtitle Generator",
       "pageGroup": "video-subtitle-generator",
       "summary": "Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4."
+    },
+    "video-to-mp3": {
+      "id": "video-to-mp3",
+      "name": "Video to MP3 Converter",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "url": "/video-to-mp3",
+      "ctaLabel": "Open Video to MP3 Converter",
+      "pageGroup": "video-to-mp3",
+      "summary": "Extract high-quality MP3 audio from MP4, MOV, WebM, MKV, and AVI videos locally with batch queue, bitrate/sample-rate/channel controls, waveform preview, and ZIP download."
     },
     "pdf-merge": {
       "id": "pdf-merge",
@@ -3043,6 +3053,63 @@
       "popular": true,
       "readTime": "4 min read",
       "words": 882,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-how-to-convert-video-to-mp3-online-free",
+      "slug": "how-to-convert-video-to-mp3-online-free",
+      "url": "/guides/how-to-convert-video-to-mp3-online-free/",
+      "title": "How to Convert Video to MP3 Online for Free",
+      "metaTitle": "How to Convert Video to MP3 Online Free | PIXNIVO",
+      "excerpt": "Extract clean MP3 audio from MP4, MOV, WebM, and MKV videos online for free. Adjust bitrate, preview waveforms, and batch convert privately in browser.",
+      "toolId": "video-to-mp3",
+      "toolName": "Video to MP3 Converter",
+      "toolUrl": "/video-to-mp3",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "4 min read",
+      "words": 876,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-mp3-bitrate-guide-320-vs-256-vs-192-vs-128-kbps",
+      "slug": "mp3-bitrate-guide-320-vs-256-vs-192-vs-128-kbps",
+      "url": "/guides/mp3-bitrate-guide-320-vs-256-vs-192-vs-128-kbps/",
+      "title": "MP3 Bitrate Explained: 320 vs 256 vs 192 vs 128 kbps",
+      "metaTitle": "MP3 Bitrate Guide: 320 vs 256 vs 192 vs 128 kbps | PIXNIVO",
+      "excerpt": "Understand MP3 bitrates (320, 256, 192, 128, and 96 kbps), sample rates, and stereo vs mono. Pick the right quality and file size when extracting audio.",
+      "toolId": "video-to-mp3",
+      "toolName": "Video to MP3 Converter",
+      "toolUrl": "/video-to-mp3",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "4 min read",
+      "words": 911,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-how-to-extract-audio-from-mp4-mov-webm-videos",
+      "slug": "how-to-extract-audio-from-mp4-mov-webm-videos",
+      "url": "/guides/how-to-extract-audio-from-mp4-mov-webm-videos/",
+      "title": "How to Extract Audio from MP4, MOV, and WebM Videos",
+      "metaTitle": "Extract Audio from MP4, MOV & WebM Videos Free | PIXNIVO",
+      "excerpt": "Extract MP3 audio from MP4, iPhone MOV, browser WebM, MKV, and AVI videos locally. Learn how containers store audio and batch-convert files into a ZIP.",
+      "toolId": "video-to-mp3",
+      "toolName": "Video to MP3 Converter",
+      "toolUrl": "/video-to-mp3",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "4 min read",
+      "words": 908,
       "updatedDate": "2026-12-24",
       "isLegacyRoot": false
     },
