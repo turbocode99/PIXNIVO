@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-17",
-  "totalGuides": 150,
+  "totalGuides": 153,
   "categories": [
     {
       "id": "image-tools",
@@ -123,6 +123,16 @@
       "ctaLabel": "Try Pixnivo Video Trimmer",
       "pageGroup": "video-trimmer",
       "summary": "Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser."
+    },
+    "video-subtitle-generator": {
+      "id": "video-subtitle-generator",
+      "name": "AI Video Subtitle Generator",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "url": "/video-subtitle-generator",
+      "ctaLabel": "Open AI Subtitle Generator",
+      "pageGroup": "video-subtitle-generator",
+      "summary": "Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4."
     },
     "pdf-merge": {
       "id": "pdf-merge",
@@ -2976,6 +2986,63 @@
       "popular": true,
       "readTime": "5 min read",
       "words": 1140,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-how-to-add-subtitles-to-video-online-free",
+      "slug": "how-to-add-subtitles-to-video-online-free",
+      "url": "/guides/how-to-add-subtitles-to-video-online-free/",
+      "title": "How to Add Subtitles to a Video Online for Free",
+      "metaTitle": "How to Add Subtitles to a Video Online Free | PIXNIVO",
+      "excerpt": "Add accurate subtitles to any video online for free. Generate captions with browser Whisper AI, edit timing, style text, and export SRT, VTT, or MP4.",
+      "toolId": "video-subtitle-generator",
+      "toolName": "AI Video Subtitle Generator",
+      "toolUrl": "/video-subtitle-generator",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": true,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 1108,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-srt-vs-vtt-vs-ass-subtitle-formats-explained",
+      "slug": "srt-vs-vtt-vs-ass-subtitle-formats-explained",
+      "url": "/guides/srt-vs-vtt-vs-ass-subtitle-formats-explained/",
+      "title": "SRT vs VTT vs ASS Subtitles: Which Format Should You Use?",
+      "metaTitle": "SRT vs VTT vs ASS Subtitles Explained | PIXNIVO",
+      "excerpt": "Compare SRT, WebVTT (VTT), ASS/SSA, TXT, and burned-in MP4 subtitles. Learn which caption format fits YouTube, websites, editors, and social apps.",
+      "toolId": "video-subtitle-generator",
+      "toolName": "AI Video Subtitle Generator",
+      "toolUrl": "/video-subtitle-generator",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "5 min read",
+      "words": 945,
+      "updatedDate": "2026-12-24",
+      "isLegacyRoot": false
+    },
+    {
+      "id": "guide-how-to-generate-and-translate-video-subtitles",
+      "slug": "how-to-generate-and-translate-video-subtitles",
+      "url": "/guides/how-to-generate-and-translate-video-subtitles/",
+      "title": "How to Generate and Translate Video Subtitles Into Any Language",
+      "metaTitle": "Generate & Translate Video Subtitles Free | PIXNIVO",
+      "excerpt": "Generate video subtitles with AI and translate captions into 20+ languages while keeping exact timestamps. Free browser workflow with SRT, VTT, and MP4.",
+      "toolId": "video-subtitle-generator",
+      "toolName": "AI Video Subtitle Generator",
+      "toolUrl": "/video-subtitle-generator",
+      "category": "Video Tools",
+      "categoryId": "video-tools",
+      "featured": false,
+      "popular": true,
+      "readTime": "4 min read",
+      "words": 882,
       "updatedDate": "2026-12-24",
       "isLegacyRoot": false
     },
