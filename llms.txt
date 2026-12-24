@@ -76,6 +76,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [Video Trimmer & Cutter](https://pixnivo.app/video-trimmer): Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser.
 - [AI Video Subtitle Generator](https://pixnivo.app/video-subtitle-generator): Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4.
 - [Video to MP3 Converter](https://pixnivo.app/video-to-mp3): Extract high-quality MP3 audio from MP4, MOV, WebM, MKV, and AVI videos locally with batch queue, bitrate/sample-rate/channel controls, waveform preview, and ZIP download.
+- [Video Background Remover](https://pixnivo.app/video-background-remover): Remove or replace video backgrounds 100% locally in your browser with MediaPipe AI, transparent WebM alpha, green screen, solid colors, blur, custom image backdrops, and live webcam preview.
 
 ## Published Guides (156 Unique Guides)
 

@@ -115,6 +115,16 @@ module.exports = {
       pageGroup: 'video-to-mp3',
       summary: 'Extract high-quality MP3 audio from MP4, MOV, WebM, MKV, and AVI videos locally with batch queue, bitrate/sample-rate/channel controls, waveform preview, and ZIP download.'
     },
+    'video-background-remover': {
+      id: 'video-background-remover',
+      name: 'Video Background Remover',
+      category: 'Video Tools',
+      categoryId: 'video-tools',
+      url: '/video-background-remover',
+      ctaLabel: 'Open Video Background Remover',
+      pageGroup: 'video-background-remover',
+      summary: 'Remove or replace video backgrounds 100% locally in your browser with MediaPipe AI, transparent WebM alpha, green screen, solid colors, blur, custom image backdrops, and live webcam preview.'
+    },
 
     // --- PDF ORGANIZE & SECURITY ---
     'pdf-merge': {
