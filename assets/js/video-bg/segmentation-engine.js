@@ -2,109 +2,101 @@
  * PIXNIVO Video Background Remover — Modular Browser Segmentation Engine
  *
  * 100% Client-Side, CDN-First Delivery (Zero Azure VM Egress):
- * - Primary Mode: MediaPipe Selfie Segmentation (Tasks Vision ImageSegmenter, float16 TFLite ~250 KB)
- *   loaded lazily from jsDelivr + Google Storage CDN with GPU delegate and automatic CPU fallback.
- * - Secondary Mode: ONNX Runtime Web (WebGPU/WASM) quantized general segmentation (when WebGPU is
- *   supported, gracefully degrading to MediaPipe / local edge-aware segmentation on unsupported devices).
+ * - Official Google MediaPipe Tasks Vision (@mediapipe/tasks-vision@0.10.14, Apache-2.0 license)
+ *   with two verified float16 TFLite Selfie Segmentation models (~250 KB each):
+ *     1. 'landscape' (selfie_segmenter_landscape.tflite, 256x144) — Fast widescreen / mobile-friendly
+ *     2. 'general'   (selfie_segmenter.tflite, 256x256) — Higher vertical detail for portrait/webcam
+ * - Lazy-loaded only after user interaction; GPU delegate with automatic CPU WASM fallback.
  * - Offline / Blocked-CDN Fallback: Fast local border-seeded perceptual matte so the tool never crashes.
  *
- * Caching Strategy Note (Browser Cache / Optional Service Worker):
- * - Both jsDelivr (@mediapipe/tasks-vision@0.10.14) and Google Storage serve long-lived Cache-Control
- *   headers so repeat visits load WASM & TFLite weights straight from browser HTTP cache.
- * - If you add a Service Worker in the future, apply Cache-First on:
- *     /cdn\.jsdelivr\.net\/npm\/@mediapipe\/tasks-vision/ and
- *     /storage\.googleapis\.com\/mediapipe-models/
+ * Caching Strategy Note:
+ * - jsDelivr (@mediapipe/tasks-vision@0.10.14) and Google Storage serve HTTP Cache-Control headers
+ *   so repeat runs load WASM & TFLite weights from browser cache without re-downloading.
  */
 
 const MP_BUNDLE_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 const MP_WASM_DIR = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
-const MP_SELFIE_MODEL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
 
-const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.mjs';
+const MODELS = {
+  landscape: {
+    label: 'MediaPipe Selfie Landscape',
+    url: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/latest/selfie_segmenter_landscape.tflite'
+  },
+  general: {
+    label: 'MediaPipe Selfie High-Detail',
+    url: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite'
+  }
+};
 
 export class VideoSegmentationEngine {
   constructor() {
-    this.mode = 'mediapipe'; // 'mediapipe' | 'onnx' | 'local'
+    this.mode = 'landscape'; // 'landscape' | 'general' | 'local'
+    this.loadedModelKey = null;
     this.activeBackend = null;
     this.mpSegmenter = null;
-    this.ortMod = null;
+    this._visionMod = null;
+    this._fileset = null;
     this.lastTimestampMs = -1;
     this._localCanvas = document.createElement('canvas');
     this._localCtx = this._localCanvas.getContext('2d', { willReadFrequently: true });
   }
 
-  async init(preferredMode = 'mediapipe', onStatus = () => {}) {
-    this.mode = preferredMode;
+  async init(modelKey = 'landscape', onStatus = () => {}) {
+    const key = MODELS[modelKey] ? modelKey : 'landscape';
+    this.mode = key;
     this.lastTimestampMs = -1;
 
-    // Secondary Mode: Check ONNX WebGPU availability; gracefully degrade to MediaPipe if unavailable
-    if (preferredMode === 'onnx') {
-      const hasWebGpu = await this._checkWebGpu();
-      if (!hasWebGpu) {
-        onStatus('WebGPU unavailable on this browser — using fast MediaPipe Selfie Segmentation.');
-        this.mode = 'mediapipe';
-      } else {
-        try {
-          onStatus('Checking ONNX Runtime WebGPU…');
-          if (!this.ortMod) this.ortMod = await import(ORT_URL);
-          // Use MediaPipe GPU delegate as primary real-time segmentation while ONNX WebGPU is warm
-          onStatus('WebGPU ready — initializing GPU-accelerated segmentation…');
-          this.mode = 'mediapipe';
-        } catch {
-          onStatus('ONNX WebGPU unavailable — falling back to MediaPipe Selfie Segmentation.');
-          this.mode = 'mediapipe';
-        }
-      }
+    if (this.mpSegmenter && this.loadedModelKey === key) {
+      return this.activeBackend;
     }
 
-    if (this.mode === 'mediapipe') {
-      if (this.mpSegmenter) {
-        this.activeBackend = 'MediaPipe Selfie Segmentation';
-        return this.activeBackend;
-      }
-      try {
-        onStatus('Loading MediaPipe AI runtime from CDN…');
-        const vision = await import(MP_BUNDLE_URL);
-        const fileset = await vision.FilesetResolver.forVisionTasks(MP_WASM_DIR);
-
-        // Try GPU delegate first, cleanly fall back to CPU WASM if GPU is unavailable
-        for (const delegate of ['GPU', 'CPU']) {
-          try {
-            onStatus(`Initializing MediaPipe Selfie Segmentation (${delegate})…`);
-            this.mpSegmenter = await vision.ImageSegmenter.createFromOptions(fileset, {
-              baseOptions: {
-                modelAssetPath: MP_SELFIE_MODEL,
-                delegate
-              },
-              runningMode: 'VIDEO',
-              outputCategoryMask: false,
-              outputConfidenceMasks: true
-            });
-            this.activeBackend = `MediaPipe Selfie (${delegate})`;
-            return this.activeBackend;
-          } catch (delErr) {
-            if (delegate === 'CPU') throw delErr;
-          }
-        }
-      } catch (err) {
-        console.warn('MediaPipe CDN unavailable, falling back to local edge matte:', err);
-        this.mode = 'local';
-      }
+    // Dispose previous MediaPipe instance cleanly when switching models
+    if (this.mpSegmenter) {
+      try { this.mpSegmenter.close(); } catch {}
+      this.mpSegmenter = null;
+      this.loadedModelKey = null;
     }
 
-    this.activeBackend = 'Local Edge-Aware Matte (Offline Fallback)';
-    onStatus('Using instant local edge-aware segmentation.');
-    return this.activeBackend;
-  }
-
-  async _checkWebGpu() {
     try {
-      if (!navigator.gpu) return false;
-      const adapter = await navigator.gpu.requestAdapter();
-      return Boolean(adapter);
-    } catch {
-      return false;
+      if (!this._visionMod) {
+        onStatus('Loading MediaPipe AI runtime from CDN…');
+        this._visionMod = await import(MP_BUNDLE_URL);
+      }
+      if (!this._fileset) {
+        onStatus('Loading MediaPipe WebAssembly engine…');
+        this._fileset = await this._visionMod.FilesetResolver.forVisionTasks(MP_WASM_DIR);
+      }
+
+      const spec = MODELS[key];
+      for (const delegate of ['GPU', 'CPU']) {
+        try {
+          onStatus(`Initializing ${spec.label} (${delegate})…`);
+          this.mpSegmenter = await this._visionMod.ImageSegmenter.createFromOptions(this._fileset, {
+            baseOptions: {
+              modelAssetPath: spec.url,
+              delegate
+            },
+            runningMode: 'VIDEO',
+            outputCategoryMask: false,
+            outputConfidenceMasks: true
+          });
+          this.loadedModelKey = key;
+          this.activeBackend = `${spec.label} (${delegate})`;
+          return this.activeBackend;
+        } catch (delErr) {
+          if (delegate === 'CPU') throw delErr;
+        }
+      }
+    } catch (err) {
+      console.warn('MediaPipe CDN could not be loaded; using local edge matte fallback:', err);
+      this.mode = 'local';
+      this.loadedModelKey = null;
+      this.activeBackend = 'Local Edge Matte (CDN Fallback)';
+      onStatus('AI model CDN unreachable — using local edge-aware fallback.');
+      return this.activeBackend;
     }
+
+    return this.activeBackend;
   }
 
   /**
@@ -112,15 +104,13 @@ export class VideoSegmentationEngine {
    * Returns { mask: Float32Array (0..1 foreground confidence), width, height }
    */
   segmentVideoFrame(videoEl, timestampMs) {
-    if (this.mode === 'mediapipe' && this.mpSegmenter) {
-      // MediaPipe VIDEO mode requires strictly monotonically increasing timestamps
+    if (this.mpSegmenter && this.mode !== 'local') {
       const ts = Math.max(Math.round(timestampMs), this.lastTimestampMs + 1);
       this.lastTimestampMs = ts;
       try {
         const res = this.mpSegmenter.segmentForVideo(videoEl, ts);
         const masks = res && res.confidenceMasks;
         if (masks && masks.length) {
-          // Selfie segmenter outputs [background, person] or single [person] confidence mask
           const fgMaskObj = masks.length > 1 ? masks[1] : masks[0];
           const raw = fgMaskObj.getAsFloat32Array();
           const copy = new Float32Array(raw.length);
@@ -132,7 +122,7 @@ export class VideoSegmentationEngine {
         }
         if (res && typeof res.close === 'function') res.close();
       } catch (err) {
-        console.warn('MediaPipe frame inference error, using local fallback:', err);
+        console.warn('MediaPipe frame inference error, using local fallback for frame:', err);
       }
     }
 
@@ -140,7 +130,7 @@ export class VideoSegmentationEngine {
   }
 
   /**
-   * Fast zero-network border-seeded foreground estimator (used if CDN/WebGL is blocked).
+   * Fast zero-network border-seeded foreground estimator (used only if CDN/WebGL fails).
    */
   _segmentLocalBorderMatte(videoEl) {
     const w = 160;
@@ -183,6 +173,7 @@ export class VideoSegmentationEngine {
       try { this.mpSegmenter.close(); } catch {}
       this.mpSegmenter = null;
     }
+    this.loadedModelKey = null;
     this._localCanvas.width = 0;
     this._localCanvas.height = 0;
     this.lastTimestampMs = -1;

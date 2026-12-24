@@ -1,35 +1,81 @@
 /**
  * PIXNIVO Video Background Remover — Client-Side Video Exporter
  *
- * Encodes the composited HTML5 Canvas stream into WebM (VP9 with alpha when transparent
- * mode is selected and supported by browser, VP8/WebM fallback otherwise) via MediaRecorder,
- * with audio passthrough where supported, real-time progress %, elapsed/ETA, and AbortController cancel.
+ * - Strictly detects real browser codec & alpha-channel WebM recording support (Chromium VP9 alpha).
+ *   Never claims transparency when the browser cannot encode alpha.
+ * - Preserves original audio silently during export via Web Audio API (AudioContext -> MediaStreamDestination)
+ *   so exported videos keep their audio track without blasting speakers during processing.
+ * - Uses requestVideoFrameCallback where available for crisp frame scheduling, real progress %,
+ *   elapsed/ETA reporting, AbortController cancellation, and full stream cleanup.
  */
+
+// WeakMap caches one Web Audio pipeline per <video> element so repeated exports never throw
+const audioPipelines = new WeakMap();
 
 export function detectRecordingCapabilities() {
   if (typeof MediaRecorder === 'undefined') {
-    return { supported: false, alphaWebm: false, mimeType: '' };
+    return { supported: false, alphaWebm: false, mimeType: '', label: 'Unsupported' };
   }
-  const vp9 = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-    ? 'video/webm;codecs=vp9,opus'
-    : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : '');
-  const vp8 = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
-    ? 'video/webm;codecs=vp8,opus'
-    : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : '');
+  const vp9Opus = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : '';
+  const vp9 = vp9Opus || (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : '');
+  const vp8Opus = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : '';
+  const vp8 = vp8Opus || (MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : '');
   const generic = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '';
 
-  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent || '');
-  const alphaWebm = Boolean(vp9) && !isSafari;
+  const ua = navigator.userAgent || '';
+  const isFirefox = /Firefox/i.test(ua);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  const isChromium = !isFirefox && !isSafari && (/Chrome|Edg|OPR|Brave|Chromium/i.test(ua) || Boolean(window.chrome));
+
+  // Only Chromium-based browsers reliably encode alpha channel in MediaRecorder VP9 WebM
+  const alphaWebm = Boolean(vp9) && isChromium;
+  const mimeType = vp9 || vp8 || generic;
 
   return {
-    supported: Boolean(vp9 || vp8 || generic),
+    supported: Boolean(mimeType),
     alphaWebm,
-    mimeType: vp9 || vp8 || generic
+    mimeType,
+    label: vp9 ? 'WebM (VP9)' : (vp8 ? 'WebM (VP8)' : 'WebM')
   };
 }
 
+function getOrCreateAudioPipeline(videoEl) {
+  let pipe = audioPipelines.get(videoEl);
+  if (pipe) return pipe;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  try {
+    const ctx = new AudioCtx();
+    const source = ctx.createMediaElementSource(videoEl);
+    const dest = ctx.createMediaStreamDestination();
+    source.connect(dest); // Routed to recorder ONLY (not speakers) during export
+    pipe = { ctx, source, dest };
+    audioPipelines.set(videoEl, pipe);
+    return pipe;
+  } catch {
+    return null;
+  }
+}
+
+function detectSourceHasAudio(videoEl) {
+  if (typeof videoEl.mozHasAudio === 'boolean') return videoEl.mozHasAudio;
+  if (typeof videoEl.webkitAudioDecodedByteCount === 'number' && videoEl.webkitAudioDecodedByteCount > 0) return true;
+  if (videoEl.audioTracks && videoEl.audioTracks.length > 0) return true;
+  // Also check captureStream if available
+  try {
+    const fn = videoEl.captureStream || videoEl.mozCaptureStream;
+    if (typeof fn === 'function') {
+      const s = fn.call(videoEl);
+      const count = s.getAudioTracks().length;
+      s.getTracks().forEach(t => { try { t.stop(); } catch {} });
+      if (count > 0) return true;
+    }
+  } catch {}
+  return false;
+}
+
 /**
- * Exports a video file through the segmentation + compositor pipeline into a downloadable Blob.
+ * Exports a video file through the segmentation + compositor pipeline into a downloadable WebM Blob.
  */
 export async function exportProcessedVideo({
   videoEl,
@@ -51,8 +97,9 @@ export async function exportProcessedVideo({
   const duration = isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 0;
   if (!duration) throw new Error('Could not read video duration for export.');
 
-  // Pause & rewind source video cleanly
+  // Pause, reset temporal smoother & rewind cleanly
   videoEl.pause();
+  compositor.resetTemporalState();
   videoEl.currentTime = 0;
   await new Promise(resolve => {
     const onSeeked = () => { videoEl.removeEventListener('seeked', onSeeked); resolve(); };
@@ -63,15 +110,21 @@ export async function exportProcessedVideo({
   const canvasStream = outputCanvas.captureStream(30);
   const combinedTracks = [...canvasStream.getVideoTracks()];
 
-  // Attempt to pass through original audio tracks when browser supports video.captureStream()
-  let audioStream = null;
-  try {
-    const captureFn = videoEl.captureStream || videoEl.mozCaptureStream;
-    if (typeof captureFn === 'function') {
-      audioStream = captureFn.call(videoEl);
-      audioStream.getAudioTracks().forEach(t => combinedTracks.push(t));
+  // Preserve original audio silently via Web Audio API destination (never muted!)
+  let hasAudio = false;
+  let audioCtx = null;
+  const audioPipe = getOrCreateAudioPipeline(videoEl);
+  if (audioPipe) {
+    audioCtx = audioPipe.ctx;
+    if (audioCtx.state === 'suspended') {
+      try { await audioCtx.resume(); } catch {}
     }
-  } catch { /* Silent video or unsupported audio capture */ }
+    const aTracks = audioPipe.dest.stream.getAudioTracks();
+    if (aTracks.length > 0) {
+      combinedTracks.push(aTracks[0]);
+      hasAudio = detectSourceHasAudio(videoEl);
+    }
+  }
 
   const outStream = new MediaStream(combinedTracks);
   const chunks = [];
@@ -85,13 +138,18 @@ export async function exportProcessedVideo({
   };
 
   let rafId = 0;
+  let vfcId = 0;
   const startWall = performance.now();
+  const useVfc = typeof videoEl.requestVideoFrameCallback === 'function';
 
   const cleanupStreams = () => {
     cancelAnimationFrame(rafId);
+    if (useVfc && vfcId && typeof videoEl.cancelVideoFrameCallback === 'function') {
+      try { videoEl.cancelVideoFrameCallback(vfcId); } catch {}
+    }
     videoEl.pause();
+    videoEl.muted = true; // Restore muted preview state
     canvasStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
-    if (audioStream) audioStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
   };
 
   return await new Promise((resolve, reject) => {
@@ -121,13 +179,20 @@ export async function exportProcessedVideo({
       if (finished) return;
       finished = true;
       if (signal) signal.removeEventListener('abort', abortHandler);
+      const finalHasAudio = hasAudio || detectSourceHasAudio(videoEl);
       cleanupStreams();
       const blob = new Blob(chunks, { type: caps.mimeType || 'video/webm' });
       if (!blob.size) return reject(new Error('Export produced an empty video file.'));
-      resolve({ blob, mimeType: caps.mimeType || 'video/webm', alphaSupported: caps.alphaWebm });
+      resolve({
+        blob,
+        mimeType: caps.mimeType || 'video/webm',
+        codecLabel: caps.label,
+        alphaSupported: caps.alphaWebm,
+        hasAudio: finalHasAudio
+      });
     };
 
-    const renderLoop = now => {
+    const stepFrame = now => {
       if (finished) return;
       if (videoEl.readyState >= 2) {
         const seg = engine.segmentVideoFrame(videoEl, now);
@@ -143,7 +208,12 @@ export async function exportProcessedVideo({
         try { if (recorder.state !== 'inactive') recorder.stop(); } catch {}
         return;
       }
-      rafId = requestAnimationFrame(renderLoop);
+
+      if (useVfc) {
+        vfcId = videoEl.requestVideoFrameCallback(ts => stepFrame(ts));
+      } else {
+        rafId = requestAnimationFrame(stepFrame);
+      }
     };
 
     videoEl.onended = () => {
@@ -153,9 +223,14 @@ export async function exportProcessedVideo({
     };
 
     recorder.start(250);
-    videoEl.muted = true;
+    // Keep unmuted when Web Audio pipeline captures silently; mute only if no Web Audio available
+    videoEl.muted = !audioPipe;
+    videoEl.volume = 1;
     videoEl.play()
-      .then(() => { rafId = requestAnimationFrame(renderLoop); })
+      .then(() => {
+        if (useVfc) vfcId = videoEl.requestVideoFrameCallback(ts => stepFrame(ts));
+        else rafId = requestAnimationFrame(stepFrame);
+      })
       .catch(err => {
         if (finished) return;
         finished = true;

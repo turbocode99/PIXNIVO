@@ -293,10 +293,20 @@
         <!-- Right: Background & Edge Refinement Controls -->
         <aside class="vbr-card" aria-label="Background and edge controls">
           <div class="vbr-panel-group">
-            <label class="vbr-label" for="vbrModelSelect">Segmentation Engine</label>
+            <label class="vbr-label" for="vbrModelSelect">AI Segmentation Model</label>
             <select id="vbrModelSelect" class="vbr-select">
-              <option value="mediapipe" selected>MediaPipe Selfie AI (Fast · People &amp; Creators)</option>
-              <option value="onnx">ONNX WebGPU / WASM (Fallback to MediaPipe)</option>
+              <option value="landscape" selected>MediaPipe Selfie AI — Fast Widescreen (Recommended)</option>
+              <option value="general">MediaPipe Selfie AI — High Detail Portrait</option>
+            </select>
+          </div>
+
+          <div class="vbr-panel-group">
+            <label class="vbr-label" for="vbrResSelect">Processing Resolution</label>
+            <select id="vbrResSelect" class="vbr-select">
+              <option value="auto" selected>Auto (Adaptive for Your Device)</option>
+              <option value="1080">Up to 1080p (Full HD)</option>
+              <option value="720">Up to 720p (Fast &amp; Mobile-Safe)</option>
+              <option value="480">Up to 480p (Fastest)</option>
             </select>
           </div>
 
@@ -356,6 +366,14 @@
               <span id="vbrFeatherVal">3px</span>
             </label>
             <input id="vbrFeather" class="vbr-range" type="range" min="0" max="12" step="1" value="3" />
+          </div>
+
+          <div class="vbr-panel-group">
+            <label class="vbr-label" for="vbrSmoothing">
+              <span>Anti-Flicker Temporal Stability</span>
+              <span id="vbrSmoothingVal">55%</span>
+            </label>
+            <input id="vbrSmoothing" class="vbr-range" type="range" min="0" max="80" step="5" value="55" />
           </div>
 
           <div class="vbr-panel-group vbr-action-stack">
@@ -480,6 +498,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/assets/js/video-bg/app.js?v=20261224"></script>
+  <script type="module" src="/assets/js/video-bg/app.js?v=20261224_2"></script>
 </body>
 </html>

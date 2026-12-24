@@ -1,13 +1,12 @@
 /**
  * PIXNIVO Video Background Remover — HTML5 Canvas Compositor
  *
- * Composites each decoded video frame + AI segmentation mask onto:
- * - Transparent (WebM alpha channel)
- * - Green Screen (#00FF00 chroma key)
- * - Solid Color (custom picker or studio presets)
- * - Blurred Original Background (adjustable blur radius)
- * - Custom Image Backdrop (object-fit: cover)
- * Plus adjustable mask threshold/sensitivity, edge feathering, and Before/After split comparison.
+ * Features:
+ * - Motion-adaptive temporal EMA mask smoothing to prevent inter-frame flickering on hair & edges
+ *   without ghosting during fast subject movement.
+ * - Reusable ImageData buffer (zero per-frame heap allocation / GC churn on mobile).
+ * - 5 Background modes: Transparent, Green Screen (#00FF00), Solid Color, Blur, Custom Image (cover).
+ * - Adjustable Subject Sensitivity (Threshold), Edge Feather/Softness, Temporal Stability, and Before/After Split.
  */
 
 export class VideoCompositor {
@@ -23,6 +22,13 @@ export class VideoCompositor {
 
     this.blurCanvas = document.createElement('canvas');
     this.blurCtx = this.blurCanvas.getContext('2d');
+
+    this._prevMask = null;
+    this._maskImageData = null;
+  }
+
+  resetTemporalState() {
+    this._prevMask = null;
   }
 
   resize(width, height) {
@@ -40,7 +46,7 @@ export class VideoCompositor {
 
   /**
    * Renders one composited frame onto outputCanvas.
-   * options: { bgMode, solidColor, blurRadius, bgImage, threshold, feather, splitCompare }
+   * options: { bgMode, solidColor, blurRadius, bgImage, threshold, feather, temporalSmoothing, splitCompare }
    */
   renderFrame(videoEl, segResult, options) {
     const w = this.outCanvas.width;
@@ -54,28 +60,50 @@ export class VideoCompositor {
       bgImage = null,
       threshold = 0.5,
       feather = 3,
+      temporalSmoothing = 0.55,
       splitCompare = false
     } = options;
 
-    // 1. Build alpha mask canvas from Float32Array confidence values
+    // 1. Allocate/reuse mask canvas & ImageData buffer
     const mw = segResult.width;
     const mh = segResult.height;
-    if (this.maskCanvas.width !== mw || this.maskCanvas.height !== mh) {
+    const len = mw * mh;
+    if (this.maskCanvas.width !== mw || this.maskCanvas.height !== mh || !this._maskImageData) {
       this.maskCanvas.width = mw;
       this.maskCanvas.height = mh;
+      this._maskImageData = this.maskCtx.createImageData(mw, mh);
+      this._prevMask = null;
     }
-    const imgData = this.maskCtx.createImageData(mw, mh);
-    const md = imgData.data;
-    const mask = segResult.mask;
 
-    // Smooth step around threshold for clean anti-aliased edges
+    // 2. Motion-adaptive temporal smoothing (EMA) to suppress frame-to-frame edge flicker
+    const rawMask = segResult.mask;
+    if (!this._prevMask || this._prevMask.length !== len) {
+      this._prevMask = new Float32Array(rawMask);
+    } else if (temporalSmoothing > 0.01) {
+      const prev = this._prevMask;
+      const baseKeep = Math.min(0.85, Math.max(0, temporalSmoothing));
+      for (let i = 0; i < len; i++) {
+        const cur = rawMask[i];
+        const diff = Math.abs(cur - prev[i]);
+        // Fast subject motion (large diff) relaxes smoothing so moving hands/hair do not ghost
+        const keep = diff > 0.35 ? baseKeep * 0.25 : baseKeep;
+        prev[i] = prev[i] * keep + cur * (1 - keep);
+      }
+    } else {
+      this._prevMask.set(rawMask);
+    }
+
+    const smoothed = this._prevMask;
+    const md = this._maskImageData.data;
+
+    // Smooth step around threshold for anti-aliased hair & shoulder edges
     const softness = 0.08 + (feather / 12) * 0.22;
     const lo = Math.max(0, threshold - softness);
     const hi = Math.min(1, threshold + softness);
     const invRange = 1 / Math.max(0.01, hi - lo);
 
-    for (let i = 0; i < mw * mh; i++) {
-      const v = mask[i];
+    for (let i = 0; i < len; i++) {
+      const v = smoothed[i];
       let a = (v - lo) * invRange;
       if (a <= 0) a = 0;
       else if (a >= 1) a = 1;
@@ -86,9 +114,9 @@ export class VideoCompositor {
       md[p + 2] = 255;
       md[p + 3] = Math.round(a * 255);
     }
-    this.maskCtx.putImageData(imgData, 0, 0);
+    this.maskCtx.putImageData(this._maskImageData, 0, 0);
 
-    // 2. Cut foreground subject onto fgCanvas using destination-in masking
+    // 3. Cut foreground subject onto fgCanvas using destination-in masking
     const fx = this.fgCtx;
     fx.save();
     fx.globalCompositeOperation = 'source-over';
@@ -104,7 +132,7 @@ export class VideoCompositor {
     fx.filter = 'none';
     fx.restore();
 
-    // 3. Draw selected background onto output canvas
+    // 4. Draw selected background onto output canvas
     const ox = this.outCtx;
     ox.save();
     ox.clearRect(0, 0, w, h);
@@ -129,10 +157,10 @@ export class VideoCompositor {
     }
     // bgMode === 'transparent' leaves alpha = 0 background!
 
-    // 4. Composite isolated foreground over background
+    // 5. Composite isolated foreground over background
     ox.drawImage(this.fgCanvas, 0, 0, w, h);
 
-    // 5. Optional Before/After Split Comparison (left half = original video, right half = processed)
+    // 6. Optional Before/After Split Comparison
     if (splitCompare) {
       const mid = Math.round(w / 2);
       ox.save();
@@ -168,6 +196,8 @@ export class VideoCompositor {
   }
 
   dispose() {
+    this._prevMask = null;
+    this._maskImageData = null;
     [this.maskCanvas, this.fgCanvas, this.blurCanvas].forEach(c => {
       c.width = 0;
       c.height = 0;

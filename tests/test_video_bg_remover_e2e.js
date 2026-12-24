@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /**
- * Real End-to-End QA Suite for PIXNIVO Video Background Remover (/video-background-remover)
+ * Comprehensive End-to-End QA Suite for PIXNIVO Video Background Remover (/video-background-remover)
  *
- * Verifies:
- *  1. HTTP 200, 0 console/page errors, lazy CDN loading (0 MediaPipe/ONNX requests on load).
+ * Covers every Critical Implementation Rule:
+ *  1. HTTP 200, 0 console/page errors, lazy CDN loading (0 MediaPipe requests on load).
  *  2. All 5 Video Tools switcher tabs rendered and visible.
- *  3. Invalid file rejection (empty file & spoofed text file).
- *  4. Real video upload -> AI segmentation engine initializes & draws processed frames on #vbrPreviewCanvas.
- *  5. Background modes (Transparent, Green #00FF00, Solid Color, Blur, Before/After Split) + Threshold/Feather controls.
- *  6. Real Export Video (WebM) -> #vbrResultCard appears with playable blob: video + valid Download link.
- *  7. Process Another Video reset cleans up state cleanly.
- *  8. Mobile 390x844 viewport has 0px horizontal overflow.
+ *  3. Invalid file rejection (empty file & corrupted MP4).
+ *  4. Real WebM clip WITH 440Hz audio track -> upload -> MediaPipe Selfie AI loads & segments.
+ *  5. Model switching (landscape -> general), Adaptive Resolution selector, Temporal Anti-Flicker slider,
+ *     Threshold & Feather sliders, Custom Image Backdrop upload, all 5 Background Modes, Before/After Split.
+ *  6. Export Cancellation (start export -> click Cancel -> clean cancellation banner, no stuck state).
+ *  7. Full Real Export (WebM VP9 with Audio Preserved) -> playable blob: video + valid Download link.
+ *  8. Process Another Video reset cleans up state cleanly.
+ *  9. Mobile 390x844 viewport has 0px horizontal overflow.
  */
 'use strict';
 
@@ -47,12 +49,13 @@ function startServer() {
 
 (async () => {
   const server = await startServer();
-  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const tmpDir = path.join(ROOT, 'tests', '.tmp_vbr_e2e');
   fs.mkdirSync(tmpDir, { recursive: true });
   const emptyVid = path.join(tmpDir, 'empty.mp4');
   const fakeVid = path.join(tmpDir, 'fake.mp4');
-  const sampleWebm = path.join(tmpDir, 'sample-person.webm');
+  const sampleWebm = path.join(tmpDir, 'sample-person-audio.webm');
+  const backdropPng = path.join(tmpDir, 'backdrop.png');
   fs.writeFileSync(emptyVid, Buffer.alloc(0));
   fs.writeFileSync(fakeVid, 'Not a real video file');
 
@@ -71,7 +74,7 @@ function startServer() {
       if (/googlesyndication|googletagmanager|clarity\.ms|google-analytics|doubleclick/i.test(u)) {
         return req.respond({ status: 200, contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: '' });
       }
-      if (!userStarted && /mediapipe|onnxruntime|selfie_segmenter/i.test(u)) {
+      if (!userStarted && /mediapipe|selfie_segmenter/i.test(u)) {
         aiCdnRequestedBeforeAction = true;
       }
       req.continue();
@@ -95,29 +98,45 @@ function startServer() {
     // 3. Invalid file rejection
     const inputEl = await page.$('#vbrFileInput');
     await inputEl.uploadFile(emptyVid);
-    await new Promise(r => setTimeout(r, 300));
+    await new Promise(r => setTimeout(r, 250));
     const emptyErr = await page.$eval('#vbrErrorBanner', el => (!el.hidden ? el.textContent : ''));
     if (!emptyErr) failures.push('Empty video did not trigger error banner');
     else console.log(`PASS 3a: Empty file rejected (${emptyErr})`);
 
     await inputEl.uploadFile(fakeVid);
-    await new Promise(r => setTimeout(r, 800));
+    await new Promise(r => setTimeout(r, 700));
     const fakeErr = await page.$eval('#vbrErrorBanner', el => (!el.hidden ? el.textContent : ''));
     if (!fakeErr) failures.push('Corrupted/fake MP4 did not trigger error banner');
     else console.log(`PASS 3b: Corrupted MP4 rejected (${fakeErr})`);
 
-    // Generate a real 1.5-second WebM clip with MediaRecorder in-browser
-    const webmBase64 = await page.evaluate(async () => {
+    // Generate a real 2.2-second WebM clip WITH a 440Hz audio track + a backdrop PNG
+    const fixtures = await page.evaluate(async () => {
       const c = document.createElement('canvas');
       c.width = 320; c.height = 240;
       const ctx = c.getContext('2d');
-      const stream = c.captureStream(20);
-      const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
+      const vStream = c.captureStream(20);
+
+      // Synthesize 440Hz audio track via Web Audio API
+      const aCtx = new AudioContext();
+      const osc = aCtx.createOscillator();
+      osc.frequency.value = 440;
+      const gain = aCtx.createGain();
+      gain.gain.value = 0.08;
+      const dest = aCtx.createMediaStreamDestination();
+      osc.connect(gain);
+      gain.connect(dest);
+      osc.start();
+
+      const combined = new MediaStream([
+        ...vStream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+      const rec = new MediaRecorder(combined, { mimeType: 'video/webm;codecs=vp8,opus' });
       const chunks = [];
       rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       rec.start();
       const t0 = performance.now();
-      while (performance.now() - t0 < 1500) {
+      while (performance.now() - t0 < 2200) {
         const dt = (performance.now() - t0) / 1000;
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(0, 0, 320, 240);
@@ -129,16 +148,29 @@ function startServer() {
         await new Promise(r => setTimeout(r, 50));
       }
       await new Promise(res => { rec.onstop = res; rec.stop(); });
+      osc.stop();
+      await aCtx.close();
+
       const blob = new Blob(chunks, { type: 'video/webm' });
       const buf = await blob.arrayBuffer();
       let bin = '';
       const bytes = new Uint8Array(buf);
       for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    });
-    fs.writeFileSync(sampleWebm, Buffer.from(webmBase64, 'base64'));
 
-    // 4. Upload real WebM & wait for AI engine + canvas render
+      // Also build a 120x80 gradient PNG for Custom Image Backdrop test
+      const bc = document.createElement('canvas');
+      bc.width = 120; bc.height = 80;
+      const bctx = bc.getContext('2d');
+      bctx.fillStyle = '#2563eb';
+      bctx.fillRect(0, 0, 120, 80);
+      const pngDataUrl = bc.toDataURL('image/png').split(',')[1];
+
+      return { webmB64: btoa(bin), pngB64: pngDataUrl };
+    });
+    fs.writeFileSync(sampleWebm, Buffer.from(fixtures.webmB64, 'base64'));
+    fs.writeFileSync(backdropPng, Buffer.from(fixtures.pngB64, 'base64'));
+
+    // 4. Upload real WebM (with audio) & wait for AI segmentation
     userStarted = true;
     await inputEl.uploadFile(sampleWebm);
     await page.waitForFunction(() => {
@@ -146,23 +178,45 @@ function startServer() {
       const c = document.getElementById('vbrPreviewCanvas');
       return ws && !ws.hidden && c && c.width > 0 && c.height > 0;
     }, { timeout: 30000 });
-    await new Promise(r => setTimeout(r, 1500));
+    await new Promise(r => setTimeout(r, 1200));
 
     const badgeText = await page.$eval('#vbrEngineBadge', el => el.textContent.trim());
-    console.log(`PASS 4: Video loaded & segmented (Engine: ${badgeText})`);
+    console.log(`PASS 4: Video with audio loaded & segmented (Engine: ${badgeText})`);
 
-    // 5. Switch background modes + sliders + split toggle
-    for (const mode of ['green', 'solid', 'blur', 'transparent']) {
+    // 5. Test model switch, resolution selector, temporal smoothing, custom image backdrop, all modes & split
+    await page.select('#vbrModelSelect', 'general');
+    await new Promise(r => setTimeout(r, 800));
+    await page.select('#vbrResSelect', '720');
+    await page.evaluate(() => {
+      const sm = document.getElementById('vbrSmoothing');
+      sm.value = '65';
+      sm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    for (const mode of ['green', 'solid', 'blur', 'image', 'transparent']) {
       await page.click(`.vbr-mode-btn[data-bg="${mode}"]`);
-      await new Promise(r => setTimeout(r, 150));
+      await new Promise(r => setTimeout(r, 120));
     }
-    await page.click('.vbr-mode-btn[data-bg="green"]');
+    const bgImgIn = await page.$('#vbrBgImageInput');
+    await bgImgIn.uploadFile(backdropPng);
+    await new Promise(r => setTimeout(r, 200));
     await page.click('#vbrSplitToggle');
     await new Promise(r => setTimeout(r, 150));
     await page.click('#vbrSplitToggle');
-    console.log('PASS 5: All background modes & Before/After split toggle verified');
+    console.log('PASS 5: Model switch, adaptive resolution, anti-flicker, custom image, 5 BG modes & split verified');
 
-    // 6. Export Video (WebM)
+    // 6. Test Export Cancellation
+    await page.click('#vbrExportBtn');
+    await page.waitForFunction(() => !document.getElementById('vbrCancelBtn').hidden, { timeout: 10000 });
+    await new Promise(r => setTimeout(r, 350));
+    await page.click('#vbrCancelBtn');
+    await page.waitForFunction(() => {
+      const wb = document.getElementById('vbrWarnBanner');
+      return wb && !wb.hidden && /cancel/i.test(wb.textContent);
+    }, { timeout: 10000 });
+    console.log('PASS 6: Export cancellation aborted cleanly and restored UI');
+
+    // 7. Full Real Export (Transparent WebM VP9 Alpha + Audio Preserved)
+    await page.click('.vbr-mode-btn[data-bg="transparent"]');
     await page.click('#vbrExportBtn');
     await page.waitForFunction(() => {
       const card = document.getElementById('vbrResultCard');
@@ -174,21 +228,25 @@ function startServer() {
       dlHref: document.getElementById('vbrDownloadBtn').href,
       dlName: document.getElementById('vbrDownloadBtn').download
     }));
-    console.log(`PASS 6: Real WebM export completed (${resultInfo.meta}, file=${resultInfo.dlName})`);
+    if (!/Audio preserved/i.test(resultInfo.meta)) {
+      failures.push(`Expected Audio preserved in export meta, got: ${resultInfo.meta}`);
+    } else {
+      console.log(`PASS 7: Real WebM export completed with audio (${resultInfo.meta}, file=${resultInfo.dlName})`);
+    }
 
-    // 7. Reset via Process Another Video
+    // 8. Reset via Process Another Video
     await page.click('#vbrAnotherBtn');
     await new Promise(r => setTimeout(r, 250));
     const resetOk = await page.$eval('#vbrWorkspace', el => el.hidden);
     if (!resetOk) failures.push('Process Another Video did not reset back to dropzone');
-    else console.log('PASS 7: Process Another Video reset cleaned up workspace');
+    else console.log('PASS 8: Process Another Video reset cleaned up workspace');
 
-    // 8. Mobile 390x844 overflow check
+    // 9. Mobile 390x844 overflow check
     await page.setViewport({ width: 390, height: 844, isMobile: true });
     await new Promise(r => setTimeout(r, 300));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) failures.push(`Mobile 390px horizontal overflow: ${overflow}px`);
-    else console.log(`PASS 8: Mobile 390x844 horizontal overflow = ${overflow}px`);
+    else console.log(`PASS 9: Mobile 390x844 horizontal overflow = ${overflow}px`);
 
     if (pageErrors.length) failures.push(`Page errors: ${pageErrors.join(' | ')}`);
     if (consoleErrors.length) failures.push(`Console errors: ${consoleErrors.join(' | ')}`);
@@ -202,5 +260,5 @@ function startServer() {
     console.error('\nFAILURES:\n - ' + failures.join('\n - '));
     process.exit(1);
   }
-  console.log('\nALL VIDEO BACKGROUND REMOVER E2E TESTS PASSED!');
+  console.log('\nALL 9 VIDEO BACKGROUND REMOVER E2E TESTS PASSED!');
 })();

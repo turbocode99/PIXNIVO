@@ -5,9 +5,9 @@
  * client-side memory guardrails, export/cancel via AbortController, and strict resource cleanup.
  */
 
-import { VideoSegmentationEngine } from './segmentation-engine.js?v=20261224';
-import { VideoCompositor } from './video-compositor.js?v=20261224';
-import { detectRecordingCapabilities, exportProcessedVideo } from './video-exporter.js?v=20261224';
+import { VideoSegmentationEngine } from './segmentation-engine.js?v=20261224_2';
+import { VideoCompositor } from './video-compositor.js?v=20261224_2';
+import { detectRecordingCapabilities, exportProcessedVideo } from './video-exporter.js?v=20261224_2';
 
 const P = window.Pixnivo;
 const $ = id => document.getElementById(id);
@@ -60,6 +60,7 @@ const timeReadout = $('vbrTimeReadout');
 const splitToggle = $('vbrSplitToggle');
 
 const modelSelect = $('vbrModelSelect');
+const resSelect = $('vbrResSelect');
 const bgModeBtns = Array.from(document.querySelectorAll('.vbr-mode-btn'));
 const solidControls = $('vbrSolidControls');
 const solidColorIn = $('vbrSolidColor');
@@ -75,6 +76,8 @@ const thresholdIn = $('vbrThreshold');
 const thresholdVal = $('vbrThresholdVal');
 const featherIn = $('vbrFeather');
 const featherVal = $('vbrFeatherVal');
+const smoothingIn = $('vbrSmoothing');
+const smoothingVal = $('vbrSmoothingVal');
 
 const exportBtn = $('vbrExportBtn');
 const cancelBtn = $('vbrCancelBtn');
@@ -123,6 +126,7 @@ function getCurrentOptions() {
     bgImage: customBgImage,
     threshold: (parseInt(thresholdIn.value, 10) || 50) / 100,
     feather: parseInt(featherIn.value, 10) || 3,
+    temporalSmoothing: (parseInt(smoothingIn?.value, 10) || 55) / 100,
     splitCompare: splitToggle.checked
   };
 }
@@ -185,10 +189,18 @@ function stopPreviewLoop() {
   cancelAnimationFrame(previewRafId);
 }
 
+function getTargetMaxHeight() {
+  const val = resSelect ? resSelect.value : 'auto';
+  if (val === 'auto') return MAX_CANVAS_HEIGHT;
+  const parsed = parseInt(val, 10);
+  return isFinite(parsed) && parsed > 0 ? parsed : MAX_CANVAS_HEIGHT;
+}
+
 function fitCanvasToVideo() {
   const vw = sourceVideo.videoWidth || 640;
   const vh = sourceVideo.videoHeight || 360;
-  const scale = Math.min(1, MAX_CANVAS_HEIGHT / Math.max(1, vh));
+  const capH = getTargetMaxHeight();
+  const scale = Math.min(1, capH / Math.max(1, vh));
   compositor.resize(Math.round(vw * scale), Math.round(vh * scale));
 }
 
@@ -239,6 +251,7 @@ async function handleVideoFile(file) {
     return;
   }
 
+  compositor.resetTemporalState();
   fitCanvasToVideo();
   fileNameEl.textContent = file.name;
   metaDimsEl.textContent = `${sourceVideo.videoWidth}×${sourceVideo.videoHeight}`;
@@ -291,7 +304,8 @@ async function startWebcamMode() {
     sourceVideo.removeAttribute('src');
     sourceVideo.srcObject = webcamStream;
     await sourceVideo.play();
-    fitCanvasToVideo();
+    compositor.resetTemporalState();
+  fitCanvasToVideo();
 
     fileNameEl.textContent = 'Live Webcam Preview';
     metaDimsEl.textContent = `${sourceVideo.videoWidth}×${sourceVideo.videoHeight}`;
@@ -367,7 +381,11 @@ async function runExport() {
       downloadBtn.href = outObjUrl;
       downloadBtn.download = outName;
     }
-    resultMeta.textContent = `${P.formatBytes(res.blob.size)} · WebM (${bgMode === 'transparent' ? (res.alphaSupported ? 'VP9 Alpha' : 'VP8/WebM') : bgMode})`;
+    const modeLabel = bgMode === 'transparent'
+      ? (res.alphaSupported ? 'Transparent WebM (VP9 Alpha)' : 'Opaque WebM — browser lacks alpha recording (use Green Screen for transparency)')
+      : `${res.codecLabel || 'WebM'} · ${bgMode}`;
+    const audioLabel = res.hasAudio ? 'Audio preserved' : 'No audio track';
+    resultMeta.textContent = `${P.formatBytes(res.blob.size)} · ${modeLabel} · ${audioLabel}`;
 
     progressStatus.textContent = 'Export complete!';
     progressPct.textContent = '100%';
@@ -463,7 +481,14 @@ bgImageInput?.addEventListener('change', () => {
 
 thresholdIn?.addEventListener('input', () => { thresholdVal.textContent = `${thresholdIn.value}%`; renderSingleFrameNow(); });
 featherIn?.addEventListener('input', () => { featherVal.textContent = `${featherIn.value}px`; renderSingleFrameNow(); });
+smoothingIn?.addEventListener('input', () => { smoothingVal.textContent = `${smoothingIn.value}%`; renderSingleFrameNow(); });
 splitToggle?.addEventListener('change', renderSingleFrameNow);
+
+resSelect?.addEventListener('change', () => {
+  if (!currentFile && !isWebcamMode) return;
+  fitCanvasToVideo();
+  renderSingleFrameNow();
+});
 
 modelSelect?.addEventListener('change', async () => {
   if (!currentFile && !isWebcamMode) return;
