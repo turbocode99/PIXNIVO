@@ -85,7 +85,7 @@
       if (e.target.closest && e.target.closest('input, textarea, [contenteditable="true"]')) return;
       const item = [...((e.clipboardData && e.clipboardData.items) || [])].find(it => it.kind === 'file' && it.type.startsWith('image/'));
       if (!item) return;
-      const handler = tabsCtl && handlers[tabsCtl.current()];
+      const handler = (tabsCtl && handlers[tabsCtl.current()]) || handlers.bg || handlers.compress || handlers.edit;
       const file = item.getAsFile();
       if (handler && file) {
         e.preventDefault();
@@ -743,8 +743,19 @@
         return err;
       }
 
+      const IS_MOBILE_BG = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+
+      function withTimeout(promise, ms, msg) {
+        let timer;
+        return Promise.race([
+          promise,
+          new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(msg || 'Operation timed out')), ms); })
+        ]).finally(() => clearTimeout(timer));
+      }
+
       /* Returns '' when the high-quality GPU model can run here, otherwise the reason it can't */
       async function webgpuReason() {
+        if (IS_MOBILE_BG) return 'Mobile device detected, so the fast lightweight AI model was used.';
         const conn = navigator.connection;
         if (conn && conn.saveData) return 'Data Saver is on, so the lighter model was used.';
         if (navigator.deviceMemory && navigator.deviceMemory < 4) return 'This device has limited memory, so the lighter model was used.';
@@ -826,7 +837,12 @@
       }
 
       async function downloadModel(url, cacheKey, fileName, label, sha256) {
-        const res = await fetch(url);
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        let stallTimer = null;
+        const armStall = () => { clearTimeout(stallTimer); if (ctrl) stallTimer = setTimeout(() => ctrl.abort(), 20000); };
+        armStall();
+        let res;
+        try { res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined); } finally { clearTimeout(stallTimer); }
         if (!res.ok || !res.body) throw new Error(`Model download failed (${res.status})`);
         const total = parseInt(res.headers.get('content-length'), 10) || 0;
 
@@ -847,7 +863,9 @@
           const reader = res.body.getReader();
           let loaded = 0, lastPct = -1;
           for (;;) {
+            armStall();
             const { done, value } = await reader.read();
+            clearTimeout(stallTimer);
             if (done) break;
             if (bytes) bytes.set(value, loaded); else chunks.push(value);
             if (writable) { try { await writable.write(value); } catch (e) { writable = null; } }
@@ -1042,26 +1060,173 @@
         return applyMatte(source, alpha, S, S);
       }
 
-      /* ---- Engine 2: IMG.LY ISNet ---- */
-      const IMGLY_URL = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/+esm';
+      /* ---- Engine 2: IMG.LY ISNet (Multi-CDN + quint8/fp16 auto-retry) ---- */
+      const IMGLY_URLS = [
+        'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/+esm',
+        'https://esm.sh/@imgly/background-removal@1.5.8'
+      ];
+      const IMGLY_DATA_PATHS = [
+        undefined,
+        'https://unpkg.com/@imgly/background-removal-data@1.5.8/dist/'
+      ];
       let imglyMod = null;
 
-      async function removeWithImgly(source) {
-        if (!imglyMod) imglyMod = await import(IMGLY_URL);
-        const srcCanvas = makeScaledCanvas(source, Math.min(Math.max(source.width, source.height), 2000));
-        const srcBlob = await P.canvasToBlob(srcCanvas, 'image/png');
-        const resultBlob = await imglyMod.removeBackground(srcBlob, {
-          device: 'cpu', model: 'isnet_fp16', proxyToWorker: false, output: { format: 'image/png' },
-          progress: (key, cur, total) => {
-            if (total && key && key.indexOf('fetch') === 0) setOverlay(true, `Downloading AI model… ${Math.round(cur / total * 100)}%`);
-            else setOverlay(true, 'Removing background…');
-          }
+      async function loadImglyModule() {
+        if (imglyMod) return imglyMod;
+        let lastErr = null;
+        for (const u of IMGLY_URLS) {
+          try {
+            imglyMod = await withTimeout(import(u), 20000, 'ISNet module load timed out');
+            return imglyMod;
+          } catch (e) { lastErr = e; }
+        }
+        throw lastErr || new Error('Could not load ISNet background removal library');
+      }
+
+      async function blobToDrawable(blob) {
+        if (typeof createImageBitmap === 'function') {
+          try { return await createImageBitmap(blob); } catch (e) { /* fallback */ }
+        }
+        return await new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(blob);
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(url); resolve(im); };
+          im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not decode cutout image')); };
+          im.src = url;
         });
-        const bmp = await createImageBitmap(resultBlob);
+      }
+
+      async function removeWithImgly(source) {
+        const mod = await loadImglyModule();
+        const maxSide = IS_MOBILE_BG ? 1024 : 1536;
+        const srcCanvas = makeScaledCanvas(source, Math.min(Math.max(source.width, source.height), maxSide));
+        const srcBlob = await P.canvasToBlob(srcCanvas, 'image/png');
+        srcCanvas.width = 0; srcCanvas.height = 0;
+
+        const lowMem = IS_MOBILE_BG || (navigator.deviceMemory && navigator.deviceMemory < 6);
+        const attempts = lowMem
+          ? [
+              { model: 'isnet_quint8', publicPath: IMGLY_DATA_PATHS[0] },
+              { model: 'isnet_quint8', publicPath: IMGLY_DATA_PATHS[1] }
+            ]
+          : [
+              { model: 'isnet_quint8', publicPath: IMGLY_DATA_PATHS[0] },
+              { model: 'isnet_fp16', publicPath: IMGLY_DATA_PATHS[0] },
+              { model: 'isnet_quint8', publicPath: IMGLY_DATA_PATHS[1] }
+            ];
+
+        let resultBlob = null, lastErr = null;
+        for (const cfg of attempts) {
+          try {
+            const opts = {
+              device: 'cpu',
+              model: cfg.model,
+              proxyToWorker: false,
+              output: { format: 'image/png' },
+              progress: (key, cur, total) => {
+                if (total && key && key.indexOf('fetch') === 0) {
+                  setOverlay(true, `Downloading AI model… ${Math.min(100, Math.round(cur / total * 100))}%`, 'Caching fast on-device AI segmentation model once.');
+                } else {
+                  setOverlay(true, 'Removing background…', 'Analyzing subject edges locally in your browser.');
+                }
+              }
+            };
+            if (cfg.publicPath) opts.publicPath = cfg.publicPath;
+            resultBlob = await withTimeout(mod.removeBackground(srcBlob, opts), 90000, 'ISNet processing timed out');
+            if (resultBlob && resultBlob.size > 0) break;
+          } catch (e) {
+            lastErr = e;
+            console.warn(`ISNet attempt (${cfg.model}) failed, retrying:`, e);
+          }
+        }
+        if (!resultBlob) throw lastErr || new Error('ISNet failed to produce cutout');
+
+        const bmp = await blobToDrawable(resultBlob);
         const out = document.createElement('canvas');
         out.width = source.width; out.height = source.height;
         out.getContext('2d').drawImage(bmp, 0, 0, source.width, source.height);
+        if (bmp && typeof bmp.close === 'function') bmp.close();
         return out;
+      }
+
+      /* ---- Engine 4: Smart Local Edge-Aware Fallback (Zero Network, Always Works) ---- */
+      function removeWithLocalEdgeMatte(source) {
+        setOverlay(true, 'Removing background…', 'Running instant local edge-aware segmentation.');
+        const small = makeScaledCanvas(source, 720);
+        const w = small.width, h = small.height;
+        const d = small.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+
+        const samples = [];
+        const stepX = Math.max(1, Math.floor(w / 40));
+        const stepY = Math.max(1, Math.floor(h / 40));
+        for (let x = 0; x < w; x += stepX) {
+          for (const y of [0, 1, h - 2, h - 1]) {
+            const p = (Math.max(0, Math.min(h - 1, y)) * w + x) * 4;
+            samples.push([d[p], d[p + 1], d[p + 2]]);
+          }
+        }
+        for (let y = 0; y < h; y += stepY) {
+          for (const x of [0, 1, w - 2, w - 1]) {
+            const p = (y * w + Math.max(0, Math.min(w - 1, x))) * 4;
+            samples.push([d[p], d[p + 1], d[p + 2]]);
+          }
+        }
+
+        let mr = 0, mg = 0, mb = 0;
+        for (const s0 of samples) { mr += s0[0]; mg += s0[1]; mb += s0[2]; }
+        mr /= samples.length; mg /= samples.length; mb /= samples.length;
+        let avgSpread = 0;
+        for (const s0 of samples) avgSpread += Math.hypot(s0[0] - mr, s0[1] - mg, s0[2] - mb);
+        avgSpread /= samples.length;
+        const thresh = Math.max(32, Math.min(82, avgSpread * 1.45 + 26));
+        const threshSq = thresh * thresh;
+
+        const visited = new Uint8Array(w * h);
+        const bgMask = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let qHead = 0, qTail = 0;
+
+        const trySeed = idx => {
+          if (visited[idx]) return;
+          const p = idx * 4;
+          const dr = d[p] - mr, dg = d[p + 1] - mg, db = d[p + 2] - mb;
+          if (dr * dr + dg * dg + db * db <= threshSq * 1.35) {
+            visited[idx] = 1; bgMask[idx] = 1; queue[qTail++] = idx;
+          }
+        };
+        for (let x = 0; x < w; x++) { trySeed(x); trySeed((h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { trySeed(y * w); trySeed(y * w + w - 1); }
+
+        while (qHead < qTail) {
+          const cur = queue[qHead++];
+          const cx = cur % w, cy = (cur - cx) / w;
+          const cp = cur * 4;
+          const cr = d[cp], cg = d[cp + 1], cb = d[cp + 2];
+          const neighbors = [cx > 0 ? cur - 1 : -1, cx + 1 < w ? cur + 1 : -1, cy > 0 ? cur - w : -1, cy + 1 < h ? cur + w : -1];
+          for (let k = 0; k < 4; k++) {
+            const ni = neighbors[k];
+            if (ni < 0 || visited[ni]) continue;
+            const np = ni * 4;
+            const dr0 = d[np] - mr, dg0 = d[np + 1] - mg, db0 = d[np + 2] - mb;
+            const dr1 = d[np] - cr, dg1 = d[np + 1] - cg, db1 = d[np + 2] - cb;
+            const distBgSq = dr0 * dr0 + dg0 * dg0 + db0 * db0;
+            const distAdjSq = dr1 * dr1 + dg1 * dg1 + db1 * db1;
+            if (distBgSq <= threshSq || (distBgSq <= threshSq * 2.0 && distAdjSq <= 22 * 22)) {
+              visited[ni] = 1; bgMask[ni] = 1; queue[qTail++] = ni;
+            }
+          }
+        }
+
+        const alpha = new Float32Array(w * h);
+        for (let i = 0; i < w * h; i++) alpha[i] = bgMask[i] ? 0 : 1;
+        const soft = Float32Array.from(alpha);
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const i = y * w + x;
+            soft[i] = (alpha[i - w - 1] + alpha[i - w] + alpha[i - w + 1] + alpha[i - 1] + alpha[i] * 2 + alpha[i + 1] + alpha[i + w - 1] + alpha[i + w] + alpha[i + w + 1]) / 10;
+          }
+        }
+        return applyMatte(source, soft, w, h);
       }
 
       /* ---- Engine 3: person segmentation (last resort) ---- */
@@ -1168,7 +1333,7 @@
 
       function decontaminate(cut, source) {
         const W = cut.width, H = cut.height;
-        const scale = Math.min(1, 1536 / Math.max(W, H));
+        const scale = Math.min(1, (IS_MOBILE_BG ? 1024 : 1536) / Math.max(W, H));
         const w = Math.max(1, Math.round(W * scale)), h = Math.max(1, Math.round(H * scale)), n = w * h;
 
         // Working-resolution copies of the photo and the alpha matte
@@ -1229,11 +1394,12 @@
       const ENGINES = [
         RMBG2_IN_BROWSER && { id: 'rmbg2', label: () => 'RMBG-2.0', run: removeWithRmbg2, denoise: true },
         { id: 'birefnet', label: () => 'BiRefNet', run: removeWithBirefnet, denoise: true },
-        { id: 'isnet', label: () => 'ISNet', run: removeWithImgly, denoise: true },
-        { id: 'bodyseg', label: () => 'person segmentation', run: removeWithBodySeg, denoise: false }
+        { id: 'isnet', label: () => 'ISNet AI', run: removeWithImgly, denoise: true },
+        { id: 'bodyseg', label: () => 'person segmentation', run: removeWithBodySeg, denoise: false },
+        { id: 'localedge', label: () => 'local edge segmentation', run: removeWithLocalEdgeMatte, denoise: false }
       ].filter(Boolean);
-      const FAIL_KEY = 'pixnivo_bg_engine_failures';
-      const FAIL_TTL = 14 * 24 * 3600 * 1000;
+      const FAIL_KEY = 'pixnivo_bg_engine_failures_v2';
+      const FAIL_TTL = 24 * 3600 * 1000;
       const sessionFailures = new Set();
 
       function storedFailures() {
@@ -1245,6 +1411,7 @@
         try { localStorage.setItem(FAIL_KEY, JSON.stringify(f)); } catch (e) { /* storage unavailable */ }
       }
       function engineBlocked(id) {
+        if (id === 'localedge') return false;
         if (sessionFailures.has(id)) return true;
         const t = storedFailures()[id];
         return !!t && Date.now() - t < FAIL_TTL;
@@ -1258,19 +1425,22 @@
         const started = performance.now();
         setOverlay(true, modelWarm ? 'Removing background…' : 'Loading AI model…', modelWarm ? '' : 'The first run downloads the AI model once; later photos are much faster.');
 
-        let done = false, note = '';
+        let done = false, note = '', bestFallback = null;
         for (const engine of ENGINES) {
           if (engineBlocked(engine.id)) continue;
           try {
             const cut = await engine.run(img);
             if (engine.denoise) denoiseAlpha(cut);
             const visible = visibleFraction(cut);
-            if (visible < 0.02 || visible > 0.995) continue;
+            if (visible < 0.005 || visible > 0.998) {
+              if (!bestFallback && visible > 0.0005 && visible < 0.9999) bestFallback = { cut, engine };
+              continue;
+            }
             setOverlay(true, 'Refining edges…', 'Cleaning colour fringes around hair and soft edges.');
             await P.nextFrame();
-            decontaminate(cut, img);
+            try { decontaminate(cut, img); } catch (decErr) { console.warn('Decontamination skipped:', decErr); }
             rawCutout = cut;
-            modelWarm = true;
+            if (engine.id !== 'localedge') modelWarm = true;
             manualErase = null; strokeHistory = []; undoStroke.disabled = true;
             applyEdgeCleanup();
             const secs = ((performance.now() - started) / 1000).toFixed(1);
@@ -1279,9 +1449,19 @@
             break;
           } catch (err) {
             if (err && err.skip) { note = err.message; continue; }
-            console.warn('Background engine failed, trying the next one:', err);
+            console.warn(`Background engine (${engine.id}) failed, trying next:`, err);
             if (err && err.persistent) { sessionFailures.add(engine.id); rememberFailure(engine.id); }
           }
+        }
+
+        if (!done && bestFallback) {
+          try { decontaminate(bestFallback.cut, img); } catch (e) {}
+          rawCutout = bestFallback.cut;
+          manualErase = null; strokeHistory = []; undoStroke.disabled = true;
+          applyEdgeCleanup();
+          const secs = ((performance.now() - started) / 1000).toFixed(1);
+          bgHint.textContent = `Done in ${secs}s using ${bestFallback.engine.label()}. Use the touch-up eraser below if needed.`;
+          done = true;
         }
 
         setOverlay(false);
@@ -1295,7 +1475,7 @@
           setResultControls(true);
           P.toast('Background removed. Download your PNG or choose a new backdrop.', { type: 'success' });
         } else {
-          P.toast('Background removal failed. Check your internet connection (the AI model downloads on first use) and try again.', { type: 'error' });
+          P.toast('Could not detect a clear subject in this photo. Try an image with higher contrast between subject and background.', { type: 'error' });
         }
       });
 
