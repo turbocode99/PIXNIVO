@@ -1170,7 +1170,7 @@ module.exports = [
         a: 'Number the body first, merge your cover page, and then apply a subtle 15% DRAFT watermark in PIXNIVO Watermark PDF on a separate review copy.'
       }
     ],
-    conclusion: 'Thoughtful page numbering makes long reports, manuals, and theses feel finished and effortless to navigate. Separate your cover page when needed, pick the numbering style your audience expects, and apply one clean pass with PIXNIVO Page Numbers.'
+    conclusion: 'Thoughtful page numbering makes long reports, manuals, and theses feel finished and easy to navigate. Separate your cover page when needed, pick the numbering style your audience expects, and apply one clean pass with PIXNIVO Page Numbers.'
   },
 
   // =========================================================================

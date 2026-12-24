@@ -800,7 +800,7 @@ module.exports = [
     popular: false,
     diagramSteps: ['Spot Flaw', 'Reset Over-Edits', 'Apply Subtle Fix', 'Compare & Save'],
     diagramCaption: 'Diagnostic checklist for avoiding heavy-handed edits and keeping photos natural.',
-    intro: 'Good photo editing should look effortless—viewers should notice a great photograph, not the sliders behind it. When quick edits go wrong, it is usually because a single adjustment was pushed too far or applied in the wrong order. Here are the most common quick photo editing mistakes and straightforward ways to fix them in PIXNIVO Quick Photo Editor.',
+    intro: 'Good photo editing should look natural—viewers should notice a great photograph, not the sliders behind it. When quick edits go wrong, it is usually because a single adjustment was pushed too far or applied in the wrong order. Here are the most common quick photo editing mistakes and straightforward ways to fix them in PIXNIVO Quick Photo Editor.',
     sections: [
       {
         h2: '1. Pushing Contrast and Saturation Too Hard',
@@ -1136,7 +1136,7 @@ module.exports = [
     popular: false,
     diagramSteps: ['Use Clear Contrast', 'Keep Sharp Focus', 'Run AI Cutout', 'Refine If Needed'],
     diagramCaption: 'Best-practice pipeline for preserving fine hair strands and crisp subject edges.',
-    intro: 'Hair, pet fur, knit sweaters, and delicate jewelry are the ultimate stress test for any background remover. While PIXNIVO’s on-device AI segmentation handles complex edges surprisingly well, the difference between an okay cutout and a seamless studio-quality cutout often comes down to how the photo was lit, framed, and finished.',
+    intro: 'Hair, pet fur, knit sweaters, and delicate jewelry are the ultimate stress test for any background remover. While PIXNIVO’s on-device AI segmentation handles complex edges surprisingly well, the difference between an okay cutout and a clean, studio-grade cutout often comes down to how the photo was lit, framed, and finished.',
     sections: [
       {
         h2: 'Why Hair and Soft Edges Challenge AI Models',
@@ -2020,7 +2020,7 @@ module.exports = [
         a: 'Photo Studio Pro renders efficiently on your local canvas. Keeping your layer stack tidy and avoiding dozens of redundant full-size duplicates keeps performance snappy.'
       }
     ],
-    conclusion: 'Selective filtering turns ordinary snapshots into intentional compositions. Duplicate your layer, apply your blur or color adjustment, paint a soft Layer Mask to target the exact area, and use Opacity to dial the mood in effortlessly.'
+    conclusion: 'Selective filtering turns ordinary snapshots into intentional compositions. Duplicate your layer, apply your blur or color adjustment, paint a soft Layer Mask to target the exact area, and use Opacity to dial the mood in to taste.'
   },
   {
     slug: 'how-to-use-brushes-shapes-and-typography',

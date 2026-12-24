@@ -133,7 +133,7 @@ module.exports = [
     updatedDate: '2026-12-24',
     diagramSteps: ['Load Video', 'Split Around Mistake', 'Delete Bad Clip', 'Auto-Join & Export'],
     diagramCaption: 'How splitting a video around an unwanted middle section and deleting it joins the remaining clips seamlessly.',
-    intro: 'Trimming the start and end of a clip only solves half the problem. More often, the real mess sits right in the middle: a ten-second coughing fit during a tutorial, a dog barking across a product demo, a long pause while a web page loads, or a sentence you stumbled over and repeated. Instead of recording the entire take from scratch, you can split out the unwanted section on a timeline and let the remaining clips snap together seamlessly.',
+    intro: 'Trimming the start and end of a clip only solves half the problem. More often, the real mess sits right in the middle: a ten-second coughing fit during a tutorial, a dog barking across a product demo, a long pause while a web page loads, or a sentence you stumbled over and repeated. Instead of recording the entire take from scratch, you can split out the unwanted section on a timeline and let the remaining clips snap together cleanly.',
     sections: [
       {
         h2: 'Trimming Ends vs. Cutting Out Middle Sections',
@@ -189,7 +189,7 @@ module.exports = [
         ],
         bullets: [
           '<strong>Cut during natural silence, not mid-word:</strong> Use the frame-step buttons (<strong>-1f</strong> / <strong>+1f</strong>) so you never clip the tail of a spoken word before a cut.',
-          '<strong>Zoom in on dense timelines:</strong> When a clip has three or four quick mistakes close together, click the <strong>+</strong> zoom button to expand the filmstrip to 2×, 3×, or 4× so tapping individual clips is effortless—especially on a phone touchscreen.',
+          '<strong>Zoom in on dense timelines:</strong> When a clip has three or four quick mistakes close together, click the <strong>+</strong> zoom button to expand the filmstrip to 2×, 3×, or 4× so tapping individual clips is easy—especially on a phone touchscreen.',
           '<strong>Check audio continuity before exporting:</strong> Press Play from a couple of seconds before each splice point to confirm that background noise and speaking cadence feel smooth across the join.',
           '<strong>Use Reset Cuts if you want a fresh start:</strong> If you experiment heavily and want to return to the original unedited recording without re-uploading, click <strong>Reset Cuts</strong> in the top bar.'
         ]

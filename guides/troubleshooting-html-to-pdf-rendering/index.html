@@ -278,7 +278,7 @@
 
       <h2 id="avoiding-the-plain-text-fallback-limit">Avoiding the Plain-Text Fallback Limit</h2>
       <p>One subtle gotcha trips up users who paste raw Markdown, plain text, or `<div>`-only HTML into PIXNIVO HTML to PDF (/pdf-tools#html2pdf): if the parser finds zero semantic block elements (`<h1>`–`<h6>`, `<p>`, `<li>`, `<hr>`), it falls back to a plain-text safety mode that truncates very long unstructured blobs at 2,000 characters.</p>
-      <p>The fix is effortless: wrap each paragraph in `<p>...</p>` and each heading in `<h2>...</h2>`. Once semantic block tags are present, PIXNIVO renders your entire multi-page document cleanly with zero truncation.</p>
+      <p>The fix is straightforward: wrap each paragraph in `<p>...</p>` and each heading in `<h2>...</h2>`. Once semantic block tags are present, PIXNIVO renders your entire multi-page document cleanly with zero truncation.</p>
 
       <h2 id="cleaning-up-copied-webpage-source-before-converting">Cleaning Up Copied Webpage Source Before Converting</h2>
       <p>If you copied HTML via "View Page Source" from a live website, it probably contains navigation menus, cookie banners, tracking scripts, and deeply nested layout divs. Before pasting into PIXNIVO HTML to PDF, grab only the main `<article>` or content body, strip navigation lists, and verify that `<` signs inside math or code expressions are escaped as `&lt;`.</p>

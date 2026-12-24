@@ -1511,7 +1511,7 @@ module.exports = [
     popular: false,
     diagramSteps: ['Spot PDF Issue', 'Check Format & Size', 'Apply PIXNIVO Fix', 'Export Clean PDF'],
     diagramCaption: 'Troubleshooting the most frequent errors when converting photos and scans into PDF files.',
-    intro: 'Converting images to PDF seems effortless until a visa portal rejects your file for being 12 MB, a WebP image refuses to embed, or page four turns out upside down. Most JPG-to-PDF headaches come down to five easily avoidable mistakes—and every one of them has a 30-second fix inside PIXNIVO.',
+    intro: 'Converting images to PDF sounds straightforward until a visa portal rejects your file for being 12 MB, a WebP image refuses to embed, or page four turns out upside down. Most JPG-to-PDF headaches come down to five easily avoidable mistakes—and every one of them has a 30-second fix inside PIXNIVO.',
     sections: [
       {
         h2: 'Five Common JPG-to-PDF Mistakes (and How to Fix Each One)',
@@ -1866,7 +1866,7 @@ module.exports = [
         h2: 'Avoiding the Plain-Text Fallback Limit',
         paragraphs: [
           'One subtle gotcha trips up users who paste raw Markdown, plain text, or `<div>`-only HTML into PIXNIVO HTML to PDF (/pdf-tools#html2pdf): if the parser finds zero semantic block elements (`<h1>`–`<h6>`, `<p>`, `<li>`, `<hr>`), it falls back to a plain-text safety mode that truncates very long unstructured blobs at 2,000 characters.',
-          'The fix is effortless: wrap each paragraph in `<p>...</p>` and each heading in `<h2>...</h2>`. Once semantic block tags are present, PIXNIVO renders your entire multi-page document cleanly with zero truncation.'
+          'The fix is straightforward: wrap each paragraph in `<p>...</p>` and each heading in `<h2>...</h2>`. Once semantic block tags are present, PIXNIVO renders your entire multi-page document cleanly with zero truncation.'
         ]
       },
       {
@@ -2351,7 +2351,7 @@ module.exports = [
       {
         h2: 'Why Teams Migrate Legacy PDFs into Markdown',
         paragraphs: [
-          'Binary PDF files cannot be meaningfully diffed in a Git pull request, cannot be searched seamlessly across a Confluence or Notion workspace, and break mobile reading with tiny pinch-to-zoom columns.',
+          'Binary PDF files cannot be meaningfully diffed in a Git pull request, cannot be searched reliably across a Confluence or Notion workspace, and break mobile reading with tiny pinch-to-zoom columns.',
           'Once converted to `.md` via PIXNIVO PDF to Markdown (/pdf-tools#pdf2md), every paragraph becomes plain text that supports line-by-line Git diffs, instant full-text search, automated link checking, and responsive web rendering.'
         ],
         table: {
@@ -2417,7 +2417,7 @@ module.exports = [
         a: 'Usually it is cleaner to archive the legacy PDF in object storage or a release folder and keep only lightweight `.md` and cropped diagram images in Git so repository size stays small.'
       }
     ],
-    conclusion: 'Migrating legacy PDFs into Markdown unlocks version control, clean diffs, and effortless wiki maintenance. Split large manuals by chapter, convert with PIXNIVO PDF to Markdown, wrap code snippets in fenced blocks, and commit clean docs your team will actually keep current.'
+    conclusion: 'Migrating legacy PDFs into Markdown unlocks version control, clean diffs, and straightforward wiki maintenance. Split large manuals by chapter, convert with PIXNIVO PDF to Markdown, wrap code snippets in fenced blocks, and commit clean docs your team will actually keep current.'
   },
 
   {

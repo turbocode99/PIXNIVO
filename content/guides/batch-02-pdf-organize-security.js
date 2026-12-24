@@ -829,7 +829,7 @@ module.exports = [
     popular: false,
     diagramSteps: ['Verify Pages', 'Clean Blanks', 'Set Exact Range', 'Inspect Output'],
     diagramCaption: 'A quick pre-split check prevents off-by-one errors and missing signature pages.',
-    intro: 'Splitting a PDF looks effortless—type a range, click split, download. Yet small oversights during splitting cause surprisingly awkward mistakes: emailing a client the wrong exhibit, cutting off the final signature page of a contract, or generating a folder full of blank scanner pages. Knowing the five most frequent splitting errors makes them easy to avoid every time.',
+    intro: 'Splitting a PDF sounds simple—type a range, click split, download. Yet small oversights during splitting cause surprisingly awkward mistakes: emailing a client the wrong exhibit, cutting off the final signature page of a contract, or generating a folder full of blank scanner pages. Knowing the five most frequent splitting errors makes them easy to avoid every time.',
     sections: [
       {
         h2: 'The 5 Most Common PDF Splitting Pitfalls',
@@ -1948,7 +1948,7 @@ module.exports = [
     popular: false,
     diagramSteps: ['Classify Risk', 'Redact If Needed', 'Encrypt PDF', 'Send Key Separately'],
     diagramCaption: 'Match PDF security to document sensitivity—and always separate the file from its password.',
-    intro: 'Encrypting every lunch menu or public brochure wastes everyone’s time, while emailing an unprotected passport scan or payroll ledger creates real identity-theft risk. Knowing exactly when a PDF warrants password protection—and how to share it smoothly without frustrating your recipient—makes good document security effortless.',
+    intro: 'Encrypting every lunch menu or public brochure wastes everyone’s time, while emailing an unprotected passport scan or payroll ledger creates real identity-theft risk. Knowing exactly when a PDF warrants password protection—and how to share it smoothly without frustrating your recipient—keeps document security practical without slowing your team down.',
     sections: [
       {
         h2: 'A Practical Decision Guide: Encrypt vs. Share Openly',
@@ -2630,7 +2630,7 @@ module.exports = [
         a: 'Yes. Upload the finished PDF to PIXNIVO PDF to PDF/A (/pdf-tools#pdfa) to generate a compliant ISO 19005-1 (PDF/A-1b) archival copy directly.'
       }
     ],
-    conclusion: 'Use standard PDF for active drafts, fillable forms, and password-protected emails; use PDF/A whenever a finalized record must pass institutional checks or stay visually faithful for decades. PIXNIVO PDF to PDF/A makes the conversion effortless.'
+    conclusion: 'Use standard PDF for active drafts, fillable forms, and password-protected emails; use PDF/A whenever a finalized record must pass institutional checks or stay visually faithful for decades. PIXNIVO PDF to PDF/A handles that conversion in one step.'
   },
 
   {

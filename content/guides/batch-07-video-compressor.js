@@ -259,7 +259,7 @@ module.exports = [
         a: 'Yes, though video pixels account for the vast majority of file size. Removing audio saves roughly 0.5 to 1.5 MB per minute and is a great choice for silent product demos or background loops.'
       }
     ],
-    conclusion: 'You do not need to settle for bounced emails or blurry chat uploads. Matching your resolution and preset to the platform—720p for WhatsApp, 480p or 720p under 18 MB for email, and universal MP4 output—makes sharing effortless. Try the <a href="/video-compressor">Free Online Video Compressor</a> whenever a clip is too heavy to send.'
+    conclusion: 'You do not need to settle for bounced emails or blurry chat uploads. Matching your resolution and preset to the platform—720p for WhatsApp, 480p or 720p under 18 MB for email, and universal MP4 output—keeps sharing quick and reliable. Try the <a href="/video-compressor">Free Online Video Compressor</a> whenever a clip is too heavy to send.'
   },
 
   // =========================================================================
