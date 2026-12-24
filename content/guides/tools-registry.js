@@ -105,6 +105,16 @@ module.exports = {
       pageGroup: 'video-subtitle-generator',
       summary: 'Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4.'
     },
+    'video-to-mp3': {
+      id: 'video-to-mp3',
+      name: 'Video to MP3 Converter',
+      category: 'Video Tools',
+      categoryId: 'video-tools',
+      url: '/video-to-mp3',
+      ctaLabel: 'Open Video to MP3 Converter',
+      pageGroup: 'video-to-mp3',
+      summary: 'Extract high-quality MP3 audio from MP4, MOV, WebM, MKV, and AVI videos locally with batch queue, bitrate/sample-rate/channel controls, waveform preview, and ZIP download.'
+    },
 
     // --- PDF ORGANIZE & SECURITY ---
     'pdf-merge': {
