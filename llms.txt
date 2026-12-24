@@ -9,7 +9,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [PIXNIVO Home — Image Studio](https://pixnivo.app/): Main browser-based workspace for Image Compressor, Quick Photo Editor, AI Background Remover, and Image Upscaler.
 - [EXIF Metadata Viewer & Remover](https://pixnivo.app/exif-metadata-viewer-remover): 100% browser-based EXIF viewer and lossless metadata remover for JPG, PNG, WebP, TIFF, and HEIC/HEIF photos.
 - [PDF Tools Suite Hub](https://pixnivo.app/pdf-tools): Hub for all 32 free PDF tools (organize, security, converters, edit, sign, OCR, and AI tools).
-- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 156 practical guides, search, category filters, and tool collections.
+- [Guides & Best Practices Directory](https://pixnivo.app/guides/): Unified knowledge center with 160 practical guides, search, category filters, and tool collections.
 - [PIXNIVO Blog](https://pixnivo.app/blog): Editorial articles and tutorials covering image optimization, document privacy, OCR, and barcodes.
 - [About PIXNIVO](https://pixnivo.app/about): Overview of PIXNIVO's privacy-first architecture and tool processing model.
 - [Contact & Support](https://pixnivo.app/contact): Technical support, bug reports, advertising inquiries, and data privacy contacts.
@@ -78,7 +78,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [Video to MP3 Converter](https://pixnivo.app/video-to-mp3): Extract high-quality MP3 audio from MP4, MOV, WebM, MKV, and AVI videos locally with batch queue, bitrate/sample-rate/channel controls, waveform preview, and ZIP download.
 - [Video Background Remover](https://pixnivo.app/video-background-remover): Remove or replace video backgrounds 100% locally in your browser with MediaPipe AI, transparent WebM alpha, green screen, solid colors, blur, custom image backdrops, and live webcam preview.
 
-## Published Guides (156 Unique Guides)
+## Published Guides (160 Unique Guides)
 
 ### Image Tools (35 guides)
 
@@ -244,7 +244,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [How to Check Photo Location and Camera Settings Using EXIF Data](https://pixnivo.app/guides/how-to-check-photo-location-and-camera-settings-exif/): See how to read GPS coordinates, ISO, aperture, shutter speed, and focal length from any photo using a private browser-based EXIF metadata viewer.
 - [EXIF vs IPTC vs XMP: Understanding Image Metadata](https://pixnivo.app/guides/exif-vs-iptc-vs-xmp-image-metadata/): Learn the differences between EXIF, IPTC, and XMP image metadata, what each format stores, and why stripping EXIF alone can leave hidden tags behind.
 
-### Video Tools (13 guides)
+### Video Tools (17 guides)
 
 - [How to Compress a Video Without Losing Quality: A Complete Guide](https://pixnivo.app/guides/compress-video-without-losing-quality/): Learn how to compress video without losing quality. Understand codecs, bitrate, CRF, and resolution, then follow step-by-step compression tips online.
 - [How to Reduce Video File Size for WhatsApp, Email and Online Sharing](https://pixnivo.app/guides/reduce-video-file-size-whatsapp-email/): Need to compress video for WhatsApp or email? Learn practical file size limits, best resolutions, MP4 tips, and step-by-step steps to shrink videos fast.
@@ -259,3 +259,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 - [How to Convert Video to MP3 Online for Free](https://pixnivo.app/guides/how-to-convert-video-to-mp3-online-free/): Extract clean MP3 audio from MP4, MOV, WebM, and MKV videos online for free. Adjust bitrate, preview waveforms, and batch convert privately in browser.
 - [MP3 Bitrate Explained: 320 vs 256 vs 192 vs 128 kbps](https://pixnivo.app/guides/mp3-bitrate-guide-320-vs-256-vs-192-vs-128-kbps/): Understand MP3 bitrates (320, 256, 192, 128, and 96 kbps), sample rates, and stereo vs mono. Pick the right quality and file size when extracting audio.
 - [How to Extract Audio from MP4, MOV, and WebM Videos](https://pixnivo.app/guides/how-to-extract-audio-from-mp4-mov-webm-videos/): Extract MP3 audio from MP4, iPhone MOV, browser WebM, MKV, and AVI videos locally. Learn how containers store audio and batch-convert files into a ZIP.
+- [How to Remove a Video Background Without a Green Screen](https://pixnivo.app/guides/how-to-remove-video-background-online-free/): Remove or swap video backgrounds in your browser without a physical green screen. Export transparent WebM, blur, or custom backdrops with zero uploads.
+- [Transparent WebM vs Green Screen (#00FF00): Which Export Should You Pick?](https://pixnivo.app/guides/transparent-webm-vs-green-screen-video-export/): Compare transparent VP9 WebM alpha video against green screen (#00FF00) exports. Learn which works best in Chrome, Safari, Premiere Pro, CapCut, and OBS.
+- [How to Blur or Replace a Messy Video Background for Tutorials and Reels](https://pixnivo.app/guides/how-to-blur-or-replace-video-background/): Fix cluttered rooms in talking-head videos, YouTube tutorials, and Reels. Blur your background or drop in a clean studio color or backdrop in seconds.
+- [How to Fix Flickering Edges and Halos in AI Video Background Removal](https://pixnivo.app/guides/how-to-get-clean-hair-and-edges-in-ai-video-background-removal/): Eliminate edge flicker, hair cutouts, and dark halos in AI video background removal. Practical lighting, framing, feather, and temporal smoothing tips.
