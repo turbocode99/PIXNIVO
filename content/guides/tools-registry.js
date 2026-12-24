@@ -100,7 +100,7 @@ module.exports = {
       name: 'AI Video Subtitle Generator',
       category: 'Video Tools',
       categoryId: 'video-tools',
-      url: '/tools/video-subtitle-generator',
+      url: '/video-subtitle-generator',
       ctaLabel: 'Open AI Subtitle Generator',
       pageGroup: 'video-subtitle-generator',
       summary: 'Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4.'

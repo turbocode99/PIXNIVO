@@ -101,7 +101,7 @@ function startServer() {
     });
 
     // 1. Load /tools/video-subtitle-generator
-    const resp = await page.goto(`${BASE}/tools/video-subtitle-generator`, { waitUntil: 'networkidle2', timeout: 30000 });
+    const resp = await page.goto(`${BASE}/video-subtitle-generator`, { waitUntil: 'networkidle2', timeout: 30000 });
     if (!resp || resp.status() !== 200) failures.push(`Expected HTTP 200, got ${resp && resp.status()}`);
     if (aiLoadedInitially) failures.push('AI/FFmpeg loaded eagerly on page load (must be lazy)');
     else console.log('PASS 1: /tools/video-subtitle-generator loaded HTTP 200 & AI/FFmpeg lazy-loaded');

@@ -61,8 +61,9 @@ http://admin.pixnivo.app               /admin.html                              
 /video-compressor                    /video-compressor.html                  200
 /video-trimmer                       /video-trimmer.html                     200
 /video-trim                          /video-trimmer                          301!
-/tools/video-subtitle-generator      /tools/video-subtitle-generator/index.html 200
-/video-subtitle-generator            /tools/video-subtitle-generator         301!
+/video-subtitle-generator            /video-subtitle-generator.html          200
+/tools/video-subtitle-generator      /video-subtitle-generator               301!
+/video-subtitle-genrator             /video-subtitle-generator               301!
 /exif-viewer-remover                 /exif-metadata-viewer-remover           301!
 /compress-image                       /compress-image.html                   200
 /quick-photo-editor                   /quick-photo-editor.html               200
