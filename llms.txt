@@ -74,6 +74,7 @@ Most PIXNIVO tools run directly inside the user's web browser so files stay on t
 
 - [Video Compressor](https://pixnivo.app/video-compressor): Reduce MP4, MOV, WebM, AVI, MKV, and M4V video file sizes with presets, CRF quality, resolution, FPS, and audio controls.
 - [Video Trimmer & Cutter](https://pixnivo.app/video-trimmer): Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser.
+- [AI Video Subtitle Generator](https://pixnivo.app/tools/video-subtitle-generator): Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or burned-in MP4.
 
 ## Published Guides (150 Unique Guides)
 

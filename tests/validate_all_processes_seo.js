@@ -20,6 +20,13 @@ function collectHtmlFiles() {
       if (fs.existsSync(idx)) files.push(idx);
     }
   }
+  const toolsDir = path.join(ROOT, 'tools');
+  if (fs.existsSync(toolsDir)) {
+    for (const d of fs.readdirSync(toolsDir)) {
+      const idx = path.join(toolsDir, d, 'index.html');
+      if (fs.existsSync(idx)) files.push(idx);
+    }
+  }
   return files;
 }
 

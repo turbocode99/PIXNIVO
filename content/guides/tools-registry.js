@@ -95,6 +95,16 @@ module.exports = {
       pageGroup: 'video-trimmer',
       summary: 'Trim videos on a visual filmstrip timeline, split with the scissors tool, delete unwanted clips, and export locally in your browser.'
     },
+    'video-subtitle-generator': {
+      id: 'video-subtitle-generator',
+      name: 'AI Video Subtitle Generator',
+      category: 'Video Tools',
+      categoryId: 'video-tools',
+      url: '/tools/video-subtitle-generator',
+      ctaLabel: 'Open AI Subtitle Generator',
+      pageGroup: 'video-subtitle-generator',
+      summary: 'Generate synchronized video subtitles locally with open-source OpenAI Whisper AI, style captions, translate, and export SRT, VTT, TXT, ASS, or subtitled MP4.'
+    },
 
     // --- PDF ORGANIZE & SECURITY ---
     'pdf-merge': {
